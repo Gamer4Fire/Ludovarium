@@ -40,4 +40,26 @@ int main(){
     bad=w; bad.graph[2].test=static_cast<Test>(100);
     assert(m.configure(bad)>0);
     puts("08A native story checks passed");
+    Node required{Kind::reply,0,0,0,Test::completed,2,1,Mark::required,Effect::progress,none,0,1};
+    bad=w; bad.graph.push_back(required);
+    assert(m.configure(bad)==-4 && !m.issues().empty());
+    // Two alternative exits, one depending on having already taken the other.
+    required.to=1; required.mark=Mark::step;
+    bad.graph.back()=required;
+    assert(m.configure(bad)==-4);
+    bad=w; bad.graph[2].kind=Kind::chat;
+    assert(m.configure(bad)>0);
+    World many=w;
+    for(Id group=1;group<8;++group){
+        auto first=static_cast<Id>(many.graph.size());
+        Node a,b;
+        a.quest=group; b.quest=group; b.kind=Kind::ending;
+        many.graph.push_back(a); many.graph.push_back(b);
+        for(Id k=0;k<4;++k){
+            auto exit=ask; exit.from=first; exit.to=first+1; exit.quest=group; exit.topic=4*group+k;
+            many.graph.push_back(exit);
+        }
+    }
+    assert(m.configure(many)==-5);
+    puts("08B structural checks passed");
 }

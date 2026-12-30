@@ -1,5 +1,15 @@
 # Milestone 03 · Data-driven world authoring
 
+## 08B coordinated adventures
+
+Open the Construction Kit story editor and open toll (Fairwater) or flux (Vale). Use a new adventure ID for your own work. The first quest uses the adventure namespace. Type another unique namespace beside **+ Quest**, add it and select the desired quest before adding nodes. Keep IDs stable when changing titles. Each quest needs its own Start and reachable Ending. Connect a gold stage output to a Reply or Visit, then connect its teal output to the next stage. Add a Required objective returning to its source to gate departure. The first transition discovers the quest in J. An independent quest needs no links to its neighbours.
+
+For example, inspect ferry:finish. Choose Completed and search for toll:finish. This adds a violet dependency across quests. Changing the response label leaves the reference intact. Chat is independent of stages and cannot pay or advance. Choose the same named speaker on multiple replies. Filter by name or ID and use the numeric fields for thresholds. Validate before publishing. Resolve a red blocked path by tracing both required objectives and Completed edges. Undo and Redo apply to graph edits. Dynamic failures such as a broke speaker need playtesting.
+
+**Play draft** runs an unsaved logical copy. Seed stages first, since seeding rebuilds the character and clears test history. A stage alone does not grant past objectives. Play earlier responses to test earned prerequisites. Pick an actor or place as spawn, adjust stats and move available stacks between pack and storage or buy a meal near a stocked seller. Inspect live conditions. Select **Walk draft in Godot** to open the same snapshot in a separate game window. Use mouse and WASD, Q and number keys, and J. P toggles time, period steps a paused tick, F4 resets to the launch snapshot and F6 exits. Player save slots are disabled. Close and relaunch after changing the draft. The compressed command argument is limited to 27,000 characters.
+
+In a disposable project run python -B tools/accept08b.py studio to reproduce both layouts. This republishes the example files through the Kit. It then changes an unpublished response, launches both drafts and checks that the published bytes stay unchanged.
+
 Extract the entire local Ludovarium-03.zip and start Ludovarium.exe on Windows x64. Hardware rendering is the default. F6 switches between Alderwick and Glass Reach and discards unsaved session state. Start directly in Glass Reach with `./Ludovarium.exe -- glass`. Move with WASD, orbit with Q/R, interact with E and exit with Esc. Select slots 1–3, save with F5 and restore with F9. Alderwick retains its existing save prefix. Use an unused slot when reviewing. Glass Reach has its own slots.
 
 The optional [CPU trial](CPU.md) stays pinned to its original build and measurements. Its Mesa launcher is separate. The new headless CPU-profile check exercises game logic and does not measure software rendering throughput.

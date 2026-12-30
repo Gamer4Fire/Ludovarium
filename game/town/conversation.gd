@@ -78,7 +78,8 @@ func refresh(force=false):
 		return
 	header.text=host.world.config.get("names",{}).get(speaker,speaker.get_slice(":",1).capitalize())+"    /    "+story.draft.title
 	var choices=story.choices(speaker)
-	var lines=[story.note if story.note else story.stage().body]
+	var lines=[story.note if story.note else (story.stage().body if story.draft.schema==1 else "What would you like to discuss?")]
+	page=clampi(page,0,maxi(0,ceili(choices.size()/5.0)-1))
 	for i in range(page*5,mini(page*5+5,choices.size())):
 		var n=choices[i]
 		var why=story.attempt(n.id,host.player.position)

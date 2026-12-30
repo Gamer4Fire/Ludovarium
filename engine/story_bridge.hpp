@@ -27,6 +27,8 @@ protected:
         ClassDB::bind_method(D_METHOD("attempt","row","tick","handler"),&StoryGraph::attempt);
         ClassDB::bind_method(D_METHOD("journal"),&StoryGraph::journal);
         ClassDB::bind_method(D_METHOD("resume","entries","tick"),&StoryGraph::resume);
+        ClassDB::bind_method(D_METHOD("stages"),&StoryGraph::stages);
+        ClassDB::bind_method(D_METHOD("issues"),&StoryGraph::issues);
         ClassDB::bind_method(D_METHOD("stage"),&StoryGraph::stage);
         ClassDB::bind_method(D_METHOD("preview","index"),&StoryGraph::preview);
     }
@@ -42,12 +44,14 @@ public:
             if(matrix[i].get_type()!=Variant::ARRAY) return -1;
             const Array row=matrix[i];
             std::vector<story::Id> v;
-            if(row.size()!=12 || !decode(row,v)) return -1;
+            if((row.size()!=12 && row.size()!=13) || !decode(row,v)) return -1;
             spec.graph.push_back({static_cast<story::Kind>(v[0]),v[1],v[2],v[3],static_cast<story::Test>(v[4]),
-                v[5],v[6],static_cast<story::Mark>(v[7]),static_cast<story::Effect>(v[8]),v[9],v[10],v[11]});
+                v[5],v[6],static_cast<story::Mark>(v[7]),static_cast<story::Effect>(v[8]),v[9],v[10],v[11],v.size()==13?v[12]:0});
         }
         return core.configure(spec);
     }
+    Array stages() const {Array out;for(auto i:core.stages()) out.push_back(i);return out;}
+    Array issues() const {Array out;for(auto i:core.issues()) out.push_back(i);return out;}
     int64_t stage() const {return core.stage();}
     bool preview(const Variant& index){
         story::Tick value{};

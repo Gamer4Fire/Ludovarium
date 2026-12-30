@@ -25,6 +25,12 @@ var paused=true
 var position3=Vector3.ZERO
 var elapsed=0.0
 var clock
+var quest_field=LineEdit.new()
+var scope=""
+var quest_pick=OptionButton.new()
+var labels={}
+var seeds={}
+var child_pid=-1
 var rendering=false
 
 func line(parent):
@@ -48,7 +54,8 @@ func button(parent,text,fn):
 
 func select(parent,values,current,fn):
 	var e=OptionButton.new()
-	for v in values: e.add_item(str(v) if str(v) else "-")
+	for v in values: e.add_item(label_for(v) if str(v) else "-")
+	e.fit_to_longest_item=false
 	e.select(values.find(current))
 	e.item_selected.connect(func(i): fn.call(values[i]))
 	parent.add_child(e)
@@ -80,11 +87,26 @@ func _init():
 	button(bar,"Validate",validate)
 	button(bar,"Play draft",play)
 	button(bar,"Publish",publish)
+	var quests=line(root)
+	quest_field.placeholder_text="new_quest_id"
+	quest_field.custom_minimum_size.x=145
+	quests.add_child(quest_field)
+	button(quests,"+ Quest",func(): add_quest(quest_field.text))
+	quest_pick.custom_minimum_size.x=235
+	quests.add_child(quest_pick)
+	quest_pick.item_selected.connect(func(i):
+		scope=quest_pick.get_item_metadata(i)
+		selected=""
+		details())
+	caption(quests,"Gold   stage to action     Teal   return     Violet   completed prerequisite")
 	var tools=line(root)
 	for k in Story.KINDS.size(): button(tools,"+ "+Story.KINDS[k],add.bind(k))
 	button(tools,"Delete",erase)
 	tools.add_child(pick)
 	pick.item_selected.connect(func(i): focus(draft.nodes[i].id,true))
+	pick.fit_to_longest_item=false
+	pick.custom_minimum_size.x=145
+	graph.connection_lines_curvature=0.45
 	var area=line(root)
 	area.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	graph.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -134,6 +156,12 @@ func bind_world(id):
 	var candidate=Sim.new()
 	var problem=candidate.setup(w.find_pack(w.config.simulation))
 	if problem: return report(problem,true)
+	labels=w.config.get("names",{}).duplicate()
+	for key in candidate.ids:
+		if key not in labels: labels[key]=key.get_slice(":",1).capitalize()+" / "+candidate.state.people[key].role
+	for key in candidate.places: labels[key]=key.get_slice(":",1).capitalize()+" / "+candidate.state.sites[key].kind
+	for key in candidate.inventory.seed.stacks:
+		labels[key]=candidate.inventory.definitions[candidate.inventory.seed.stacks[key].item].name
 	sim=candidate
 	position3=Vector3(w.config.spawn[0],0,w.config.spawn[1])
 	model=Story.new()
@@ -147,6 +175,7 @@ func create():
 func begin(world,id):
 	if not id.is_valid_identifier() or id.to_lower()!=id or id.length()>32: return report("Choose a lowercase identifier of 1-32 characters",true)
 	if not bind_world(world): return false
+	scope=id
 	name_field.text=id
 	for i in worlds.item_count:
 		if worlds.get_item_text(i)==world: worlds.select(i)
@@ -160,6 +189,29 @@ func begin(world,id):
 	draw_graph()
 	return true
 
+func label_for(key):
+	if key in labels: return labels[key]+"  ·  "+str(key)
+	var item=find_node(key)
+	return item.title+"  ·  "+str(key) if item else str(key)
+
+func namespaces():
+	var names=[draft.id.get_slice(":",0)]
+	for q in draft.get("quests",[]): names.append(q.id.get_slice(":",0))
+	return names
+
+func add_quest(prefix):
+	if not draft or playing or not prefix.is_valid_identifier() or prefix.length()>32 or prefix in namespaces() or namespaces().size()>=8:
+		return report("Enter a distinct quest ID. Limit 8 quests.",true)
+	remember()
+	draft.schema=2
+	if not draft.has("quests"): draft.quests=[]
+	draft.quests.append({"id":prefix+":quest","title":prefix.capitalize()})
+	scope=prefix
+	selected=""
+	draw_graph()
+	validate()
+	return true
+
 func file_path():
 	return "res://stories/"+draft.id.get_slice(":",0)+".json"
 
@@ -171,8 +223,9 @@ func open_file():
 	if not d is Dictionary or not d.get("world") is String or not d.world.is_valid_identifier(): return report("Invalid document",true)
 	if not begin(d.world,key): return false
 	var issue=model.prepare(sim,d)
-	if issue or d.id!=draft.id: return report(issue if issue else "Mismatched ID",true)
-	draft=model.draft.duplicate(true)
+	if issue and model.problems: report(issue,true)
+	if (issue and not model.problems) or d.id!=draft.id: return report(issue if issue else "Mismatched ID",true)
+	draft=Sim.integers(d.duplicate(true))
 	saved[path]=FileAccess.get_file_as_string(path)
 	selected=draft.nodes[0].id
 	draw_graph()
@@ -200,14 +253,14 @@ func find_node(id) -> Variant:
 func add(kind):
 	if not draft or playing: return
 	var k=1
-	while find_node(draft.id.get_slice(":",0)+":node"+str(k)): k+=1
+	while find_node(scope+":node"+str(k)): k+=1
 	var p=(graph.scroll_offset+Vector2(70+35*(k%6),60+35*(k%5)))/graph.zoom
 	author("node"+str(k),kind,maxi(0,int(p.x)),maxi(0,int(p.y)),{})
 	draw_graph()
 	validate()
 
 func author(key,kind,x,y,fields):
-	var id=draft.id.get_slice(":",0)+":"+key
+	var id=scope+":"+key
 	if playing or find_node(id) or id==draft.id or not Sim.Sheets.key(id) or draft.nodes.size()>=128: return false
 	var n=Story.node(id,kind,x,y)
 	for k in fields:
@@ -232,7 +285,7 @@ func erase():
 func link(a,b,remove=false):
 	var src=find_node(a)
 	var dst=find_node(b)
-	if playing or not src or not dst or (src.kind>=4)==(dst.kind>=4) or src.kind==3: return false
+	if playing or not src or not dst or src.kind==6 or dst.kind==6 or a.get_slice(":",0)!=b.get_slice(":",0) or (src.kind>=4)==(dst.kind>=4) or src.kind==3: return false
 	var action:Dictionary=src if src.kind>=4 else dst
 	var field="dest" if src.kind>=4 else "source"
 	var id=b if src.kind>=4 else a
@@ -242,7 +295,19 @@ func link(a,b,remove=false):
 	return true
 
 func connect_ports(a,_ap,b,_bp,remove):
-	if link(graph.get_node(NodePath(a)).get_meta("id"),graph.get_node(NodePath(b)).get_meta("id"),remove):
+	if playing: return
+	var left=graph.get_node(NodePath(a)).get_meta("id")
+	var right=graph.get_node(NodePath(b)).get_meta("id")
+	if _ap==1:
+		var n=find_node(right)
+		if left==right or n.kind<4: return
+		remember()
+		n.test=0 if remove else 6
+		n.ref="" if remove else left
+		n.threshold=0 if remove else 1
+		draw_graph()
+		validate()
+	elif link(left,right,remove):
 		draw_graph()
 		validate()
 
@@ -260,12 +325,14 @@ func focus(id,center):
 	selected=id
 	var n=find_node(id)
 	if not n: return
+	scope=id.get_slice(":",0)
+	quest_pick.select(namespaces().find(scope))
 	pick.select(draft.nodes.find(n))
 	if center: graph.scroll_offset=Vector2(n.x,n.y)*graph.zoom-Vector2(120,120)
 	details()
 
 func summary(n):
-	return n.title.left(25)+("\n"+n.who+"   "+Story.MARKS[n.mark]+"\n"+Story.TESTS[n.test]+"  >  "+Story.EFFECTS[n.effect] if n.kind>=4 else "")
+	return n.title.left(25)+("\n"+label_for(n.who)+"   "+("Repeat" if n.kind==6 else Story.MARKS[n.mark])+"\n"+Story.TESTS[n.test]+"  >  "+Story.EFFECTS[n.effect] if n.kind>=4 else "")
 
 func draw_graph():
 	rendering=true
@@ -274,6 +341,12 @@ func draw_graph():
 		if child is GraphNode:
 			graph.remove_child(child)
 			child.queue_free()
+	quest_pick.clear()
+	if scope not in namespaces(): scope=namespaces()[0]
+	for key in namespaces():
+		quest_pick.add_item(key+":quest")
+		quest_pick.set_item_metadata(quest_pick.item_count-1,key)
+	quest_pick.select(namespaces().find(scope))
 	pick.clear()
 	var map={}
 	for n in draft.nodes:
@@ -281,7 +354,7 @@ func draw_graph():
 		g.name="card"+str(map.size())
 		map[n.id]=g.name
 		g.set_meta("id",n.id)
-		g.title=Story.KINDS[n.kind]+"   /   "+n.id.get_slice(":",1)
+		g.title=Story.KINDS[n.kind]+"   /   "+n.id
 		g.position_offset=Vector2(n.x,n.y)
 		g.draggable=not playing
 		g.dragged.connect(drag.bind(n.id))
@@ -289,14 +362,18 @@ func draw_graph():
 		var gold=Color("ffc877")
 		var teal=Color("70ded4")
 		var action=n.kind>=4
-		g.set_slot(0,true,int(action),gold if action else teal,n.kind!=3,int(not action),teal if action else gold)
+		g.set_slot(0,n.kind!=6,int(action),gold if action else teal,n.kind not in [3,6],int(not action),teal if action else gold)
+		if action:
+			caption(g,"Needs "+n.ref if n.test==6 else ("Required before exit" if n.mark==1 else "Prerequisite"))
+			g.set_slot(1,true,2,Color("ca99ff"),n.kind!=6,2,Color("ca99ff"))
 		graph.add_child(g)
-		g.selected=n.id==(model.stage().id if playing else selected)
-		pick.add_item(n.id)
+		g.selected=(n.id in model.stages()) if playing else n.id==selected
+		pick.add_item(label_for(n.id))
 		if n.id==selected: pick.select(pick.item_count-1)
 	for n in draft.nodes:
 		if n.source in map: graph.connect_node(map[n.source],0,map[n.id],0)
 		if n.dest in map: graph.connect_node(map[n.id],0,map[n.dest],0)
+		if n.test==6 and n.ref in map: graph.connect_node(map[n.ref],1,map[n.id],0 if n.kind==6 else 1)
 	rendering=false
 	if playing: sandbox()
 	else: details()
@@ -358,29 +435,51 @@ func option(n,k,title,values,enum_mode=false):
 	var bar=line(inspector)
 	caption(bar,title)
 	var current=values[n[k]] if enum_mode else n[k]
-	controls[k]=select(bar,values,current,func(v): set_option(n,k,values.find(v) if enum_mode else v))
+	if enum_mode:
+		controls[k]=select(bar,values,current,func(v): set_option(n,k,values.find(v)))
+		return
+	var choices=values.duplicate()
+	var selector=select(bar,choices,current,func(v): set_option(n,k,v))
+	controls[k]=selector
+	var search=LineEdit.new()
+	search.placeholder_text="Filter "+title.to_lower()+" by name or ID"
+	inspector.add_child(search)
+	controls["search_"+k]=search
+	search.text_changed.connect(func(query):
+		choices.clear()
+		selector.clear()
+		for v in values:
+			if label_for(v).to_lower().contains(query.to_lower()):
+				choices.append(v)
+				selector.add_item(label_for(v))
+		selector.select(choices.find(n[k])))
+
 
 func details():
 	clear_panel()
 	if not draft: return
-	field(draft,"title","Quest title   /   "+draft.world)
+	var record=draft
+	for quest in draft.get("quests",[]):
+		if quest.id==scope+":quest": record=quest
+	field(record,"title","Quest title   /   "+record.id)
 	var n=find_node(selected)
 	if not n: return
 	caption(inspector,n.id)
 	field(n,"title","Response or objective" if n.kind>=4 else "Stage title")
 	field(n,"body","Speaker line or event result" if n.kind>=4 else "Journal guidance")
 	if n.kind<4: return
-	option(n,"who","Speaker" if n.kind==4 else "Location",model.options([0 if n.kind==4 else 1]))
-	option(n,"mark","Objective",Story.MARKS,true)
+	option(n,"who","Location" if n.kind==5 else "Speaker",model.options([1 if n.kind==5 else 0]))
+	if n.kind!=6: option(n,"mark","Objective",Story.MARKS,true)
 	option(n,"test","Condition",Story.TESTS,true)
 	if n.test:
-		var refs=draft.nodes.filter(func(v): return v.kind>=4 and v!=n).map(func(v): return v.id) if n.test==6 else model.options([[],[2],[3],[0,1],[0],[4]][n.test])
+		var refs=draft.nodes.filter(func(v): return v.kind in [4,5] and v!=n).map(func(v): return v.id) if n.test==6 else model.options([[],[2],[3],[0,1],[0],[4]][n.test])
 		option(n,"ref","Reference",refs)
 		if n.test in [1,2,4,5]: number(inspector,"Minimum units",n.threshold,1,100 if n.test==4 else 1000,func(v): remember(); n.threshold=v; validate())
+	for i in [3,4]: controls.test.set_item_disabled(i,n.kind==5)
+	if n.kind==6: return
 	option(n,"effect","Effect",Story.EFFECTS,true)
 	controls.effect.set_item_disabled(1,sim.region!=null or n.kind!=4)
 	controls.effect.set_item_disabled(2,not sim.rules.has("network"))
-	for i in [3,4]: controls.test.set_item_disabled(i,n.kind!=4)
 	if n.effect==1: number(inspector,"Coins",n.amount,1,1000,func(v): remember(); n.amount=v; validate())
 	if n.effect==2: option(n,"target","Road",model.options([5]))
 
@@ -388,6 +487,11 @@ func validate():
 	if not draft: return report("Create or open a graph",true)
 	var probe=Story.new()
 	var error=probe.prepare(sim,draft)
+	for g in graph.get_children():
+		if not g is GraphNode: continue
+		var id=g.get_meta("id")
+		g.modulate=Color("ff7171") if id in probe.problems else Color.WHITE
+		g.tooltip_text=error if id in probe.problems else id
 	if error: return report(error,true)
 	report("Valid   /   "+draft.id+"   /   "+str(draft.nodes.size())+" records")
 	return true
@@ -407,6 +511,7 @@ func play():
 	if not validate() or not bind_world(draft.world): return false
 	var issue=model.prepare(sim,draft)
 	if issue: return report(issue,true)
+	seeds.clear()
 	playing=true
 	paused=true
 	elapsed=0
@@ -443,6 +548,7 @@ func try_action(id):
 
 func sandbox():
 	clear_panel()
+	button(inspector,"Walk draft in Godot",walk)
 	var bar=line(inspector)
 	button(bar,"Edit",leave)
 	button(bar,"Reset",play)
@@ -458,8 +564,11 @@ func sandbox():
 	caption(inspector,"Seed stage   /   clears draft history")
 	var stages=draft.nodes.filter(func(n): return n.kind<4).map(func(n): return n.id)
 	controls.stage=select(inspector,stages,model.stage().id,func(id):
+		var start=seeds.duplicate()
+		start[id.get_slice(":",0)]=id
 		if not play(): return
-		model.core.preview(model.ids.find(id))
+		seeds=start
+		for key in seeds.values(): model.core.preview(model.ids.find(key))
 		draw_graph())
 	for key in sim.state.rpg.actors.player.stats:
 		number(inspector,key,sim.state.rpg.actors.player.stats[key],0,1000,func(v):
@@ -483,8 +592,21 @@ func sandbox():
 	caption(inspector,"Coins "+str(sim.state.rpg.wallet)+"   Meals "+str(sim.state.player_food))
 	button(inspector,"Inspect live conditions",sandbox)
 	for n in model.rows():
-		if n.source==model.stage().id:
+		if model.active(n):
 			var b=button(inspector,n.title.left(32)+"\n"+model.attempt(n.id,position3),try_action.bind(n.id))
 			b.tooltip_text=n.who+"   "+Story.TESTS[n.test]+" "+n.ref
 	var log=caption(inspector,model.journal())
 	log.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func walk():
+	if not playing or not validate(): return false
+	paused=true
+	var payload={"draft":draft,"state":sim.state,"seeds":seeds.values(),"log":model.snapshot(),"position":[roundi(position3.x*100),roundi(position3.z*100)]}
+	var encoded=Marshalls.raw_to_base64(JSON.stringify(payload).to_utf8_buffer().compress(FileAccess.COMPRESSION_GZIP))
+	if encoded.length()>27000: return report("Draft exceeds process argument budget. Reset the test character.",true)
+	var args=["--path",ProjectSettings.globalize_path("res://"),"--resolution","1280x720","res://town.tscn","--","kit-preview="+encoded]
+	if "coordinated-test" in OS.get_cmdline_user_args(): args.append("kit-walk-test")
+	child_pid=OS.create_process(OS.get_executable_path(),args)
+	if child_pid<0: return report("Could not launch Godot",true)
+	report("Draft running in Godot. P pause, period single step, F4 reset, F6 close.")
+	return true

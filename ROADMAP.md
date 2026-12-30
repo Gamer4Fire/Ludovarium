@@ -1,5 +1,9 @@
 # Ludovarium capability roadmap
 
+## After 08B
+
+Coordinated quests, reusable conversation and walkable draft testing are at prototype review. Reserve full 3D location editing for a dedicated milestone. Factions, combat, crafting, aggregate populations and the full Mod Manager remain deferred.
+
 The product is a lightweight toolkit for original single-player RPGs. The reference range spans the systemic character building of Morrowind, autonomous town life of Oblivion, accessible exploration of Skyrim, choices and consequences in Fallout 3 and New Vegas, and modular equipment and settlements in Fallout 4. The games are design references. Content, names, maps, dialogue, artwork and assets must be original or appropriately licensed. Planet generation, space travel and shipbuilding are outside this roadmap.
 
 ## 07A status

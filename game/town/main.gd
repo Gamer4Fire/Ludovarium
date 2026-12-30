@@ -9,6 +9,7 @@ var living
 var story
 var conversation
 var story_probe
+var preview
 var scenario=""
 var loading=true
 var playable=false
@@ -195,7 +196,16 @@ func _ready():
 			if arg.begins_with("world="): world_id=arg.trim_prefix("world=")
 			elif arg in Records.names(): world_id=arg
 	var adventure
-	if scenario:
+	for arg in args:
+		if arg.begins_with("kit-preview="):
+			preview=preload("res://town/draft_play.gd").new()
+			adventure=preview.parse_payload(arg.trim_prefix("kit-preview="))
+			if not adventure or not adventure.get("world") is String or not adventure.world.is_valid_identifier():
+				get_tree().quit(1)
+				return
+			world_id=adventure.world
+			scenario=adventure.id.get_slice(":",0)
+	if scenario and not preview:
 		if scenario.is_valid_identifier(): adventure=preload("res://life/story.gd").read("res://stories/"+scenario+".json")
 		if not adventure is Dictionary or adventure.get("id")!=scenario+":quest" or not adventure.get("world") is String or not adventure.world.is_valid_identifier():
 			printerr("PACK ERROR unknown adventure")
@@ -204,7 +214,7 @@ func _ready():
 		world_id=adventure.world
 	var overrides={}
 	if OS.has_feature("editor") and "ninth-check" in args:
-		overrides["vale"]=Records.read_json((((((("res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
+		overrides["vale"]=Records.read_json((((((("res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
 	var error=world.open(world_id,overrides)
 	if error:
 		printerr("PACK ERROR ",error)
@@ -321,6 +331,11 @@ func _ready():
 		conversation=preload("res://town/conversation.gd").new()
 		add_child(conversation)
 		conversation.setup(self)
+		if preview:
+			if not preview.bind(self):
+				printerr("PACK ERROR disposable character")
+				get_tree().quit(1)
+			return
 	if "story-test" in args and story:
 		story_probe=preload("res://town/story_probe.gd").new()
 		story_probe.run.call_deferred(self)
@@ -340,6 +355,7 @@ func _ready():
 	elif auto_test: tests.call_deferred()
 
 func save_slot():
+	if preview: return null
 	var prefix=world.config.save
 	if probe: prefix=road_slot if "road-probe" in args else "m04-probe-"+str(OS.get_process_id())
 	if story: prefix+="-story-"+scenario
@@ -362,6 +378,7 @@ func _input(event):
 func _unhandled_key_input(event):
 	if not event.pressed or event.echo or stress or auto_test or not playable: return
 	if (loading or not controls.active) and event.keycode!=KEY_ESCAPE and not auto_test: return
+	if preview and preview.handle(event.keycode): return
 	if story and conversation.handle(event.keycode): return
 	match event.keycode:
 		KEY_ESCAPE:
@@ -433,6 +450,8 @@ func restore(file,recover=false):
 
 func _physics_process(delta):
 	if auto_test or stress or loading: return
+	if preview and preview.frozen and not preview.stepping: return
+	if preview: preview.stepping=false
 	# One authoritative update per fixed physics step even between draws.
 	advance_world(delta)
 	if not grid.live.has(grid.center): return
@@ -510,6 +529,7 @@ func _process(delta):
 		if not conversation.panel.visible and Time.get_ticks_msec()>=until:
 			var lead=conversation.approach()
 			if lead: prompt.text="Q   Speak to "+world.config.get("names",{}).get(lead,lead.get_slice(":",1).capitalize())+"     /     "+story.stage().title
+	if preview: hud.text+="\nDRAFT   "+("Paused" if preview.frozen else "Live")+"   /   Tick "+str(living.sim.state.tick)+"    P   pause    .   step    F4   reset    F6   exit"
 	if not controls.active and not controls.synthetic: prompt.text="Click to resume     Esc to exit"
 	if capture and frame==100:
 		get_viewport().get_texture().get_image().save_png(folder+"market.png")
@@ -622,7 +642,7 @@ func advance_world(delta):
 		living.sim.advance(int(elapsed),not actors.is_empty())
 		if OS.has_feature("editor") and "ninth-check" in args and living.sim.state.tick==300:
 			var hash_value=living.sim.digest()
-			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
+			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
 			print("NINTH hash=",hash_value," match=",ok)
 			get_tree().quit(0 if ok else 1)
 	elapsed-=int(elapsed)

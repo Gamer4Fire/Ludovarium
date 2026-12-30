@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-08A.zip | Current private distribution archive |
+| Releases/Ludovarium-08B.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m08a | Review evidence, including inventory, measurements and receipt hashes |
+| results/m08b | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -20,6 +20,10 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 08B procedure
+
+Start with verified 08A Current and ZIP, older archives and a fresh disposable review copy. Keep the same preflight as 08A with results/m08b. Compile, capture tools/check08a.cmd as native.txt and run python -B tools/accept08b.py (legacy, studio, adversary, migration, package, exported, audit, pace). Allow the real editor and child games to finish. Require the new markers and historical checks in tools/release08b.py. Set LUDO_M08B=1 for separate legacy runs. Use python -B tools/release08b.py rotate once only on the verified 08A installation. Verify both launchers with --verify and run measure with the original inventory permissions. Never rerun rotation on Current 08B.
 
 ## Milestone 08A procedure
 

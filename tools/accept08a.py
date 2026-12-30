@@ -91,7 +91,7 @@ def audit():
     save("story-audit.json",report)
     print("STORY audit passed",report)
 
-def pace():
+def pace(result_path="story-pacing.json"):
     receipt={}
     for name in stories:
         run("scene-"+name,[exe,"--resolution","1280x720","--disable-vsync","--max-fps","60","--quit-after","1300","--","story="+name,"story-test","capture-story"],"ADVENTURE failures=0")
@@ -105,7 +105,7 @@ def pace():
         samples=[r[0] for r in frames]
         receipt[name]=dict(process=process,device=next(l for l in log.splitlines() if "780M" in l),fps=len(samples)*1e6/sum(samples),
             frame_us=summary(samples),panel_us=summary([r[0] for r in frames if r[4]]),over33ms=sum(t>33333 for t in samples))
-    save("story-pacing.json",receipt)
+    save(result_path,receipt)
 
 if __name__=="__main__":
     phases="studio regression migration adversary package exported audit pace".split()

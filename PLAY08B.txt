@@ -1,0 +1,31 @@
+LUDOVARIUM / 08B / PRIVATE WINDOWS REVIEW
+
+Extract the full archive and double-click Play.cmd. For the other setting,
+run Play.cmd flux in a terminal. The bare EXE still opens Alderwick.
+
+  Ludovarium.exe -- story=toll
+  Ludovarium.exe -- story=flux
+
+Q speaks to the closest available lead. Press 1 to 5 for an offered reply.
+Left and Right page through choices. Q or Esc leaves a conversation.
+J opens the combined journal. Up and Down scroll. The world keeps moving.
+
+The Ash Toll / Fairwater
+Walk east to Len at the Windward plaza. Ask about the sealed road and
+the dawn ferry in either order. Learn a rhyme whenever you like. You can
+ask about the river more than once. Follow Fran along the southern road
+to Wick and ask her to read the release. If she gets ahead of you, hold
+Shift to run or wait for her to return. Bring the release back to Len.
+
+Flux Salvage / Vale
+Find Iris near the west workshops. Ask about the broken relay and the
+second survey. Keep the survey meter in your pack. The spare radio check
+is independent. Calibration pays four scrip. Sharing the certified
+readings pays two if Iris still has enough. Returning a meter from the
+locker may reveal a topic. Weather reports can be repeated.
+
+Mouse look / WASD move / Shift run / V view / Esc release mouse
+I character / Tab people / R transfer unique item with character sheet open
+F5 save / F9 load / F10 explicit recovery / F6 leave for another world
+1, 2, 3 select a slot outside conversation. Stories use separate saves.
+Previous adventures remain available with -- story=reedlight or -- story=deadband.

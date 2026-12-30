@@ -3,7 +3,7 @@ import csv, hashlib, json, math, os, shutil, subprocess as sp, sys, zipfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
-out=root/('results/m08a' if os.getenv('LUDO_M08A')=='1' else 'results/m07d' if os.getenv('LUDO_M07D')=='1' else 'results/m07c' if os.getenv('LUDO_M07C')=='1' else 'results/m07b' if os.getenv('LUDO_M07B')=='1' else 'results/m07a' if os.getenv('LUDO_M07A')=='1' else 'results/m07' if os.getenv('LUDO_M07')=='1' else 'results/m06' if os.getenv('LUDO_M06')=='1' else 'results/m05' if os.getenv('LUDO_M05')=='1' else 'results/m04')
+out=root/('results/m08b' if os.getenv('LUDO_M08B')=='1' else 'results/m08a' if os.getenv('LUDO_M08A')=='1' else 'results/m07d' if os.getenv('LUDO_M07D')=='1' else 'results/m07c' if os.getenv('LUDO_M07C')=='1' else 'results/m07b' if os.getenv('LUDO_M07B')=='1' else 'results/m07a' if os.getenv('LUDO_M07A')=='1' else 'results/m07' if os.getenv('LUDO_M07')=='1' else 'results/m06' if os.getenv('LUDO_M06')=='1' else 'results/m05' if os.getenv('LUDO_M05')=='1' else 'results/m04')
 build=root/('Releases/.candidate' if os.getenv('LUDO_M05')=='1' else 'm04-build')
 for p in (out,build): p.mkdir(exist_ok=True,parents=True)
 editor=os.getenv('GODOT03',r'C:\Games\Godot_v4.8-stable_win64\Godot_v4.8-stable_win64_console.exe')

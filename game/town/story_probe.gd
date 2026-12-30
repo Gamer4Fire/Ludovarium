@@ -46,7 +46,7 @@ func pacing():
 	key(KEY_Q)
 	verify(h.conversation.speaker==who,"proximity")
 	key(KEY_1)
-	verify(quest.stage().id==id("proof"),"intro")
+	verify(quest.stage().id==id("proof" if quest.draft.schema==1 else "active"),"intro")
 	for i in 45: await tree.physics_frame
 	await photo("talk")
 	h.conversation.close_panel()
@@ -72,13 +72,16 @@ func run(host):
 	quest=h.story
 	prefix=h.scenario
 	test=h.args[-1]
-	who=quest.rows()[quest.ids.find(id("discover"))].who
+	who=quest.rows()[quest.ids.find(id("discover" if quest.draft.schema==1 else "accept"))].who
 	while h.loading: await tree.process_frame
 	for i in 12: await tree.physics_frame
 	if test in ["pace","capture-story"]:
 		await pacing()
 		return
 	h.set_physics_process(false)
+	if quest.draft.schema==2:
+		await coordinated()
+		return
 	var slot=h.save_slot()
 	say("discover")
 	var intro=quest.snapshot()
@@ -144,6 +147,61 @@ func run(host):
 	key(KEY_F9)
 	verify(quest.snapshot()==after and sim.digest()==hash_after and quest.attempt(id(action),h.player.position,true)!="Ready","reload and churn")
 	print("OUTCOME ",JSON.stringify({"name":prefix,"mode":test,"snapshot":after,"balance":[money,sim.state.rpg.wallet,cash,sim.state.people[who].cash],"gates":sim.state.get("gates",{}),"evicted":h.grid.evicted,"hash":hash_after}))
+	for suffix in [".a",".b"]:
+		if FileAccess.file_exists(slot.path+suffix): DirAccess.remove_absolute(slot.path+suffix)
+	finish()
+
+func take(action):
+	var n=quest.rows()[quest.ids.find(action)]
+	h.player.position=quest.point(n.who)
+	h.conversation.close_panel()
+	key(KEY_Q)
+	var i=quest.choices(n.who).find(n)
+	verify(i>=0 and h.conversation.speaker==n.who,"missing "+action)
+	if i>=0: key(KEY_1+i)
+
+func coordinated():
+	var side="ferry" if sim.region else "array"
+	var free="verse" if sim.region else "tuning"
+	var initial=sim.digest()
+	take(id("gossip"))
+	take(id("gossip"))
+	verify(not quest.core.journal() and initial==sim.digest(),"repeatable conversation")
+	take(free+":finish")
+	verify(quest.stages()==[id("offer"),side+":offer",free+":end"],"optional independent quest")
+	take(side+":accept")
+	take(id("accept"))
+	verify(quest.stages()==[id("active"),side+":active",free+":end"],"parallel activation")
+	var slot=h.save_slot()
+	key(KEY_F5)
+	verify(slot.latest()!=null,"overlap bank")
+	var previous=quest.snapshot()
+	verify(quest.attempt(side+":finish",quest.point(who),true)!="Ready" and previous==quest.snapshot(),"dependency")
+	if sim.region:
+		var actor=quest.rows()[quest.ids.find(id("finish"))].who
+		for i in 600:
+			h.advance_world(0.5)
+			if sim.state.region.queue[actor].moving: break
+		verify(sim.state.region.queue[actor].moving,"travel")
+		print("INTERCEPT ",actor," ",sim.state.tick," ",quest.point(actor))
+		h.player.position=quest.point(actor)
+		await h.settle(h.player.position)
+		h.present_world(1.0/60)
+		verify(actor in h.actors,"physical traveler")
+	take(id("finish"))
+	take(side+":finish")
+	var complete=quest.snapshot()
+	var hash_after=sim.digest()
+	verify(complete.stage==[id("end"),side+":end",free+":end"],"both endings")
+	verify(complete.log[3][1]==complete.log[4][1],"same tick")
+	key(KEY_F5)
+	h.conversation.close_panel()
+	h.player.position=Vector3(87,.05,10)
+	await h.settle(h.player.position)
+	key(KEY_F9)
+	verify(quest.snapshot()==complete and sim.digest()==hash_after,"recover")
+	verify(quest.attempt(side+":finish",quest.point(who),true)!="Ready","reward duplicate")
+	print("COORDINATED ",JSON.stringify({"story":complete,"world":hash_after,"wallet":sim.state.rpg.wallet,"payer":sim.state.people[who].cash,"evicted":h.grid.evicted,"gates":sim.state.get("gates",{})}))
 	for suffix in [".a",".b"]:
 		if FileAccess.file_exists(slot.path+suffix): DirAccess.remove_absolute(slot.path+suffix)
 	finish()

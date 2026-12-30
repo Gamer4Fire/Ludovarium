@@ -8,11 +8,15 @@ if not exist "Ludovarium.exe" (
   exit /b 1
 )
 if /I "%~1"=="--verify" (
-  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- story=reedlight story-test main
+  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- story=toll story-test joint
+  exit /b
+)
+if /I "%~1"=="flux" (
+  start "" "%CD%\Ludovarium.exe" -- story=flux
   exit /b
 )
 if /I "%~1"=="deadband" (
   start "" "%CD%\Ludovarium.exe" -- story=deadband
   exit /b
 )
-start "" "%CD%\Ludovarium.exe" -- story=reedlight
+start "" "%CD%\Ludovarium.exe" -- story=toll

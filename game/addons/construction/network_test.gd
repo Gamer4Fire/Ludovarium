@@ -116,7 +116,7 @@ func run(kit):
 	if ok:
 		for i in 12: await kit.get_tree().process_frame
 		RenderingServer.force_draw()
-		ui.get_texture().get_image().save_png(ProjectSettings.globalize_path(("res://../results/m08a/network.png" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/network.png" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/network.png" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/network.png")))
+		ui.get_texture().get_image().save_png(ProjectSettings.globalize_path(("res://../results/m08b/network.png" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/network.png" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/network.png" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/network.png" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/network.png")))
 		press("Save & play")
 		await kit.get_tree().create_timer(4).timeout
 		expect(EditorInterface.is_playing_scene(),"live playtest")
