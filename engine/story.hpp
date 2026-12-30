@@ -134,7 +134,7 @@ public:
         for(Id i=0;i<size;++i) if(w.graph[i].kind<Kind::reply && !finish[i]){
             diagnostic={i}; return -4;
         }
-        // Positive self-loop objectives can be saturated without consuming an exit.
+        // Every non-chat transition consumes a fresh bit. A trapped history therefore has a terminal witness.
         // Keep branch histories separate, including through reconvergence.
         using State=std::array<bool,256>;
         State start{},reached{};
@@ -142,42 +142,45 @@ public:
         std::vector<State> pending{start};
         std::set<State> expanded;
         Id work=0;
+        std::vector<Id> trap;
         while(!pending.empty()){
             State state=pending.back(); pending.pop_back();
             if(!expanded.insert(state).second) continue;
             if(expanded.size()>4096) return -5;
-            bool changed=true;
-            while(changed){
-                changed=false;
-                for(Id i=0;i<size;++i){
-                    if(++work>2000000) return -5;
-                    const auto& n=w.graph[i];
-                    if(n.kind<Kind::reply){ if(state[i]) reached[i]=true; continue; }
-                    if(n.test==Test::completed && !state[128+n.ref]) continue;
-                    if(n.kind==Kind::chat){reached[i]=true;continue;}
-                    if(state[n.from] && n.mark!=Mark::step && !state[128+i]){
-                        reached[i]=true;state[128+i]=true;changed=true;
-                    }
-                }
-            }
+            bool exits=false;
             State locked{};
             for(Id i=0;i<size;++i){
+                if(state[i]) reached[i]=true;
                 const auto& n=w.graph[i];
                 if(n.mark==Mark::required && !state[128+i]) locked[n.from]=true;
+                if(n.kind==Kind::chat && (n.test!=Test::completed || state[128+n.ref])) reached[i]=true;
             }
             for(Id i=0;i<size;++i){
+                if(++work>2000000) return -5;
                 const auto& n=w.graph[i];
-                if(!n.action() || n.mark!=Mark::step || !state[n.from] || locked[n.from] ||
+                if(!n.action() || !state[n.from] || (locked[n.from] && n.mark==Mark::step) ||
                    state[128+i] || (n.test==Test::completed && !state[128+n.ref])) continue;
                 reached[i]=true;
+                exits=true;
                 State next=state;
                 next[n.from]=false; next[n.to]=true; next[128+i]=true;
                 if(pending.size()>=8192) return -5;
                 pending.push_back(next);
             }
+            if(!exits && trap.empty()){
+                for(Id i=0;i<size;++i) if(state[i] && w.graph[i].kind!=Kind::ending) trap.push_back(i);
+                if(!trap.empty()){
+                    for(Id i=0;i<size;++i) if(state[128+i]) trap.push_back(i);
+                    for(Id i=0;i<size;++i){
+                        const auto& n=w.graph[i];
+                        if(n.action() && state[n.from] && !state[128+i]) trap.push_back(i);
+                    }
+                }
+            }
         }
         for(Id i=0;i<size;++i) if(!reached[i]) diagnostic.push_back(i);
         if(!diagnostic.empty()) return -4;
+        if(!trap.empty()){diagnostic=std::move(trap);return -6;}
         spec=w; current=std::move(roots); entries.clear();
         return 0;
     }

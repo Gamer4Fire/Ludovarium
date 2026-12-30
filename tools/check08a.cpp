@@ -62,4 +62,17 @@ int main(){
     }
     assert(m.configure(many)==-5);
     puts("08B structural checks passed");
+    auto branch=w;
+    branch.graph[1].kind=Kind::stage;
+    auto second=ask; second.topic=1;
+    branch.graph.push_back(second);
+    branch.graph.push_back(Node{Kind::ending});
+    auto finish=required; finish.topic=2; finish.from=1; finish.to=4; finish.ref=3;
+    branch.graph.push_back(finish);
+    assert(m.configure(branch)==-6);
+    assert((m.issues()==std::vector<Id>{1,2,5}));
+    auto failure=ask; failure.topic=3; failure.from=1; failure.to=4;
+    branch.graph.push_back(failure);
+    assert(!m.configure(branch));
+    puts("08C trapped branch and explicit ending passed");
 }

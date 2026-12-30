@@ -98,13 +98,17 @@ func build(source,data):
 	var error=core.compile_graph(kinds,matrix,sim.rules.has("network"))
 	problems=core.issues().map(func(i): return ids[i])
 	if not error and core.stages().size()!=scopes.size(): return "Each quest needs a Start"
-	if error==-4:
+	if error in [-4,-6]:
 		var links=[]
 		for n in d.nodes:
 			if n.id in problems and n.test==6:
 				links.append(n.id+" needs "+n.ref)
 				var other=d.nodes[ids.find(n.ref)]
 				if n.mark==1 and n.source==other.source and other.mark==0: links.append(n.ref+" requires "+n.id)
+		if error==-6:
+			for n in d.nodes:
+				if n.id in problems and n.test==6 and not n.ref in problems: problems.append(n.ref)
+			return "Trapped history / "+", ".join(problems)+" / "+" / ".join(links)
 		return "Blocked path / "+(" / ".join(links) if links else ", ".join(problems))
 	if error==-3: return "Conflicting branches / "+", ".join(problems)
 	if error>0: problems=[ids[error-1]]

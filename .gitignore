@@ -67,3 +67,5 @@ fixtures/Unity/ProjectSettings/*.asset
 /results/m08a/*.save*
 /results/m08b/*.log
 /results/m08b/*.save*
+/results/m08c/*.log
+/results/m08c/*.save*

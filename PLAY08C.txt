@@ -1,0 +1,22 @@
+LUDOVARIUM 08C   |   PRIVATE WINDOWS REVIEW
+
+Extract the entire ZIP. Double-click Play.cmd for Hawthorn Row.
+Run Play.cmd nadir for the Nadir Station interior.
+The bare executable still defaults to Alderwick.
+
+  Ludovarium.exe -- location=hawthorn
+  Ludovarium.exe -- location=nadir
+
+Find Bea near the gate. She follows a schedule and can move away.
+Q starts conversation. Choose 1 to request access, then close with Q.
+Approach the door and press E to open or close it. J opens the journal.
+F3 toggles collision and navigation inspection. Green indicates open
+grid edges, red indicates blocked edges and amber shows authored bounds.
+
+Mouse look, WASD, Shift to run, V changes view. Esc releases the mouse.
+F5 saves and F9 loads. Each location has separate player slots.
+The editor's Walk draft mode is disposable. Press P to unpause,
+period to step, F4 to reset and F6 to exit the draft.
+
+The earlier adventures remain available with Play.cmd toll or Play.cmd flux.
+Keep these licensed builds private.

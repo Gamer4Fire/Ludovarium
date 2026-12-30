@@ -1,0 +1,1057 @@
+{
+  "design": {
+    "ground": "829650",
+    "id": "hawthorn",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          3600,
+          0,
+          600
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          1300,
+          0,
+          600
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          700,
+          0,
+          600
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          1600,
+          0,
+          2000
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          2000,
+          0,
+          1400
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          1700,
+          0,
+          1500
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          4200,
+          0,
+          1700
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          2300,
+          0,
+          1700
+        ],
+        "id": "harbor:hawthorn_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Door",
+        "at": [
+          2300,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_2",
+        "label": "Watch gate",
+        "link": "hawthorn:pass",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2000,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_3",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2600,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_4",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2200,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_5",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2400,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_6",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2300,
+          270,
+          1100
+        ],
+        "id": "harbor:hawthorn_7",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2000,
+          300,
+          1100
+        ],
+        "id": "harbor:hawthorn_8",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2600,
+          300,
+          1100
+        ],
+        "id": "harbor:hawthorn_9",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          2000,
+          110,
+          1120
+        ],
+        "id": "harbor:hawthorn_10",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1800,
+          0,
+          900
+        ],
+        "id": "harbor:hawthorn_11",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2000,
+          0,
+          700
+        ],
+        "id": "harbor:hawthorn_12",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2600,
+          0,
+          700
+        ],
+        "id": "harbor:hawthorn_13",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2800,
+          0,
+          900
+        ],
+        "id": "harbor:hawthorn_14",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2000,
+          310,
+          800
+        ],
+        "id": "harbor:hawthorn_15",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2600,
+          310,
+          800
+        ],
+        "id": "harbor:hawthorn_16",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2700,
+          0,
+          1400
+        ],
+        "id": "harbor:hawthorn_17",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2700,
+          0,
+          1600
+        ],
+        "id": "harbor:hawthorn_18",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          1900,
+          0,
+          1200
+        ],
+        "id": "harbor:hawthorn_19",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1300,
+          0,
+          1300
+        ],
+        "id": "harbor:hawthorn_20",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1300,
+          0,
+          900
+        ],
+        "id": "harbor:hawthorn_21",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1100,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_22",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          1300,
+          300,
+          1100
+        ],
+        "id": "harbor:hawthorn_23",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          1500,
+          0,
+          1300
+        ],
+        "id": "harbor:hawthorn_24",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          1300,
+          110,
+          1320
+        ],
+        "id": "harbor:hawthorn_25",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          2600,
+          110,
+          1120
+        ],
+        "id": "harbor:hawthorn_26",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2800,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_27",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          1800,
+          0,
+          1100
+        ],
+        "id": "harbor:hawthorn_28",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2000,
+          250,
+          1120
+        ],
+        "id": "harbor:hawthorn_29",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2600,
+          250,
+          1120
+        ],
+        "id": "harbor:hawthorn_30",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2000,
+          25,
+          1120
+        ],
+        "id": "harbor:hawthorn_31",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2600,
+          25,
+          1120
+        ],
+        "id": "harbor:hawthorn_32",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2000,
+          0,
+          1130
+        ],
+        "id": "harbor:hawthorn_33",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2600,
+          0,
+          1130
+        ],
+        "id": "harbor:hawthorn_34",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2000,
+          340,
+          1000
+        ],
+        "id": "harbor:hawthorn_35",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          78,
+          100,
+          82
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2600,
+          340,
+          1000
+        ],
+        "id": "harbor:hawthorn_36",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          78,
+          100,
+          82
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2700,
+          300,
+          900
+        ],
+        "id": "harbor:hawthorn_37",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2700,
+          570,
+          900
+        ],
+        "id": "harbor:hawthorn_38",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2300,
+          0,
+          400
+        ],
+        "id": "harbor:hawthorn_39",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2300,
+          300,
+          400
+        ],
+        "id": "harbor:hawthorn_40",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          2300,
+          110,
+          420
+        ],
+        "id": "harbor:hawthorn_41",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2100,
+          0,
+          400
+        ],
+        "id": "harbor:hawthorn_42",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2500,
+          0,
+          400
+        ],
+        "id": "harbor:hawthorn_43",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          1800,
+          0,
+          1300
+        ],
+        "id": "harbor:hawthorn_44",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          1900,
+          100,
+          1200
+        ],
+        "id": "harbor:hawthorn_45",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      }
+    ],
+    "schema": 1
+  },
+  "story": {
+    "id": "hawthorn:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "hawthorn:outside",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Request access",
+        "who": "",
+        "x": 10,
+        "y": 70
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "hawthorn:inside",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Clearance granted",
+        "who": "",
+        "x": 680,
+        "y": 70
+      },
+      {
+        "amount": 0,
+        "body": "The hall is yours.",
+        "dest": "hawthorn:inside",
+        "effect": 0,
+        "id": "hawthorn:pass",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "hawthorn:outside",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "May I cross the courtyard?",
+        "who": "harbor:bea",
+        "x": 330,
+        "y": 60
+      }
+    ],
+    "schema": 1,
+    "title": "Hawthorn Row",
+    "world": "harbor"
+  }
+}

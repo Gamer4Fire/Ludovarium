@@ -1,0 +1,955 @@
+{
+  "design": {
+    "ground": "303d53",
+    "id": "nadir",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          3600,
+          0,
+          600
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          1300,
+          0,
+          600
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          700,
+          0,
+          600
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          1600,
+          0,
+          2000
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          2000,
+          0,
+          1400
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          1700,
+          0,
+          1500
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          4200,
+          0,
+          1700
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          2300,
+          0,
+          1700
+        ],
+        "id": "harbor:nadir_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Door",
+        "at": [
+          2300,
+          0,
+          1100
+        ],
+        "id": "harbor:nadir_2",
+        "label": "Pressure seal",
+        "link": "nadir:pass",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2000,
+          0,
+          1100
+        ],
+        "id": "harbor:nadir_3",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2600,
+          0,
+          1100
+        ],
+        "id": "harbor:nadir_4",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          1800,
+          0,
+          1300
+        ],
+        "id": "harbor:nadir_5",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          1800,
+          0,
+          1700
+        ],
+        "id": "harbor:nadir_6",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2800,
+          0,
+          1300
+        ],
+        "id": "harbor:nadir_7",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2800,
+          0,
+          1700
+        ],
+        "id": "harbor:nadir_8",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2000,
+          0,
+          1900
+        ],
+        "id": "harbor:nadir_9",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2400,
+          0,
+          1900
+        ],
+        "id": "harbor:nadir_10",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2700,
+          0,
+          1900
+        ],
+        "id": "harbor:nadir_11",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          2000,
+          300,
+          1300
+        ],
+        "id": "harbor:nadir_12",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          2400,
+          300,
+          1300
+        ],
+        "id": "harbor:nadir_13",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          2700,
+          300,
+          1300
+        ],
+        "id": "harbor:nadir_14",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          2000,
+          300,
+          1700
+        ],
+        "id": "harbor:nadir_15",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          2400,
+          300,
+          1700
+        ],
+        "id": "harbor:nadir_16",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          2700,
+          300,
+          1700
+        ],
+        "id": "harbor:nadir_17",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          2300,
+          270,
+          1100
+        ],
+        "id": "harbor:nadir_18",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          1800,
+          200,
+          1500
+        ],
+        "id": "harbor:nadir_19",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Light",
+        "at": [
+          2800,
+          200,
+          1500
+        ],
+        "id": "harbor:nadir_20",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          2600,
+          0,
+          1300
+        ],
+        "id": "harbor:nadir_21",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Console",
+        "at": [
+          1900,
+          0,
+          1700
+        ],
+        "id": "harbor:nadir_22",
+        "label": "Console",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          2600,
+          230,
+          1120
+        ],
+        "id": "harbor:nadir_23",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          2000,
+          230,
+          1120
+        ],
+        "id": "harbor:nadir_24",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          2180,
+          0,
+          1130
+        ],
+        "id": "harbor:nadir_25",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          2420,
+          0,
+          1130
+        ],
+        "id": "harbor:nadir_26",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          1900,
+          0,
+          1130
+        ],
+        "id": "harbor:nadir_27",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          2700,
+          0,
+          1130
+        ],
+        "id": "harbor:nadir_28",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Console",
+        "at": [
+          2600,
+          0,
+          1200
+        ],
+        "id": "harbor:nadir_29",
+        "label": "Console",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          2600,
+          70,
+          1240
+        ],
+        "id": "harbor:nadir_30",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          55,
+          100,
+          50
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          1820,
+          0,
+          1600
+        ],
+        "id": "harbor:nadir_31",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          2780,
+          0,
+          1600
+        ],
+        "id": "harbor:nadir_32",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          2300,
+          200,
+          600
+        ],
+        "id": "harbor:nadir_33",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2300,
+          0,
+          500
+        ],
+        "id": "harbor:nadir_34",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          1900,
+          0,
+          500
+        ],
+        "id": "harbor:nadir_35",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          2700,
+          0,
+          500
+        ],
+        "id": "harbor:nadir_36",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          2200,
+          0,
+          700
+        ],
+        "id": "harbor:nadir_37",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          2100,
+          0,
+          700
+        ],
+        "id": "harbor:nadir_38",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          2100,
+          100,
+          700
+        ],
+        "id": "harbor:nadir_39",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      }
+    ],
+    "schema": 1
+  },
+  "story": {
+    "id": "nadir:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "nadir:outside",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Request access",
+        "who": "",
+        "x": 10,
+        "y": 70
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "nadir:inside",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Clearance granted",
+        "who": "",
+        "x": 680,
+        "y": 70
+      },
+      {
+        "amount": 0,
+        "body": "Your suit is clear.",
+        "dest": "nadir:inside",
+        "effect": 0,
+        "id": "nadir:pass",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "nadir:outside",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Can I enter the lab?",
+        "who": "harbor:bea",
+        "x": 330,
+        "y": 60
+      }
+    ],
+    "schema": 1,
+    "title": "Nadir Station",
+    "world": "harbor"
+  }
+}
