@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "saltway",
+  "title": "Copper Quay  /  Trade roads",
+  "names": {
+    "saltway:town1": "Copper Quay",
+    "saltway:post1": "Orin",
+    "saltway:town2": "Saltmere",
+    "saltway:post2": "Vera",
+    "saltway:town3": "Reed Hall",
+    "saltway:post3": "Mira",
+    "saltway:town4": "East Turn",
+    "saltway:courier1": "Elia",
+    "saltway:courier2": "Tomas"
+  },
+  "span": 24,
+  "extent": [
+    5,
+    4
+  ],
+  "labels": [
+    [
+      "Copper Quay",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Saltmere"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ],
+    [
+      "Reed Hall",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "East Turn"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ]
+  ],
+  "spawn": [
+    9,
+    15
+  ],
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.2,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  },
+  "sky": "acd6eb",
+  "ambient": "ede5ce",
+  "fog": "d0e3df",
+  "cells": "res://districts/saltway",
+  "entry": "res://saltway.tscn",
+  "simulation": "saltway",
+  "edit": "saltway",
+  "save": "saltway",
+  "packs": [
+    "core",
+    "saltway"
+  ]
+}

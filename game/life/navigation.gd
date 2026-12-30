@@ -1,0 +1,258 @@
+@tool
+extends RefCounted
+# Centimetres in the simulation. One graph vertex per metre. No scene queries.
+const STEP=25
+var actions=LifePlanner.new()
+var grid=AStarGrid2D.new()
+var doors={}
+var blocks=[]
+var walls=[]
+var footprint={}
+var posts={}
+var units={}
+var dirty=0
+var stats={"moves":0,"detours":0,"waits":0,"invalidations":0,"searches":0}
+
+static func tile(pos):
+	return Vector2i(roundi(pos[0]*.01),roundi(pos[1]*.01))
+
+static func cm(point):
+	return [point.x*100,point.y*100]
+
+static func point(p):
+	return p is Array and p.size()==2 and (p[0] is float or p[0] is int) and (p[1] is float or p[1] is int) and p[0]==floor(p[0]) and p[1]==floor(p[1])
+
+# Even coordinates are vertices. Odd/even and even/odd are whole swept
+# edges. Odd/odd is forbidden so a search cannot turn midway through a step.
+var fixed={}
+var gates={}
+func block(x,z,w,d,gate=""):
+	var cells=[]
+	var low=Vector2(x-w*.5-.33,z-d*.5-.33)*2
+	var high=Vector2(x+w*.5+.33,z+d*.5+.33)*2
+	for i in range(maxi(2,ceili(low.x)-1),mini(grid.region.end.x,floori(high.x)+2)):
+		for j in range(maxi(2,ceili(low.y)-1),mini(grid.region.end.y,floori(high.y)+2)):
+			if i%2 and j%2: continue
+			# Intersect the entire segment [centre-half, centre+half] with
+			# the expanded obstacle, including tangencies and both endpoints.
+			if i+i%2<low.x or i-i%2>high.x or j+j%2<low.y or j-j%2>high.y: continue
+			var node=Vector2i(i,j)
+			grid.set_point_solid(node,true)
+			if gate=="":
+				fixed[node]=true
+			else:
+				gates[gate][node]=true
+				if not i%2 and not j%2: cells.append(node/2)
+	return cells
+
+func available(node,flags):
+	if not grid.region.has_point(node) or node in fixed: return false
+	for id in gates:
+		if node in gates[id] and not flags.get(id,true): return false
+	return true
+
+func configure(pack):
+	var data=pack.rules.navigation
+	if not data is Dictionary or not point(data.get("extent")): return "Grid extent required"
+	var size=Vector2i(data.extent[0],data.extent[1])*24
+	if size.x<24 or size.y<24 or size.x*size.y>16384: return "Invalid navigation bounds"
+	grid.region=Rect2i(Vector2i.ONE*2,size*2-Vector2i.ONE*3)
+	grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_NEVER
+	grid.default_compute_heuristic=AStarGrid2D.HEURISTIC_MANHATTAN
+	grid.default_estimate_heuristic=AStarGrid2D.HEURISTIC_MANHATTAN
+	grid.update()
+	for i in range(3,grid.region.end.x,2):
+		for j in range(3,grid.region.end.y,2): grid.set_point_solid(Vector2i(i,j),true)
+	if not data.get("geometry") is Array or data.geometry.size()>512: return "Invalid geometry"
+	for box in data.geometry:
+		if not box is Array or box.size()!=7: return "Expected x,z,width,depth,height,base,colour"
+		for i in 6:
+			if not (box[i] is float or box[i] is int) or not is_finite(box[i]) or box[i]<0 or box[i]>1024: return "Invalid box dimension"
+		if box[2]<=0 or box[3]<=0 or box[4]<=0 or not box[6] is String or not Color.html_is_valid(box[6]): return "Invalid block"
+		if box[5]<1.9: block(box[0],box[1],box[2],box[3])
+	var defs={}
+	for d in pack.definitions: defs[d.id]=d
+	var starts={}
+	for row in pack.instances:
+		if not point([row.x,row.z]): return row.id+" needs metre coordinates"
+		var cell=Vector2i(row.x,row.z)
+		if not grid.region.has_point(cell*2): return row.id+" outside navigation bounds"
+		if row.has("mind"):
+			if cell in starts: return "Duplicate start"
+			starts[cell]=row.id
+			continue
+		if not defs.has(row.definition): return "Navigation needs local collider definitions"
+		var def=defs[row.definition]
+		if not def.has("size") or def.size.size()!=3 or int(row.get("yaw",0))%90!=0: return "Expected axis aligned box"
+		var w=def.size[0]
+		var d=def.size[2]
+		if int(row.get("yaw",0))%180!=0:
+			w=def.size[2]
+			d=def.size[0]
+		if def.kind=="door":
+			doors[row.id]=[row.x,row.z,w,d]
+			continue
+		block(row.x,row.z,w,d)
+		if row.has("site"):
+			if not point(row.get("use")) or cell.distance_to(Vector2i(row.use[0],row.use[1]))>2.5: return row.id+" invalid interaction anchor"
+			footprint[row.id]=cm(Vector2i(row.use[0],row.use[1]))
+			if row.site.staff!="":
+				if not point(row.get("post")) or cell.distance_to(Vector2i(row.post[0],row.post[1]))>3: return "Invalid staff station"
+				if row.site.staff in posts: return "Duplicate staff assignment"
+				posts[row.site.staff]=cm(Vector2i(row.post[0],row.post[1]))
+				units[row.site.staff]=row.id
+	for id in doors:
+		var b=doors[id]
+		gates[id]={}
+		var cells=block(b[0],b[1],b[2],b[3],id)
+		doors[id]=cells
+	for at in starts:
+		if grid.is_point_solid(at*2): return "Blocked resident "+starts[at]
+	for p in footprint.values()+posts.values():
+		if not walkable(tile(p)): return "Blocked service anchor "+str(p)
+	sync({})
+	return ""
+
+func walkable(at):
+	return grid.region.has_point(at*2) and not grid.is_point_solid(at*2)
+
+func sync(flags):
+	for id in doors:
+		for node in gates[id]: grid.set_point_solid(node,not available(node,flags))
+
+func door(sim,id,opened):
+	var state=sim.state
+	if not doors.has(id) or state.gates[id]==opened: return false
+	if not opened:
+		for person in sim.ids:
+			var p=tile(state.people[person].pos)
+			var q=tile(state.steps.get(person,state.people[person].pos))
+			if p+q in gates[id]: return false
+	state.gates[id]=opened
+	state.revision+=1
+	stats.invalidations+=1
+	sync(state.gates)
+	for person in sim.ids:
+		var a=state.people[person]
+		if a.task.is_empty():
+			a.cool.clear()
+			a.wake=state.tick+1
+		elif not a.task.end:
+			sim.trace(person,{"event":"route invalidated","door":id,"revision":state.revision})
+	return true
+
+func route(start,finish,occupied={}):
+	var src=tile(start)
+	var dest=tile(finish)
+	if not walkable(src) or not walkable(dest) or dest in occupied: return []
+	var blocked=[]
+	for at in occupied:
+		if at!=src and walkable(at):
+			grid.set_point_solid(at*2,true)
+			blocked.append(at)
+	stats.searches+=1
+	var raw=grid.get_id_path(src*2,dest*2)
+	var path=[]
+	for i in range(0,raw.size(),2): path.append(raw[i]/2)
+	for at in blocked: grid.set_point_solid(at*2,false)
+	return path
+
+func approach(sim,id,op,target):
+	if op=="eat": return sim.state.people[id].pos
+	if op=="staff": return posts[id]
+	if op=="request":
+		var at=tile(sim.location(target))
+		var best=[]
+		var length=100000
+		for adj in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			var p=cm(at+adj)
+			var path=route(sim.state.people[id].pos,p)
+			if path and path.size()<length:
+				best=p
+				length=path.size()
+		return best
+	return footprint[target]
+
+func interpolate(state,id):
+	var p=state.people[id].pos
+	if not state.steps.has(id): return p
+	var q=state.steps[id]
+	var f=state.tick%STEP
+	return [actions.motion(p[0],q[0],f),actions.motion(p[1],q[1],f)]
+
+func arrive(sim):
+	for id in sim.state.steps:
+		sim.state.people[id].pos=sim.state.steps[id]
+	sim.state.steps.clear()
+
+func dispatch(sim):
+	var s=sim.state
+	var occupied={}
+	for id in sim.ids: occupied[tile(s.people[id].pos)]=id
+	var order=sim.ids.duplicate()
+	# Rotate priority at each synchronized movement boundary.
+	for i in (s.tick/STEP)%order.size(): order.append(order.pop_front())
+	for id in order:
+		var a=s.people[id]
+		var t=a.task
+		if t.is_empty() or t.end or t.dest==a.pos: continue
+		var path=[]
+		if t.get("topology",-1)==s.revision and t.get("route",[]):
+			path.append(tile(a.pos))
+			for q in t.route: path.append(tile(q))
+		else: path=route(a.pos,t.dest)
+		if path.is_empty():
+			sim.fail(id,"no route")
+			continue
+		if path.size()==1: continue
+		if path[1] in occupied:
+			var obstruction=occupied[path[1]]
+			var resting=s.people[obstruction]
+			if resting.task.is_empty() and not s.steps.has(obstruction) and not posts.has(obstruction) and not resting.essential:
+				for dir in [Vector2i.DOWN,Vector2i.RIGHT,Vector2i.UP,Vector2i.LEFT]:
+					var aside=path[1]+dir
+					if walkable(aside) and not grid.is_point_solid(path[1]+aside) and not occupied.has(aside):
+						s.steps[obstruction]=cm(aside)
+						occupied[aside]=obstruction
+						stats.detours+=1
+						break
+			path=route(a.pos,t.dest,occupied)
+			if path.is_empty():
+				stats.waits+=1
+				t.wait+=1
+				if t.wait>=8: sim.fail(id,"congestion")
+				continue
+			stats.detours+=1
+		t.route=[]
+		t.topology=s.revision
+		for j in range(2,path.size()): t.route.append(cm(path[j]))
+		t.wait=0
+		stats.moves+=1
+		occupied[path[1]]=id
+		s.steps[id]=cm(path[1])
+
+func valid_state(data):
+	if not data.get("steps") is Dictionary or not data.get("gates") is Dictionary or not data.has("revision"): return false
+	if data.gates.size()!=doors.size(): return false
+	for id in doors:
+		if not data.gates.get(id) is bool: return false
+	var occupied={}
+	for id in data.people:
+		var a=data.people[id]
+		var p=tile(a.pos)
+		if p in occupied or not available(p*2,data.gates) or not point(a.pos) or a.pos[0]!=p.x*100 or a.pos[1]!=p.y*100: return false
+		occupied[p]=id
+		if a.task:
+			if not a.task.has("wait") or not a.task.get("route",[]) is Array: return false
+			var last=tile(data.steps.get(id,a.pos))
+			for pt in a.task.get("route",[]):
+				if not point(pt) or last.distance_to(tile(pt))!=1 or not grid.region.has_point(tile(pt)*2) or pt[0]!=tile(pt).x*100 or pt[1]!=tile(pt).y*100: return false
+				if a.task.get("topology")==data.revision and not available(last+tile(pt),data.gates): return false
+				last=tile(pt)
+	for id in data.steps:
+		var q=data.steps[id]
+		if not point(q) or not data.people.has(id) or q[0]!=tile(q).x*100 or q[1]!=tile(q).y*100 or tile(q) in occupied: return false
+		var src=tile(data.people[id].pos)
+		if tile(q).distance_to(src)!=1 or not available(src+tile(q),data.gates): return false
+		occupied[tile(q)]=id
+	return true

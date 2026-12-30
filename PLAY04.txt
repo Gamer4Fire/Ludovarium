@@ -1,0 +1,31 @@
+LUDOVARIUM   /   04   /   MILLWATER
+Private Windows x64 review. Keep the executable, PCK, DLL and notices together.
+
+Start Millwater.cmd to visit the settlement. Ludovarium.exe starts in Alderwick.
+From PowerShell use ./Ludovarium.exe -- world=vale or ./Ludovarium.exe -- world=vale low
+
+Move the mouse to look. WASD moves relative to the view. Hold Shift to run.
+V changes between first and third person. Esc releases the mouse, click to
+resume or press Esc again to quit. Releasing the mouse does not pause time.
+
+E interacts with nearby people and places. Select slots with 1, 2 or 3.
+F5 saves, F9 restores. F6 switches worlds and leaves unsaved progress behind.
+Use a new slot for the review. Keep older versions away from upgraded slots.
+
+In Millwater, Tab shows the residents. Approach the striped bakery stall.
+E closes or opens it. G takes a meal from available stock. G beside a resident
+gives a meal. T shares market news. E at the gold bell raises or clears an
+alarm. E by a bed reserves or releases it. F8 exports a decision snapshot to
+the project user folder for the Construction Kit. Saves and traces stay local.
+
+Optional preferences live in controls.cfg in the Godot project user folder
+%APPDATA%\Godot\app_userdata\Ludovarium - Ember Road
+Restart or switch worlds after editing. Omit any line to keep its default.
+Walking and running speeds are metres per second. Sensitivity is radians per pixel.
+
+[controls]
+walk=2.2
+run=5.3
+sensitivity=0.0025
+invert_y=false
+first_person=false

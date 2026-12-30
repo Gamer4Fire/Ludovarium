@@ -1,0 +1,819 @@
+{
+  "schema": 1,
+  "id": "vale",
+  "version": 1,
+  "requires": [
+    "core"
+  ],
+  "definitions": [
+    {
+      "id": "vale:shop",
+      "kind": "prop",
+      "scene": "res://kit/shop.tscn",
+      "label": "Shop",
+      "action": "Open or close",
+      "size": [
+        3,
+        2.5,
+        2
+      ]
+    },
+    {
+      "id": "vale:pantry",
+      "kind": "prop",
+      "scene": "res://kit/pantry.tscn",
+      "label": "Pantry",
+      "action": "Check supplies",
+      "size": [
+        1.2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vale:mill",
+      "kind": "prop",
+      "scene": "res://kit/mill.tscn",
+      "label": "Mill",
+      "action": "Check wages",
+      "size": [
+        2,
+        1.8,
+        1.5
+      ]
+    },
+    {
+      "id": "vale:bed",
+      "kind": "prop",
+      "scene": "res://kit/bed.tscn",
+      "label": "Bed",
+      "action": "Reserve or release",
+      "size": [
+        1.4,
+        0.8,
+        2
+      ]
+    },
+    {
+      "id": "vale:safe",
+      "kind": "prop",
+      "scene": "res://kit/safe.tscn",
+      "label": "Safe",
+      "action": "Sound or clear alarm",
+      "size": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "vale:iris_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Iris",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "vale:otto_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Otto",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "vale:nella_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Nella",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "vale:bram_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Bram",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "vale:mae_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Mae",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "vale:nel_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Nel",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "vale:val_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Val",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "vale:eden_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Eden",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60,
+          "x": 0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "vale:iris",
+      "definition": "vale:iris_type",
+      "x": 17,
+      "z": 11,
+      "mind": {
+        "role": "weaver",
+        "thrift": 3,
+        "social": 1,
+        "hunger": 85,
+        "fatigue": 10,
+        "food": 0,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {
+          "vale:nella": 80
+        },
+        "known": [
+          "vale:bakery",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell",
+          "vale:nella"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "vale:loom",
+        "essential": false,
+        "home": "vale:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:otto",
+      "definition": "vale:otto_type",
+      "x": 22,
+      "z": 11,
+      "mind": {
+        "role": "miller",
+        "thrift": 1,
+        "social": 7,
+        "hunger": 85,
+        "fatigue": 10,
+        "food": 0,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {
+          "vale:nella": 80
+        },
+        "known": [
+          "vale:bakery",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell",
+          "vale:nella"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "vale:loom",
+        "essential": false,
+        "home": "vale:bunk",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:nella",
+      "definition": "vale:nella_type",
+      "x": 20,
+      "z": 9,
+      "mind": {
+        "role": "baker",
+        "thrift": 1,
+        "social": 6,
+        "hunger": 22,
+        "fatigue": 30,
+        "food": 5,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {},
+        "known": [
+          "vale:bakery",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "",
+        "essential": true,
+        "home": "vale:loft",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:bram",
+      "definition": "vale:bram_type",
+      "x": 28,
+      "z": 12,
+      "mind": {
+        "role": "weaver",
+        "thrift": 2,
+        "social": 2,
+        "hunger": 15,
+        "fatigue": 14,
+        "food": 0,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {
+          "vale:nella": 80
+        },
+        "known": [
+          "vale:bakery",
+          "vale:grocer",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell",
+          "vale:nella"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "vale:loom",
+        "essential": false,
+        "home": "vale:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:mae",
+      "definition": "vale:mae_type",
+      "x": 32,
+      "z": 13,
+      "mind": {
+        "role": "carrier",
+        "thrift": 1,
+        "social": 5,
+        "hunger": 30,
+        "fatigue": 18,
+        "food": 1,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {
+          "vale:nella": 80
+        },
+        "known": [
+          "vale:bakery",
+          "vale:grocer",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell",
+          "vale:nella"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "vale:loom",
+        "essential": false,
+        "home": "vale:bunk",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:nel",
+      "definition": "vale:nel_type",
+      "x": 47,
+      "z": 10,
+      "mind": {
+        "role": "grocer",
+        "thrift": 2,
+        "social": 4,
+        "hunger": 13,
+        "fatigue": 31,
+        "food": 1,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {
+          "vale:nella": 80
+        },
+        "known": [
+          "vale:bakery",
+          "vale:grocer",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell",
+          "vale:nella"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "",
+        "essential": false,
+        "home": "vale:loft",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:val",
+      "definition": "vale:val_type",
+      "x": 56,
+      "z": 14,
+      "mind": {
+        "role": "miller",
+        "thrift": 1,
+        "social": 3,
+        "hunger": 52,
+        "fatigue": 72,
+        "food": 1,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {
+          "vale:nella": 80
+        },
+        "known": [
+          "vale:bakery",
+          "vale:grocer",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell",
+          "vale:nella"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "vale:press",
+        "essential": false,
+        "home": "vale:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:eden",
+      "definition": "vale:eden_type",
+      "x": 71,
+      "z": 10,
+      "mind": {
+        "role": "porter",
+        "thrift": 1,
+        "social": 8,
+        "hunger": 12,
+        "fatigue": 61,
+        "food": 1,
+        "cash": 6,
+        "reserve": 1,
+        "trust": {
+          "vale:nella": 80
+        },
+        "known": [
+          "vale:bakery",
+          "vale:grocer",
+          "vale:larder",
+          "vale:chest",
+          "vale:archive",
+          "vale:loom",
+          "vale:press",
+          "vale:cot",
+          "vale:bunk",
+          "vale:loft",
+          "vale:bell",
+          "vale:nella"
+        ],
+        "shift": [
+          0,
+          55000
+        ],
+        "employer": "vale:press",
+        "essential": false,
+        "home": "vale:bunk",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "vale:bakery",
+      "definition": "vale:shop",
+      "x": 19,
+      "z": 7,
+      "site": {
+        "kind": "shop",
+        "stock": 18,
+        "cash": 0,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "vale:nella",
+        "hours": [
+          0,
+          64000
+        ]
+      }
+    },
+    {
+      "id": "vale:grocer",
+      "definition": "vale:shop",
+      "x": 53,
+      "z": 7,
+      "site": {
+        "kind": "shop",
+        "stock": 18,
+        "cash": 0,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "vale:nel",
+        "hours": [
+          0,
+          64000
+        ]
+      }
+    },
+    {
+      "id": "vale:larder",
+      "definition": "vale:pantry",
+      "x": 13,
+      "z": 17,
+      "site": {
+        "kind": "pantry",
+        "stock": 3,
+        "cash": 0,
+        "open": true,
+        "owner": "vale:iris",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:chest",
+      "definition": "vale:pantry",
+      "x": 26,
+      "z": 17,
+      "site": {
+        "kind": "pantry",
+        "stock": 3,
+        "cash": 0,
+        "open": true,
+        "owner": "vale:otto",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:archive",
+      "definition": "vale:pantry",
+      "x": 42,
+      "z": 17,
+      "site": {
+        "kind": "pantry",
+        "stock": 1,
+        "cash": 0,
+        "open": true,
+        "owner": "",
+        "protected": true,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:loom",
+      "definition": "vale:mill",
+      "x": 30,
+      "z": 7,
+      "site": {
+        "kind": "mill",
+        "stock": 0,
+        "cash": 150,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:press",
+      "definition": "vale:mill",
+      "x": 65,
+      "z": 7,
+      "site": {
+        "kind": "mill",
+        "stock": 0,
+        "cash": 150,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:cot",
+      "definition": "vale:bed",
+      "x": 36,
+      "z": 17,
+      "site": {
+        "kind": "bed",
+        "stock": 0,
+        "cash": 0,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:bunk",
+      "definition": "vale:bed",
+      "x": 57,
+      "z": 17,
+      "site": {
+        "kind": "bed",
+        "stock": 0,
+        "cash": 0,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:loft",
+      "definition": "vale:bed",
+      "x": 82,
+      "z": 17,
+      "site": {
+        "kind": "bed",
+        "stock": 0,
+        "cash": 0,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    },
+    {
+      "id": "vale:bell",
+      "definition": "vale:safe",
+      "x": 23,
+      "z": 7,
+      "site": {
+        "kind": "safe",
+        "stock": 0,
+        "cash": 0,
+        "open": true,
+        "owner": "",
+        "protected": false,
+        "staff": "",
+        "hours": [
+          0,
+          86400
+        ]
+      }
+    }
+  ],
+  "rules": {
+    "schema": 1,
+    "needs": [
+      120,
+      180
+    ],
+    "relief": 70,
+    "shift_bonus": 150,
+    "work_score": 350,
+    "commitment": 75,
+    "day": 86400,
+    "travel_weight": 1,
+    "actions": {
+      "eat": {
+        "target": "self",
+        "cost": 1,
+        "duration": 85,
+        "food": -1,
+        "cash": 0
+      },
+      "buy": {
+        "target": "shop",
+        "cost": 1,
+        "duration": 55,
+        "food": 1,
+        "cash": -2
+      },
+      "retrieve": {
+        "target": "pantry",
+        "cost": 9,
+        "duration": 45,
+        "food": 1,
+        "cash": 0
+      },
+      "request": {
+        "target": "friend",
+        "cost": 12,
+        "duration": 70,
+        "food": 1,
+        "cash": 0
+      },
+      "work": {
+        "target": "mill",
+        "cost": 3,
+        "duration": 360,
+        "food": 0,
+        "cash": 3
+      },
+      "sleep": {
+        "target": "bed",
+        "cost": 1,
+        "duration": 540,
+        "food": 0,
+        "cash": 0
+      },
+      "escape": {
+        "target": "safe",
+        "cost": 1,
+        "duration": 30,
+        "food": 0,
+        "cash": 0
+      }
+    }
+  }
+}

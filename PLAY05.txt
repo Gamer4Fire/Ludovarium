@@ -1,0 +1,20 @@
+LUDOVARIUM / 05 / WESTHAVEN
+Private Windows x64 review. Extract everything into one directory. Run Play.cmd
+to start Westhaven. Ludovarium.exe alone opens the historical Alderwick start.
+For the low profile run .\Ludovarium.exe -- world=harbor low
+
+Move the mouse to look. WASD moves relative to the camera. Shift runs.
+V changes view. E operates nearby doors or facilities. F6 switches worlds.
+1, 2 and 3 select slots. F5 saves. F9 restores. Select an unused review slot.
+Esc releases the mouse. Click to resume or press Esc again to quit.
+
+Face the market hall and approach an entrance. Press E to bar the door.
+Residents can use the other entrance. Shut both to block access or reopen
+one to let traffic resume. Step out of the doorway before closing it.
+Walk through the hall to the market. Shop service requires staff at the post.
+G takes an available meal or gives one to a nearby resident. T shares shop
+news. E at the bell raises or clears an alarm. Tab shows all residents.
+F8 stores a decision snapshot locally for the Construction Kit.
+
+The navigation demo uses single-storey interiors in the streamed world.
+Switching worlds discards unsaved progress. No network connection is needed.

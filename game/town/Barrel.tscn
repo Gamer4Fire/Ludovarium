@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://private/Barrel.glb" id="model"]
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(0.8844999670982361,1.170072317123413,0.8621362447738647)
+[node name="Barrel" type="StaticBody3D"]
+[node name="Model" parent="." instance=ExtResource("model")]
+[node name="Collider" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.5850361585617065,0)
+shape = SubResource("box")

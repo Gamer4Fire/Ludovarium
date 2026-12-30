@@ -1,0 +1,32 @@
+LUDOVARIUM / 08A / PRIVATE WINDOWS REVIEW
+
+Extract the full archive before launching. Double-click Play.cmd for
+The Last Reedlight. Run Play.cmd deadband from a terminal for Deadband Nine.
+The EXE alone opens Alderwick. Direct commands from the Current folder are
+
+  Ludovarium.exe -- story=reedlight
+  Ludovarium.exe -- story=deadband
+
+Q speaks to the nearest available lead within 2.7 metres. Use 1 to 5 to
+choose a topic. Left and Right change pages. Q or Esc leaves the conversation.
+J opens the journal. Up and Down scroll. You can move while reading and the
+world keeps running. If someone walks away, approach and press Q again.
+
+The Last Reedlight
+Start at Windward. Walk east to Len, the market keeper by the first plaza.
+Ask about the lamp, ring the bell, and follow the south road to Wick. Visit
+the bed east of its plaza. The travelling witness Fran knows Pia. Catch her along the southern
+road or after she comes home. Return to Len and choose whether to open the
+east road or guard the lantern. A bad bluff can be repaired.
+
+Deadband Nine
+Find Iris near the west workshops in Millwater. Carry the survey meter,
+calibrate it with Iris and walk up to the cache at x26 along the south
+side. Ask Otto about the archive if you like. Return to Iris to negotiate
+payment for a repair or strip the relay. If you force the override, ask
+for the reset code. Iris needs enough scrip to pay you.
+
+Mouse look / WASD move / Shift run / V view / Esc release mouse
+I character / Tab people / E inspect / 1, 2, 3 select slot outside dialogue
+F5 save / F9 load / F10 explicit recovery / F6 leave for another world
+Each story uses its own save slots. F6 discards unsaved progress.

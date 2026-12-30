@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://life/room.gd" id="1"]
+[node name="District" type="StaticBody3D"]
+script=ExtResource("1")
+layout="res://packs/fairwater.json"
+tile=Vector2i(3,3)

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "ridgeway",
+  "title": "Woodbank  /  Trade roads",
+  "names": {
+    "ridgeway:town1": "Woodbank",
+    "ridgeway:post1": "Ren",
+    "ridgeway:town2": "Gorse Hill",
+    "ridgeway:post2": "Oak",
+    "ridgeway:town3": "Briar",
+    "ridgeway:post3": "Pip",
+    "ridgeway:town4": "Gully",
+    "ridgeway:courier1": "May",
+    "ridgeway:courier2": "Dell"
+  },
+  "span": 24,
+  "extent": [
+    5,
+    4
+  ],
+  "labels": [
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ],
+    [
+      "Briar",
+      "Wilds",
+      "Wilds",
+      "Gully",
+      "Wilds"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ],
+    [
+      "Woodbank",
+      "Wilds",
+      "Wilds",
+      "Gorse Hill",
+      "Wilds"
+    ]
+  ],
+  "spawn": [
+    9,
+    87
+  ],
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.2,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  },
+  "sky": "acd6eb",
+  "ambient": "ede5ce",
+  "fog": "d0e3df",
+  "cells": "res://districts/ridgeway",
+  "entry": "res://ridgeway.tscn",
+  "simulation": "ridgeway",
+  "edit": "ridgeway",
+  "save": "ridgeway",
+  "packs": [
+    "core",
+    "ridgeway"
+  ]
+}

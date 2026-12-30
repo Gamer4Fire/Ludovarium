@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "salt",
+  "title": "Salt Garden",
+  "span": 24,
+  "extent": [
+    2,
+    1
+  ],
+  "spawn": [
+    12,
+    14
+  ],
+  "cells": "res://salt",
+  "labels": [
+    [
+      "terrace",
+      "pools"
+    ]
+  ],
+  "sky": "ffc095",
+  "fog": "ffc88a",
+  "ambient": "fff3db",
+  "packs": [
+    "core",
+    "salt"
+  ],
+  "edit": "salt",
+  "save": "salt",
+  "entry": "res://salt.tscn",
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.65,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  }
+}

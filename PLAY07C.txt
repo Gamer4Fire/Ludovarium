@@ -1,0 +1,31 @@
+LUDOVARIUM / 07C / BELLFORD
+
+Private Windows x64 review. Extract the full archive and double-click Play.cmd.
+Running the executable by itself still starts Alderwick. Other choices include
+
+  Ludovarium.exe -- world=bellford low
+  Ludovarium.exe -- world=uplands
+  Ludovarium.exe -- world=bellford world-rate=16
+
+You start at Vale End. Press Tab to follow Wren's daily work at Bellford.
+Aden carries a unique parcel along the same road. Before they leave, walk
+up to Aden and press G to buy a spare meal for one coin. The parcel stays
+reserved. E inspects a person or operates a nearby barrier.
+
+The direct east road starts closed. Take the south road to Sedge, then
+go east to Long Bend and north to Bellford. Hold Shift to overtake Wren.
+Rue opens the post after 85 world seconds. Without intervention, Wren
+gets paid just under 128 world seconds after launch and gets home a
+little over 200 seconds after launch. Press Tab to check events.
+
+A world day lasts 1,440 seconds at normal speed. The Kit schedules seven
+days here. The world-rate option accelerates the calendar, including NPCs,
+while leaving the player's walk and run speeds alone. In Uplands compare
+Ira's commute with Dax's work in their home town.
+
+Mouse look / WASD move / Shift run / V view / Esc release mouse
+I character / Tab people / F8 export trace / 1, 2, 3 select slot
+F5 save / F9 load / F10 explicitly recover a compatible generation
+If a slot is protected, recover with F10, then select another empty slot
+before saving. Recovery never rewrites the source banks.
+F6 changes worlds and discards unsaved progress. Click to recapture.

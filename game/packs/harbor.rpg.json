@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "title": "Fantasy / Tidelands",
+  "attributes": {
+    "Might": 6,
+    "Will": 8
+  },
+  "skills": {
+    "Lore": 3,
+    "Sailing": 4
+  },
+  "derived": {
+    "Vitality": {
+      "base": 20,
+      "terms": {
+        "Might": 5
+      }
+    },
+    "Mana": {
+      "base": 5,
+      "terms": {
+        "Will": 4,
+        "Lore": 2
+      }
+    },
+    "Burden": {
+      "base": 10,
+      "terms": {
+        "Might": 3
+      }
+    }
+  },
+  "pools": [
+    "Vitality",
+    "Mana"
+  ],
+  "actors": {
+    "player": {
+      "Might": 10
+    },
+    "harbor:fen": {
+      "Lore": 8
+    }
+  },
+  "containers": {
+    "harbor:locker": {
+      "owner": "player",
+      "capacity": 2
+    }
+  },
+  "instances": {
+    "harbor:token": {
+      "bag": "player",
+      "item": "harbor:heirloom",
+      "count": 1
+    },
+    "harbor:supply": {
+      "bag": "player",
+      "item": "harbor:parts",
+      "count": 6
+    }
+  },
+  "layers": [
+    {
+      "id": "harbor",
+      "version": 1,
+      "items": [
+        {
+          "id": "harbor:food",
+          "name": "Flatbread",
+          "limit": 1000000,
+          "slot": "food"
+        },
+        {
+          "id": "harbor:money",
+          "name": "Crowns",
+          "limit": 1000000,
+          "slot": "cash"
+        },
+        {
+          "id": "harbor:heirloom",
+          "name": "Moon seal",
+          "limit": 1
+        },
+        {
+          "id": "harbor:parts",
+          "name": "Saffron",
+          "limit": 6
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "version": 2,
+      "items": [
+        {
+          "id": "harbor:parts",
+          "name": "Saffron",
+          "limit": 8,
+          "override": true
+        }
+      ]
+    }
+  ]
+}

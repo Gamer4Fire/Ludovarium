@@ -1,0 +1,1328 @@
+{
+  "schema": 1.0,
+  "id": "harbor",
+  "version": 1.0,
+  "requires": [
+    "core"
+  ],
+  "rules": {
+    "schema": 1.0,
+    "needs": [
+      120.0,
+      180.0
+    ],
+    "relief": 70.0,
+    "shift_bonus": 150.0,
+    "work_score": 350.0,
+    "commitment": 75.0,
+    "day": 86400.0,
+    "travel_weight": 1.0,
+    "actions": {
+      "eat": {
+        "target": "self",
+        "cost": 1.0,
+        "duration": 85.0,
+        "food": -1.0,
+        "cash": 0.0
+      },
+      "buy": {
+        "target": "shop",
+        "cost": 1.0,
+        "duration": 55.0,
+        "food": 1.0,
+        "cash": -2.0
+      },
+      "retrieve": {
+        "target": "pantry",
+        "cost": 9.0,
+        "duration": 45.0,
+        "food": 1.0,
+        "cash": 0.0
+      },
+      "request": {
+        "target": "friend",
+        "cost": 12.0,
+        "duration": 70.0,
+        "food": 1.0,
+        "cash": 0.0
+      },
+      "work": {
+        "target": "mill",
+        "cost": 3.0,
+        "duration": 360.0,
+        "food": 0.0,
+        "cash": 3.0
+      },
+      "sleep": {
+        "target": "bed",
+        "cost": 1.0,
+        "duration": 540.0,
+        "food": 0.0,
+        "cash": 0.0
+      },
+      "escape": {
+        "target": "safe",
+        "cost": 1.0,
+        "duration": 30.0,
+        "food": 0.0,
+        "cash": 0.0
+      }
+    },
+    "navigation": {
+      "geometry": [
+        [
+          22.0,
+          12.0,
+          2.0,
+          7.0,
+          1.35,
+          0.0,
+          "648084"
+        ],
+        [
+          23.0,
+          20.0,
+          1.0,
+          3.0,
+          2.0,
+          0.0,
+          "806450"
+        ],
+        [
+          38.0,
+          16.0,
+          3.0,
+          3.0,
+          1.65,
+          0.0,
+          "6f858a"
+        ],
+        [
+          49.0,
+          12.0,
+          1.4,
+          9.0,
+          1.7,
+          0.0,
+          "61757a"
+        ],
+        [
+          46.0,
+          21.0,
+          3.0,
+          2.0,
+          1.2,
+          0.0,
+          "955231"
+        ],
+        [
+          4.0,
+          20.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          4.0,
+          20.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          4.0,
+          20.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          15.0,
+          21.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          15.0,
+          21.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          15.0,
+          21.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          27.0,
+          21.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          27.0,
+          21.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          27.0,
+          21.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          45.0,
+          15.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          45.0,
+          15.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          45.0,
+          15.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          67.0,
+          17.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          67.0,
+          17.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          67.0,
+          17.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          63.0,
+          21.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          63.0,
+          21.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          63.0,
+          21.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          3.0,
+          4.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          3.0,
+          4.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          3.0,
+          4.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          68.0,
+          4.0,
+          0.55,
+          0.55,
+          2.9,
+          0.0,
+          "7d5035"
+        ],
+        [
+          68.0,
+          4.0,
+          2.6,
+          2.6,
+          2.8,
+          2.45,
+          "467d64"
+        ],
+        [
+          68.0,
+          4.0,
+          1.8,
+          1.8,
+          1.7,
+          4.0,
+          "6f9956"
+        ],
+        [
+          11.0,
+          2.0,
+          12.0,
+          0.4,
+          3.6,
+          0,
+          "bcd1cb"
+        ],
+        [
+          5.0,
+          7.0,
+          0.4,
+          10.4,
+          3.6,
+          0,
+          "bcd1cb"
+        ],
+        [
+          17.0,
+          7.0,
+          0.4,
+          10.4,
+          3.6,
+          0,
+          "bcd1cb"
+        ],
+        [
+          6.75,
+          12.0,
+          3.5,
+          0.4,
+          3.6,
+          0,
+          "bcd1cb"
+        ],
+        [
+          10.0,
+          12.0,
+          3,
+          0.5,
+          1,
+          2.6,
+          "684537"
+        ],
+        [
+          14.25,
+          12.0,
+          5.5,
+          0.4,
+          3.6,
+          0,
+          "bcd1cb"
+        ],
+        [
+          11.0,
+          7.0,
+          13.0,
+          11.0,
+          0.38,
+          3.6,
+          "684537"
+        ],
+        [
+          11.0,
+          12.0,
+          12.7,
+          0.58,
+          0.18,
+          3.32,
+          "684537"
+        ],
+        [
+          5.3,
+          12.0,
+          0.52,
+          0.6,
+          3.65,
+          0,
+          "684537"
+        ],
+        [
+          16.7,
+          12.0,
+          0.52,
+          0.6,
+          3.65,
+          0,
+          "684537"
+        ],
+        [
+          35.5,
+          2.0,
+          19.0,
+          0.4,
+          3.6,
+          0,
+          "f4cc87"
+        ],
+        [
+          26.0,
+          7.0,
+          0.4,
+          10.4,
+          3.6,
+          0,
+          "f4cc87"
+        ],
+        [
+          45.0,
+          7.0,
+          0.4,
+          10.4,
+          3.6,
+          0,
+          "f4cc87"
+        ],
+        [
+          27.75,
+          12.0,
+          3.5,
+          0.4,
+          3.6,
+          0,
+          "f4cc87"
+        ],
+        [
+          31.0,
+          12.0,
+          3,
+          0.5,
+          1,
+          2.6,
+          "684537"
+        ],
+        [
+          36.0,
+          12.0,
+          7.0,
+          0.4,
+          3.6,
+          0,
+          "f4cc87"
+        ],
+        [
+          41.0,
+          12.0,
+          3,
+          0.5,
+          1,
+          2.6,
+          "684537"
+        ],
+        [
+          43.75,
+          12.0,
+          2.5,
+          0.4,
+          3.6,
+          0,
+          "f4cc87"
+        ],
+        [
+          35.5,
+          7.0,
+          20.0,
+          11.0,
+          0.38,
+          3.6,
+          "684537"
+        ],
+        [
+          35.5,
+          12.0,
+          19.7,
+          0.58,
+          0.18,
+          3.32,
+          "684537"
+        ],
+        [
+          26.3,
+          12.0,
+          0.52,
+          0.6,
+          3.65,
+          0,
+          "684537"
+        ],
+        [
+          44.7,
+          12.0,
+          0.52,
+          0.6,
+          3.65,
+          0,
+          "684537"
+        ],
+        [
+          58.0,
+          2.0,
+          12.0,
+          0.4,
+          3.6,
+          0,
+          "d99577"
+        ],
+        [
+          52.0,
+          7.0,
+          0.4,
+          10.4,
+          3.6,
+          0,
+          "d99577"
+        ],
+        [
+          64.0,
+          7.0,
+          0.4,
+          10.4,
+          3.6,
+          0,
+          "d99577"
+        ],
+        [
+          53.25,
+          12.0,
+          2.5,
+          0.4,
+          3.6,
+          0,
+          "d99577"
+        ],
+        [
+          56.0,
+          12.0,
+          3,
+          0.5,
+          1,
+          2.6,
+          "684537"
+        ],
+        [
+          60.75,
+          12.0,
+          6.5,
+          0.4,
+          3.6,
+          0,
+          "d99577"
+        ],
+        [
+          58.0,
+          7.0,
+          13.0,
+          11.0,
+          0.38,
+          3.6,
+          "684537"
+        ],
+        [
+          58.0,
+          12.0,
+          12.7,
+          0.58,
+          0.18,
+          3.32,
+          "684537"
+        ],
+        [
+          52.3,
+          12.0,
+          0.52,
+          0.6,
+          3.65,
+          0,
+          "684537"
+        ],
+        [
+          63.7,
+          12.0,
+          0.52,
+          0.6,
+          3.65,
+          0,
+          "684537"
+        ]
+      ],
+      "ground": "8caf82",
+      "paint": [
+        [
+          12.0,
+          17.0,
+          24.0,
+          5.0,
+          "d9bb91"
+        ],
+        [
+          12.0,
+          14.6,
+          24.0,
+          0.14,
+          "d69b68"
+        ],
+        [
+          12.0,
+          19.4,
+          24.0,
+          0.14,
+          "d69b68"
+        ],
+        [
+          36.0,
+          17.0,
+          24.0,
+          5.0,
+          "d9bb91"
+        ],
+        [
+          36.0,
+          14.6,
+          24.0,
+          0.14,
+          "d69b68"
+        ],
+        [
+          36.0,
+          19.4,
+          24.0,
+          0.14,
+          "d69b68"
+        ],
+        [
+          60.0,
+          17.0,
+          24.0,
+          5.0,
+          "d9bb91"
+        ],
+        [
+          60.0,
+          14.6,
+          24.0,
+          0.14,
+          "d69b68"
+        ],
+        [
+          60.0,
+          19.4,
+          24.0,
+          0.14,
+          "d69b68"
+        ],
+        [
+          10.0,
+          13.5,
+          3.0,
+          3.0,
+          "dfc8a8"
+        ],
+        [
+          31.0,
+          13.5,
+          3.0,
+          3.0,
+          "dfc8a8"
+        ],
+        [
+          41.0,
+          13.5,
+          3.0,
+          3.0,
+          "dfc8a8"
+        ],
+        [
+          56.0,
+          13.5,
+          3.0,
+          3.0,
+          "dfc8a8"
+        ],
+        [
+          11.0,
+          7.0,
+          12.0,
+          10.0,
+          "c98f56"
+        ],
+        [
+          35.5,
+          7.0,
+          19.0,
+          10.0,
+          "c98f56"
+        ],
+        [
+          58.0,
+          7.0,
+          12.0,
+          10.0,
+          "c98f56"
+        ]
+      ],
+      "extent": [
+        3.0,
+        1.0
+      ]
+    }
+  },
+  "instances": [
+    {
+      "id": "harbor:market",
+      "definition": "harbor:shop",
+      "site": {
+        "kind": "shop",
+        "stock": 24.0,
+        "cash": 0.0,
+        "open": true,
+        "protected": false,
+        "owner": "",
+        "staff": "harbor:bea",
+        "hours": [
+          0.0,
+          86400.0
+        ]
+      },
+      "x": 36.0,
+      "z": 6.0,
+      "use": [
+        36.0,
+        8.0
+      ],
+      "post": [
+        35.0,
+        8.0
+      ]
+    },
+    {
+      "id": "harbor:loom",
+      "definition": "harbor:mill",
+      "site": {
+        "kind": "mill",
+        "stock": 0.0,
+        "cash": 150.0,
+        "open": true,
+        "protected": false,
+        "owner": "",
+        "staff": "",
+        "hours": [
+          0.0,
+          86400.0
+        ]
+      },
+      "x": 55.0,
+      "z": 6.0,
+      "use": [
+        55.0,
+        8.0
+      ]
+    },
+    {
+      "id": "harbor:cot",
+      "definition": "harbor:bed",
+      "site": {
+        "kind": "bed",
+        "stock": 0.0,
+        "cash": 0.0,
+        "open": true,
+        "protected": false,
+        "owner": "",
+        "staff": "",
+        "hours": [
+          0.0,
+          86400.0
+        ]
+      },
+      "x": 13.0,
+      "z": 6.0,
+      "use": [
+        13.0,
+        8.0
+      ]
+    },
+    {
+      "id": "harbor:bunk",
+      "definition": "harbor:bed",
+      "site": {
+        "kind": "bed",
+        "stock": 0.0,
+        "cash": 0.0,
+        "open": true,
+        "protected": false,
+        "owner": "",
+        "staff": "",
+        "hours": [
+          0.0,
+          86400.0
+        ]
+      },
+      "x": 7.0,
+      "z": 6.0,
+      "use": [
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "id": "harbor:cupboard",
+      "definition": "harbor:pantry",
+      "site": {
+        "kind": "pantry",
+        "stock": 4.0,
+        "cash": 0.0,
+        "open": true,
+        "protected": false,
+        "owner": "harbor:lin",
+        "staff": "",
+        "hours": [
+          0.0,
+          86400.0
+        ]
+      },
+      "x": 16.0,
+      "z": 20.0,
+      "use": [
+        16.0,
+        18.0
+      ]
+    },
+    {
+      "id": "harbor:relic",
+      "definition": "harbor:pantry",
+      "site": {
+        "kind": "pantry",
+        "stock": 1.0,
+        "cash": 0.0,
+        "open": true,
+        "protected": true,
+        "owner": "",
+        "staff": "",
+        "hours": [
+          0.0,
+          86400.0
+        ]
+      },
+      "x": 34.0,
+      "z": 4.0,
+      "use": [
+        34.0,
+        6.0
+      ]
+    },
+    {
+      "id": "harbor:bell",
+      "definition": "harbor:safe",
+      "site": {
+        "kind": "safe",
+        "stock": 0.0,
+        "cash": 0.0,
+        "open": true,
+        "protected": false,
+        "owner": "",
+        "staff": "",
+        "hours": [
+          0.0,
+          86400.0
+        ]
+      },
+      "x": 29.0,
+      "z": 20.0,
+      "use": [
+        29.0,
+        18.0
+      ]
+    },
+    {
+      "id": "harbor:bea",
+      "definition": "harbor:bea_type",
+      "x": 35.0,
+      "z": 8.0,
+      "mind": {
+        "role": "merchant",
+        "thrift": 1.0,
+        "social": 2.0,
+        "hunger": 9.0,
+        "fatigue": 5.0,
+        "food": 0.0,
+        "cash": 8.0,
+        "reserve": 1.0,
+        "trust": {},
+        "known": [
+          "harbor:market",
+          "harbor:loom",
+          "harbor:cot",
+          "harbor:bunk",
+          "harbor:cupboard",
+          "harbor:relic",
+          "harbor:bell"
+        ],
+        "shift": [
+          0.0,
+          80000.0
+        ],
+        "employer": "",
+        "essential": true,
+        "home": "harbor:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "harbor:lin",
+      "definition": "harbor:lin_type",
+      "x": 17.0,
+      "z": 15.0,
+      "mind": {
+        "role": "weaver",
+        "thrift": 1.0,
+        "social": 2.0,
+        "hunger": 85.0,
+        "fatigue": 10.0,
+        "food": 0.0,
+        "cash": 8.0,
+        "reserve": 1.0,
+        "trust": {},
+        "known": [
+          "harbor:market",
+          "harbor:loom",
+          "harbor:cot",
+          "harbor:bunk",
+          "harbor:cupboard",
+          "harbor:relic",
+          "harbor:bell"
+        ],
+        "shift": [
+          0.0,
+          80000.0
+        ],
+        "employer": "harbor:loom",
+        "essential": false,
+        "home": "harbor:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "harbor:sol",
+      "definition": "harbor:sol_type",
+      "x": 61.0,
+      "z": 14.0,
+      "mind": {
+        "role": "porter",
+        "thrift": 1.0,
+        "social": 2.0,
+        "hunger": 8.0,
+        "fatigue": 88.0,
+        "food": 0.0,
+        "cash": 8.0,
+        "reserve": 1.0,
+        "trust": {},
+        "known": [
+          "harbor:market",
+          "harbor:loom",
+          "harbor:cot",
+          "harbor:bunk",
+          "harbor:cupboard",
+          "harbor:relic",
+          "harbor:bell"
+        ],
+        "shift": [
+          0.0,
+          80000.0
+        ],
+        "employer": "",
+        "essential": false,
+        "home": "harbor:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "harbor:fen",
+      "definition": "harbor:fen_type",
+      "x": 15.0,
+      "z": 17.0,
+      "mind": {
+        "role": "tailor",
+        "thrift": 1.0,
+        "social": 2.0,
+        "hunger": 10.0,
+        "fatigue": 9.0,
+        "food": 0.0,
+        "cash": 8.0,
+        "reserve": 1.0,
+        "trust": {},
+        "known": [
+          "harbor:market",
+          "harbor:loom",
+          "harbor:cot",
+          "harbor:bunk",
+          "harbor:cupboard",
+          "harbor:relic",
+          "harbor:bell"
+        ],
+        "shift": [
+          0.0,
+          80000.0
+        ],
+        "employer": "harbor:loom",
+        "essential": false,
+        "home": "harbor:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "harbor:gia",
+      "definition": "harbor:gia_type",
+      "x": 42.0,
+      "z": 17.0,
+      "mind": {
+        "role": "baker",
+        "thrift": 1.0,
+        "social": 2.0,
+        "hunger": 75.0,
+        "fatigue": 2.0,
+        "food": 0.0,
+        "cash": 8.0,
+        "reserve": 1.0,
+        "trust": {},
+        "known": [
+          "harbor:market",
+          "harbor:loom",
+          "harbor:cot",
+          "harbor:bunk",
+          "harbor:cupboard",
+          "harbor:relic",
+          "harbor:bell"
+        ],
+        "shift": [
+          0.0,
+          80000.0
+        ],
+        "employer": "",
+        "essential": false,
+        "home": "harbor:cot",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "harbor:rob",
+      "definition": "harbor:rob_type",
+      "x": 54.0,
+      "z": 17.0,
+      "mind": {
+        "role": "assistant",
+        "thrift": 1.0,
+        "social": 2.0,
+        "hunger": 11.0,
+        "fatigue": 8.0,
+        "food": 2.0,
+        "cash": 8.0,
+        "reserve": 1.0,
+        "trust": {},
+        "known": [
+          "harbor:market",
+          "harbor:loom",
+          "harbor:cot",
+          "harbor:bunk",
+          "harbor:cupboard",
+          "harbor:relic",
+          "harbor:bell"
+        ],
+        "shift": [
+          0.0,
+          80000.0
+        ],
+        "employer": "",
+        "essential": false,
+        "home": "harbor:bunk",
+        "goals": [
+          "eat",
+          "sleep",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "harbor:door10",
+      "definition": "harbor:door",
+      "x": 10.0,
+      "z": 12.0
+    },
+    {
+      "id": "harbor:door31",
+      "definition": "harbor:door",
+      "x": 31.0,
+      "z": 12.0
+    },
+    {
+      "id": "harbor:door41",
+      "definition": "harbor:door",
+      "x": 41.0,
+      "z": 12.0
+    },
+    {
+      "id": "harbor:door56",
+      "definition": "harbor:door",
+      "x": 56.0,
+      "z": 12.0
+    }
+  ],
+  "definitions": [
+    {
+      "id": "harbor:shop",
+      "kind": "prop",
+      "scene": "res://kit/shop.tscn",
+      "label": "Shop",
+      "action": "Open or close",
+      "size": [
+        3.0,
+        2.5,
+        2.0
+      ]
+    },
+    {
+      "id": "harbor:pantry",
+      "kind": "prop",
+      "scene": "res://kit/pantry.tscn",
+      "label": "Pantry",
+      "action": "Check supplies",
+      "size": [
+        1.2,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "harbor:mill",
+      "kind": "prop",
+      "scene": "res://kit/mill.tscn",
+      "label": "Mill",
+      "action": "Check wages",
+      "size": [
+        2.0,
+        1.8,
+        1.5
+      ]
+    },
+    {
+      "id": "harbor:bed",
+      "kind": "prop",
+      "scene": "res://kit/bed.tscn",
+      "label": "Bed",
+      "action": "Reserve or release",
+      "size": [
+        1.4,
+        0.8,
+        2.0
+      ]
+    },
+    {
+      "id": "harbor:safe",
+      "kind": "prop",
+      "scene": "res://kit/safe.tscn",
+      "label": "Safe",
+      "action": "Sound or clear alarm",
+      "size": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "id": "harbor:door",
+      "kind": "door",
+      "scene": "res://kit/gate.tscn",
+      "label": "Hall door",
+      "action": "Open passage",
+      "close": "Bar passage",
+      "size": [
+        2.4,
+        2.6,
+        0.32
+      ]
+    },
+    {
+      "id": "harbor:bea_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Bea",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60.0,
+          "x": 0.0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "harbor:lin_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Lin",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60.0,
+          "x": 0.0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "harbor:sol_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Sol",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60.0,
+          "x": 0.0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "harbor:fen_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Fen",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60.0,
+          "x": 0.0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "harbor:gia_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Gia",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60.0,
+          "x": 0.0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    },
+    {
+      "id": "harbor:rob_type",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Rob",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60.0,
+          "x": 0.0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    }
+  ]
+}

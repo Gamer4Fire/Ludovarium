@@ -1,0 +1,29 @@
+LUDOVARIUM / 07D / FAIRWATER
+
+Private Windows x64 review. Extract the whole archive and run Play.cmd.
+Opening Ludovarium.exe by itself starts Alderwick.
+
+  Ludovarium.exe -- world=fairwater low
+  Ludovarium.exe -- world=ridgeway
+  Ludovarium.exe -- world=fairwater world-rate=16
+
+At Windward, press Tab to follow Fran's commute to Fairwater.
+Dean carries a unique parcel. Before departure, approach Dean and press G
+to buy a spare meal for one coin. The parcel stays reserved.
+K deposits a meal into your personal locker and L deposits a coin.
+Hold Shift with K or L to withdraw one. The locker travels with your save.
+Beds are not storage. E inspects a person or operates a nearby barrier.
+
+The direct east road starts closed. Go south to Wick, east to Flint
+and north to Fairwater. Pia starts duty after 85 world seconds.
+A day lasts 1,440 seconds at normal speed. Higher world-rate accelerates
+residents and the calendar independently of your own walking speed.
+Work continues after pay runs out. Check Tab for the latest events.
+In Ridgeway compare May's commute and Dell's local job.
+
+Mouse look / WASD move / Shift run / V view / Esc release mouse
+I character / Tab people / F8 export trace / 1, 2, 3 select slot
+F5 save / F9 load / F10 explicitly recover a compatible generation
+If a slot is protected, recover with F10 and select another empty slot
+before saving. Recovery leaves the source banks intact.
+F6 changes worlds and discards unsaved progress. Click to recapture.

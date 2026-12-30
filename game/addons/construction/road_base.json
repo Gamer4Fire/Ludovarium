@@ -1,0 +1,119 @@
+{
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.2,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  },
+  "definitions": [
+    {
+      "id": "gate",
+      "kind": "door",
+      "scene": "res://kit/gate.tscn",
+      "label": "Hall door",
+      "action": "Open passage",
+      "close": "Bar passage",
+      "size": [
+        2.4,
+        2.6,
+        0.32
+      ]
+    },
+    {
+      "id": "bed",
+      "kind": "prop",
+      "scene": "res://kit/bed.tscn",
+      "label": "Bed",
+      "action": "Reserve or release",
+      "size": [
+        1.4,
+        0.8,
+        2.0
+      ]
+    },
+    {
+      "id": "person",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Lin",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 60.0,
+          "x": 0.0,
+          "clip": "Idle",
+          "line": "At home."
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "schema": 1.0,
+    "needs": [
+      120.0,
+      180.0
+    ],
+    "relief": 70.0,
+    "shift_bonus": 150.0,
+    "work_score": 350.0,
+    "commitment": 75.0,
+    "day": 86400.0,
+    "travel_weight": 1.0,
+    "actions": {
+      "eat": {
+        "target": "self",
+        "cost": 1.0,
+        "duration": 85.0,
+        "food": -1.0,
+        "cash": 0.0
+      },
+      "buy": {
+        "target": "shop",
+        "cost": 1.0,
+        "duration": 55.0,
+        "food": 1.0,
+        "cash": -2.0
+      },
+      "retrieve": {
+        "target": "pantry",
+        "cost": 9.0,
+        "duration": 45.0,
+        "food": 1.0,
+        "cash": 0.0
+      },
+      "request": {
+        "target": "friend",
+        "cost": 12.0,
+        "duration": 70.0,
+        "food": 1.0,
+        "cash": 0.0
+      },
+      "work": {
+        "target": "mill",
+        "cost": 3.0,
+        "duration": 360.0,
+        "food": 0.0,
+        "cash": 3.0
+      },
+      "sleep": {
+        "target": "bed",
+        "cost": 1.0,
+        "duration": 540.0,
+        "food": 0.0,
+        "cash": 0.0
+      },
+      "escape": {
+        "target": "safe",
+        "cost": 1.0,
+        "duration": 30.0,
+        "food": 0.0,
+        "cash": 0.0
+      }
+    }
+  }
+}

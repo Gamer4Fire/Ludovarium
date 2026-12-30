@@ -1,0 +1,66 @@
+[gd_scene format=3]
+[ext_resource path="res://road.gd" type="Script" id="1"]
+[ext_resource path="res://marker.gd" type="Script" id="2"]
+[node name="Road" type="Node3D"]
+script = ExtResource("1")
+[node name="cedar" type="Marker3D" parent="."]
+position = Vector3(-2,0,0)
+script = ExtResource("2")
+key = "cedar"
+kind = 0
+inside = false
+[node name="Ada" type="Marker3D" parent="."]
+position = Vector3(1,0,-1)
+script = ExtResource("2")
+key = "Ada"
+kind = 1
+inside = false
+[node name="inn" type="Marker3D" parent="."]
+position = Vector3(4,0,-3)
+script = ExtResource("2")
+key = "inn"
+kind = 2
+inside = false
+[node name="Tor" type="Marker3D" parent="."]
+position = Vector3(17,0,-1)
+script = ExtResource("2")
+key = "Tor"
+kind = 1
+inside = false
+[node name="lake" type="Marker3D" parent="."]
+position = Vector3(21,0,1)
+script = ExtResource("2")
+key = "lake"
+kind = 0
+inside = false
+[node name="Mira" type="Marker3D" parent="."]
+position = Vector3(39,0,0)
+script = ExtResource("2")
+key = "Mira"
+kind = 1
+inside = false
+[node name="ridge" type="Marker3D" parent="."]
+position = Vector3(58,0,-1)
+script = ExtResource("2")
+key = "ridge"
+kind = 0
+inside = false
+[node name="end" type="Marker3D" parent="."]
+position = Vector3(80,0,1)
+script = ExtResource("2")
+key = "end"
+kind = 0
+inside = false
+[node name="return" type="Marker3D" parent="."]
+position = Vector3(0,0,-4)
+script = ExtResource("2")
+key = "return"
+kind = 2
+inside = true
+[node name="loft" type="Marker3D" parent="."]
+position = Vector3(3,0,0)
+script = ExtResource("2")
+key = "loft"
+kind = 0
+inside = true
+

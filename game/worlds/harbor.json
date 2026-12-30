@@ -1,0 +1,44 @@
+{
+  "schema": 1.0,
+  "id": "harbor",
+  "title": "Westhaven",
+  "span": 24.0,
+  "extent": [
+    3.0,
+    1.0
+  ],
+  "spawn": [
+    32.0,
+    17.0
+  ],
+  "labels": [
+    [
+      "Hearth",
+      "Exchange",
+      "Foundry"
+    ]
+  ],
+  "sky": "b9daf5",
+  "fog": "c2dced",
+  "ambient": "e0e7fb",
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.2,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  },
+  "cells": "res://districts/harbor",
+  "entry": "res://harbor.tscn",
+  "simulation": "harbor",
+  "edit": "harbor",
+  "save": "harbor",
+  "packs": [
+    "core",
+    "harbor"
+  ]
+}

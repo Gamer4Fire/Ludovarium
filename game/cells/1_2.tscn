@@ -1,0 +1,53 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://town/Cart.tscn" id="Cart"]
+[ext_resource type="PackedScene" path="res://town/Barrel.tscn" id="Barrel"]
+[ext_resource type="PackedScene" path="res://town/Crate.tscn" id="Crate"]
+[ext_resource type="PackedScene" path="res://town/Bakery.scn" id="B"]
+[ext_resource type="PackedScene" path="res://town/Tree.tscn" id="E"]
+[ext_resource type="PackedScene" path="res://town/Lodge.scn" id="L"]
+[ext_resource type="PackedScene" path="res://town/Market.scn" id="M"]
+[ext_resource type="PackedScene" path="res://town/Street.scn" id="S"]
+[ext_resource type="PackedScene" path="res://kit/lintel.tscn" id="portal"]
+[sub_resource type="BoxShape3D" id="post"]
+size=Vector3(0.42,3.2,0.55)
+[sub_resource type="BoxShape3D" id="header"]
+size=Vector3(3.65,0.61,0.9)
+[node name="Block12" type="Node3D"]
+[node name="Street0" parent="." instance=ExtResource("S")]
+position = Vector3(12,0,12)
+[node name="Bakery0" parent="." instance=ExtResource("B")]
+position = Vector3(5,0,5)
+[node name="Market1" parent="." instance=ExtResource("M")]
+position = Vector3(19,0,5)
+[node name="Lodge2" parent="." instance=ExtResource("L")]
+position = Vector3(5,0,19)
+rotation = Vector3(0,3.141593,0)
+[node name="Market3" parent="." instance=ExtResource("M")]
+position = Vector3(19,0,19)
+rotation = Vector3(0,3.141593,0)
+[node name="Elm12" parent="." instance=ExtResource("E")]
+position = Vector3(1,0,8)
+[node name="Elm13" parent="." instance=ExtResource("E")]
+position = Vector3(23,0,16)
+[node name="Elm14" parent="." instance=ExtResource("E")]
+position = Vector3(8,0,23)
+[node name="Elm15" parent="." instance=ExtResource("E")]
+position = Vector3(16,0,1)
+[node name="Crate" parent="." instance=ExtResource("Crate")]
+position = Vector3(7.5,0,8.1)
+[node name="Barrel" parent="." instance=ExtResource("Barrel")]
+position = Vector3(6.5,0,8.1)
+[node name="Cart" parent="." instance=ExtResource("Cart")]
+position = Vector3(16.45,0,11.6)
+[node name="Frame" parent="." instance=ExtResource("portal")]
+position=Vector3(12,0,8)
+[node name="Post" type="StaticBody3D" parent="."]
+[node name="Column-1" type="CollisionShape3D" parent="Post"]
+position=Vector3(10.56,1.6,8)
+shape=SubResource("post")
+[node name="Column1" type="CollisionShape3D" parent="Post"]
+position=Vector3(13.44,1.6,8)
+shape=SubResource("post")
+[node name="Header" type="CollisionShape3D" parent="Post"]
+position=Vector3(12,3.1,8)
+shape=SubResource("header")

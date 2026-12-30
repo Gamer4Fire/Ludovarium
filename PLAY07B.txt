@@ -1,0 +1,25 @@
+LUDOVARIUM / 07B / THE SALT ROAD
+
+Private Windows x64 review. Extract the complete ZIP and double-click Play.cmd.
+The launcher starts Saltway. Running the EXE alone starts Alderwick.
+For the second map run .\Ludovarium.exe -- world=fenloop
+For the low hardware profile run .\Ludovarium.exe -- world=saltway low
+
+Press Tab to follow the five residents. Elia and Tomas start work five
+seconds after launch. Follow them south along the open road toward Reed
+Hall, then east to East Turn and north to Saltmere. The red-brown gate on
+the direct east road starts closed. Hold Shift to keep up. Couriers share
+each road one at a time. A courier may stop at a junction for a meal.
+Without intervention the sales occur at 89.5 and 129.5 world seconds.
+The two contracts are one-shot. Restart for a fresh itinerary.
+
+To change the outcome, head east along the direct road. Press E beside
+its barrier to open it while a courier is still waiting at Copper Quay.
+A traveler already committed to a road finishes that leg before choosing
+again. E also inspects residents. An occupied road cannot be barred.
+
+Mouse look / WASD move / Shift run / V change view / Esc release mouse
+I character / Tab residents and recent events / F8 export local trace
+1, 2, 3 select slot / F5 save / F9 restore manually / F6 cycle worlds
+Save before switching worlds. Click to resume mouse capture.
+For the original journey run .\Ludovarium.exe -- world=highroad

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://private/Cart.glb" id="model"]
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(1.668050765991211,1.1520428657531738,3.1524319648742676)
+[node name="Cart" type="StaticBody3D"]
+[node name="Model" parent="." instance=ExtResource("model")]
+[node name="Collider" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.5760214328765869,0)
+shape = SubResource("box")

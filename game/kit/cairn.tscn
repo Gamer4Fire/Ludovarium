@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://kit/cairn.obj" id="mesh"]
+[sub_resource type="StandardMaterial3D" id="jade"]
+albedo_color=Color(0.02,0.6,0.43,1)
+metallic=0.3
+roughness=0.21
+[node name="Cairn" type="MeshInstance3D"]
+mesh=ExtResource("mesh")
+material_override=SubResource("jade")

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "title": "Settlement",
+  "attributes": {
+    "Endurance": 5
+  },
+  "skills": {
+    "Trade": 1
+  },
+  "derived": {
+    "Health": {
+      "base": 10,
+      "terms": {
+        "Endurance": 2
+      }
+    }
+  },
+  "pools": [
+    "Health"
+  ],
+  "actors": {},
+  "containers": {},
+  "instances": {
+    "saltway:parcel1": {
+      "bag": "saltway:courier1",
+      "item": "saltway:goods1",
+      "count": 1
+    },
+    "saltway:parcel2": {
+      "bag": "saltway:courier2",
+      "item": "saltway:goods2",
+      "count": 1
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "version": 1,
+      "items": [
+        {
+          "id": "base:meal",
+          "name": "Meals",
+          "slot": "food",
+          "limit": 1000000
+        },
+        {
+          "id": "base:coin",
+          "name": "Coins",
+          "slot": "cash",
+          "limit": 1000000
+        }
+      ]
+    },
+    {
+      "id": "saltway",
+      "version": 1,
+      "items": [
+        {
+          "id": "saltway:goods1",
+          "name": "Indigo dye",
+          "limit": 1
+        },
+        {
+          "id": "saltway:goods2",
+          "name": "Bronze bell",
+          "limit": 1
+        }
+      ]
+    }
+  ]
+}

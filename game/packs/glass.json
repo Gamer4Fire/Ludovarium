@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "glass",
+  "requires": [
+    "core"
+  ],
+  "definitions": [
+    {
+      "id": "glass:warden",
+      "kind": "npc",
+      "scene": "res://private/Walker.glb",
+      "label": "Relay technician",
+      "action": "Speak",
+      "schedule": [
+        {
+          "ticks": 180,
+          "x": -2,
+          "clip": "Idle",
+          "line": "Power stable. Checking the west relay."
+        },
+        {
+          "ticks": 300,
+          "x": 2,
+          "clip": "Walk",
+          "line": "Heading to the east relay."
+        },
+        {
+          "ticks": 180,
+          "x": 2,
+          "clip": "Idle",
+          "line": "The eastern relay is charging."
+        },
+        {
+          "ticks": 300,
+          "x": -2,
+          "clip": "Walk",
+          "line": "Returning to the west relay."
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "glass:relay",
+      "definition": "core:cache",
+      "x": 10,
+      "z": 38
+    },
+    {
+      "id": "glass:tech",
+      "definition": "glass:warden",
+      "x": 12,
+      "z": 33
+    },
+    {
+      "id": "glass:airlock",
+      "definition": "core:gate",
+      "x": 12,
+      "z": 29
+    },
+    {
+      "id": "glass:freight",
+      "definition": "core:crate",
+      "x": 15,
+      "z": 38
+    },
+    {
+      "id": "glass:far",
+      "definition": "core:cache",
+      "x": 84,
+      "z": 36
+    },
+    {
+      "id": "glass:tech2",
+      "definition": "glass:warden",
+      "x": 60,
+      "z": 34,
+      "phase": 350
+    }
+  ],
+  "version": 1
+}

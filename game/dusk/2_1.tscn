@@ -1,0 +1,140 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://kit/spire.tscn" id="spire"]
+[sub_resource type="StandardMaterial3D" id="ground"]
+albedo_color = Color(0.08,0.16,0.245,1)
+[sub_resource type="BoxMesh" id="floor"]
+size = Vector3(24,0.4,24)
+material = SubResource("ground")
+[sub_resource type="BoxShape3D" id="floorbox"]
+size = Vector3(24,0.4,24)
+[sub_resource type="BoxShape3D" id="column"]
+size = Vector3(1.3,7,1.3)
+[sub_resource type="StandardMaterial3D" id="light"]
+emission_enabled = true
+emission = Color(0.05,0.68,1,1)
+[sub_resource type="BoxMesh" id="strip"]
+size = Vector3(0.07,0.02,24)
+material = SubResource("light")
+[sub_resource type="StandardMaterial3D" id="lines"]
+albedo_color=Color(0.03,0.06,0.12,1)
+[sub_resource type="BoxMesh" id="seam"]
+size=Vector3(24,0.008,0.065)
+material=SubResource("lines")
+[sub_resource type="BoxMesh" id="edge"]
+size=Vector3(0.08,0.012,1.4)
+material=SubResource("light")
+[node name="Deck" type="StaticBody3D"]
+[node name="Tile" type="MeshInstance3D" parent="."]
+position = Vector3(12,-0.2,12)
+mesh = SubResource("floor")
+[node name="Floor" type="CollisionShape3D" parent="."]
+position = Vector3(12,-0.2,12)
+shape = SubResource("floorbox")
+[node name="Tower0" parent="." instance=ExtResource("spire")]
+position = Vector3(20,0,4)
+scale = Vector3(1,0.55,1)
+[node name="Hull0" type="CollisionShape3D" parent="."]
+position = Vector3(20,3.5,4)
+shape = SubResource("column")
+[node name="Lane0" type="MeshInstance3D" parent="."]
+position = Vector3(8,0,12)
+mesh = SubResource("strip")
+[node name="Tower1" parent="." instance=ExtResource("spire")]
+position = Vector3(4,0,4)
+scale = Vector3(1,0.77,1)
+[node name="Hull1" type="CollisionShape3D" parent="."]
+position = Vector3(4,3.5,4)
+shape = SubResource("column")
+[node name="Lane1" type="MeshInstance3D" parent="."]
+position = Vector3(8.25,0,12)
+mesh = SubResource("strip")
+[node name="Tower2" parent="." instance=ExtResource("spire")]
+position = Vector3(20,0,20)
+scale = Vector3(1,0.99,1)
+[node name="Hull2" type="CollisionShape3D" parent="."]
+position = Vector3(20,3.5,20)
+shape = SubResource("column")
+[node name="Lane2" type="MeshInstance3D" parent="."]
+position = Vector3(15.75,0,12)
+mesh = SubResource("strip")
+[node name="Tower3" parent="." instance=ExtResource("spire")]
+position = Vector3(4,0,20)
+scale = Vector3(1,1.21,1)
+[node name="Hull3" type="CollisionShape3D" parent="."]
+position = Vector3(4,3.5,20)
+shape = SubResource("column")
+[node name="Lane3" type="MeshInstance3D" parent="."]
+position = Vector3(16,0,12)
+mesh = SubResource("strip")
+[node name="Seam0" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,0)
+mesh=SubResource("seam")
+[node name="Edge6_0" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,1.5)
+mesh=SubResource("edge")
+[node name="Edge18_0" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,1.5)
+mesh=SubResource("edge")
+[node name="Seam1" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,3)
+mesh=SubResource("seam")
+[node name="Edge6_1" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,4.5)
+mesh=SubResource("edge")
+[node name="Edge18_1" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,4.5)
+mesh=SubResource("edge")
+[node name="Seam2" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,6)
+mesh=SubResource("seam")
+[node name="Edge6_2" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,7.5)
+mesh=SubResource("edge")
+[node name="Edge18_2" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,7.5)
+mesh=SubResource("edge")
+[node name="Seam3" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,9)
+mesh=SubResource("seam")
+[node name="Edge6_3" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,10.5)
+mesh=SubResource("edge")
+[node name="Edge18_3" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,10.5)
+mesh=SubResource("edge")
+[node name="Seam4" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,12)
+mesh=SubResource("seam")
+[node name="Edge6_4" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,13.5)
+mesh=SubResource("edge")
+[node name="Edge18_4" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,13.5)
+mesh=SubResource("edge")
+[node name="Seam5" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,15)
+mesh=SubResource("seam")
+[node name="Edge6_5" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,16.5)
+mesh=SubResource("edge")
+[node name="Edge18_5" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,16.5)
+mesh=SubResource("edge")
+[node name="Seam6" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,18)
+mesh=SubResource("seam")
+[node name="Edge6_6" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,19.5)
+mesh=SubResource("edge")
+[node name="Edge18_6" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,19.5)
+mesh=SubResource("edge")
+[node name="Seam7" type="MeshInstance3D" parent="."]
+position=Vector3(12,0,21)
+mesh=SubResource("seam")
+[node name="Edge6_7" type="MeshInstance3D" parent="."]
+position=Vector3(6,0,22.5)
+mesh=SubResource("edge")
+[node name="Edge18_7" type="MeshInstance3D" parent="."]
+position=Vector3(18,0,22.5)
+mesh=SubResource("edge")

@@ -1,0 +1,99 @@
+# Ludovarium capability roadmap
+
+The product is a lightweight toolkit for original single-player RPGs. The reference range spans the systemic character building of Morrowind, autonomous town life of Oblivion, accessible exploration of Skyrim, choices and consequences in Fallout 3 and New Vegas, and modular equipment and settlements in Fallout 4. The games are design references. Content, names, maps, dialogue, artwork and assets must be original or appropriately licensed. Planet generation, space travel and shipbuilding are outside this roadmap.
+
+## 07A status
+
+The historical tables below retain the 05 baseline. Subsequent prototypes added rule-driven character sheets and transfers (06), typed inventory and elapsed-time tests (07 review), and named journeys between two settlements (07A). [Road studio and its audit](REVIEW07A.md) demonstrate creation, interception, persistent ownership, one scheduled sale, gated travel and named first visits. The shared record is authoritative even when no views exist.
+
+Next gate is independent review of the two-town prototype. Future work could include road networks, multiple simultaneous trips and conflicts, more varied local schedules, independent author trials and scalable persistence. Treat demographic activation, households, production, trade policy, migration and long history as separate optional proposals. No aggregate feasibility claim follows from three named residents.
+
+## How to count a capability
+
+A demonstration earns prototype status. A reusable feature needs a documented schema, kit controls, validation, undo/redo, an exported build, migration tests and at least two independently authored examples using the same runtime. A commercial candidate additionally needs supported-version policy, legal clearance, performance budgets, diagnostics, accessibility and a successful handoff to an author outside the implementation team. One successful game is insufficient evidence.
+
+The tables describe target work and tests. Only the **05 baseline** column describes shipped prototype behavior. Stages are a proposed sequence, not dates or implementation commitments.
+
+| Stage | Focus | Exit gate before expanding |
+| --- | --- | --- |
+| A | Authoring, traversal and simulation reliability | A second author builds an exterior and connected interiors, diagnoses an unreachable service and releases an upgrade without a native rebuild. |
+| B | Rules, identities and story state | One dialogue, reputation and progression framework supports two unrelated campaigns and a save upgrade. |
+| C | Items, equipment and encounter simulation | One actor and effect model supports a fantasy encounter and a technology-based encounter without game-name branches. |
+| D | Long-lived parties, economies and player construction | Companion and building changes survive travel, offscreen time, edits, conflicting ownership and save restoration. |
+| E | Public creation and commercial delivery | An independent studio assembles, profiles, localizes, patches, packages and redistributes a rights-cleared game with the supported toolchain. |
+
+Mod compatibility, performance and release hygiene are continuous requirements from A. Authors should be able to omit entire feature families from a game.
+
+## World and actors
+
+| Capability | 05 baseline | Reusable tool and next work | Proof required |
+| --- | --- | --- | --- |
+| A · Exterior world authoring | Streamed 24 m cells, namespaced definitions, instances, placements, asset admission and kit validation | Layered terrain, water, roads, biomes, region lighting, weather, foliage scattering, snapping, previews, multi-selection, prefabs and deterministic generation seeds. Bake visibility, collision and distant representations. | Two landscapes share buildings and props. Editing one tile rebuilds only the affected neighborhood. Traverse seams under a fixed memory ceiling. |
+| A · Interiors | Walk-in single-storey rooms with real doors, shared collision and grid routing | Room and portal editor with linked interior spaces, keys, access permissions, schedules, floors, stairs, lifts, acoustics, detection volumes and lighting zones. | A multi-storey inn and a separate underground site support player and NPC round trips, blocked exits, schedule locks and saves on both sides. |
+| A · Navigation | Orthogonal one-metre grid, occupied-step avoidance, alternate paths and barred-door invalidation | Diagnose clearance by agent size, edit links and costs, support slopes and layered floors, bake hierarchical routes, invalidate dirty regions on moving obstacles. | Two maps route different body sizes and a following companion around a changed bridge. Show inaccessible targets with a cause. |
+| A · Autonomous life | Needs, personality, finite supplies, shifts, social requests, staffed service, interrupts and decision snapshots | Author reusable occupations, obligations, witness knowledge, risk, social memory, resource production, daily exceptions and recovery policies. Inspect why candidates failed. | Swap traits, employers and known resources across settlements. Replay loaded and unloaded days with identical transactions and protected state. |
+| A–B · Player and presentation | First/third person mouse controller, configurable locomotion, interaction and collision-aware camera | Input remapping, controller support, accessibility presets, body/face creation, animation states, swimming, climbing, stealth, audio cues and camera profiles. | Complete a route with two input devices and two rigs. Verify readable UI and safe camera behavior in tight spaces. |
+
+## Narrative and role-playing rules
+
+| Capability | 05 baseline | Reusable tool and next work | Proof required |
+| --- | --- | --- | --- |
+| B · Dialogue | Context labels and authored lines | Conversation graph with conditional topics, response history, speaker aliases, checks, disposition, interruption, subtitles, voice keys, localization and fallback. | The same graph changes responses by relationship and knowledge. Resume after interruption and identify unreachable lines before export. |
+| B · Quests and world consequences | Protected actors and objects only | Objective graph, stage predicates, optional branches, failure and recovery, timers, journal, encounter triggers, reusable job templates and versioned events. Route all effects through atomic world transactions. | Finish an original investigation through negotiation, discovery or a failed lead. Loading mid-branch never doubles rewards. Reassign or protect an essential role. |
+| B · Factions, reputation and law | Individual trust, ownership and access checks | Faction/rank editor, territory, asymmetric relations, disguise, witnessed crimes, evidence, bounty, forgiveness and separate local/global reputation. | One witnessed act changes services and dialogue in one region. Uninformed actors stay unaware until a report arrives. |
+| B · Character progression | Basic needs and personality only | Stat, skill and trait definitions, derived formulas, training and use-based progression, awarded experience, perks, attributes, leveling, respec and difficulty curves. | Author both a classless practice-based game and a level-and-perk game. Detect cyclic modifiers and preserve characters across tuning changes. |
+| B–C · Inventory and economy | Meal counts, cash, leases and limited transfers | Item archetypes, unique stacks, containers, weight, value, condition, theft, vendors, barter, restocking, trade UI and conserved transfers. | Move a uniquely modified item through a corpse, companion, vendor and stash. Interrupt a trade and verify exactly one owner. |
+| C · Equipment | No equipment system | Body slots, layered armor, two-handed rules, sockets, visible gear, equip restrictions, material variants, stat effects and first-person models. | One item library fits two compatible rigs. Equip, break, repair, unequip and reload without duplicated effects. |
+
+## Gameplay and construction
+
+| Capability | 05 baseline | Reusable tool and next work | Proof required |
+| --- | --- | --- | --- |
+| C · Shared encounters | Movement and actor state only | Data-driven effect definitions, teams, perception, stealth, detection, alerts, damage types, defenses, status durations, resistances and encounter reset policy. | Two unrelated rulesets reuse the same event, targeting and consequence system. Offscreen resolution obeys quest constraints. |
+| C · Melee | None | Attack windows, reach, swept hits, blocking, stagger, stamina, interrupts and animation events. | Switch weapon and body scale via data. Verify a single hit per target, consistent timing and wall obstruction across frame rates. |
+| C · Ranged | None | Projectile and hitscan definitions, bows and firearms, ammunition, reload, spread, aiming, cover, body zones and optional tactical time control. | A bow and a modular rifle share targeting and effect tools. Test obstruction, ammo accounting and save/load during reload. |
+| C · Magic and abilities | None | Cast styles, resource costs, concentration, area/target effects, summons, enchantments, custom combinations and effect stacking limits. | Build healing, an area hazard and a temporary summon from shared effect records. Verify cancellation and expiry offscreen. |
+| C–D · Crafting and modification | None | Recipes, workbench permissions, ingredients, salvage, repair, alchemy, enchantment, attachment conflicts, previews and reversible modifications. | Author an herbal recipe and a component upgrade. Failed operations consume nothing. Reload preserves the exact modified item. |
+| D · Companions | Ordinary independent residents only | Party slots, recruitment, affinity, commands, loadouts, follow/wait, formations, catch-up, dismissal and role protection. | Recruit a civilian and a specialist. Cross doors, wait offscreen and dismiss to valid homes with inventories intact. |
+| D · Settlement building | Static kit-authored settlement records | Player placement, snapping, support checks, build permissions, storage, jobs, resource/network links, budgets, undo, demolition and route updates. | Build two different layouts, assign workers, obstruct an entrance and resolve access. Save, unload, restore and remove a structure safely. |
+
+## Shipping and extensibility
+
+| Capability | 05 baseline | Reusable tool and next work | Proof required |
+| --- | --- | --- | --- |
+| A–E · Mod support | Ordered packs, namespaces, dependencies, overrides and conservative signature checks | Package manifests, explicit compatibility ranges, conflict inspector, field-level patches, migrations, load profiles, opt-in script permissions and isolation for untrusted content. | Independently install two extensions, resolve conflicts, update one, remove the other and recover the original save. Current trusted project packs are not a public mod sandbox. |
+| A–E · Performance | Hardware default, low settings, historical software experiment, streaming and simulation receipts | Record per-subsystem CPU, GPU, memory, I/O and frame pacing. Scale shadows, resolution, visibility, animation update rates and crowd work independently of game logic. | Run identical content on integrated and discrete hardware. Proposed low-tier target is 30 FPS with p95 frame time at most 33.3 ms and p99 at most 50 ms on a named minimum device. Demonstrate stable memory, cold loads and long sessions. Keep software rendering separately labeled. |
+| A–E · Production and rights | Local private builds and provenance examples | Reproducible imports, revision history, collaborative merges, automation, localization, crash reporting with consent, dependency notices, licensing inventory, export presets, signed releases, patch rollback and supported migrations. | Produce a clean-machine build from documented inputs. Audit commercial and source redistribution rights separately. Remove review-only assets before any public release. |
+
+Every gate includes [release hygiene](RELEASE.md). Record failures and outstanding limits with the benchmark evidence. An independent review can reopen a gate when new content exposes a hidden assumption.
+
+## 07B and the path to a native Mod Manager
+
+07B proves authorable road graphs, two concurrent contracts, observation-independent named people and label-only renaming. The following mod design is a forward contract. Current JSON packs, whole-record overrides and existing signature checks remain supported. The full manager is deferred.
+
+| Stage | Shared service and author experience | Required proof |
+| --- | --- | --- |
+| Pack identity | Versioned manifests identify publisher namespace, permanent pack ID, schema and content versions, engine compatibility, required and optional dependencies with version bounds. Record, placement and unique item IDs survive renames. Tombstones reserve retired IDs. | Missing packs, cycles, bad version ranges, ID reuse and unresolved typed references fail before activation. |
+| Resolution | A native library used by the Kit, runtime, command-line checks and future manager resolves a DAG. Dependencies precede dependants. Persist user priority for independent packs and break equal priorities by permanent pack ID. Reject duplicate versions of the same active identity. | Shuffled directory enumeration produces byte-identical resolutions and provenance. Disabled packs perform no runtime work. |
+| Typed modifications | Address a permanent record and a versioned field path. Operations include checked scalar replacement, keyed insertion, keyed removal and explicit deletion. Require units, old-value or base-version preconditions and schema types. Lists use stable element IDs. | Independent changes to a merchant name and shift merge. Identical assignments coalesce. A bad unit, stale precondition or missing target is rejected. |
+| Conflict policy | Merge non-overlapping operations deterministically. Incompatible writes, delete versus edit, broken references and mutually exclusive requirements are blocking conflicts. Show both sources, fields, old and proposed values and the dependency path. Order alone cannot suppress unresolved conflicts. | Two mods changing one price require an explicit decision. A compatibility pack declares both inputs, expected versions and the chosen typed field operation. Upgrading either invalidates stale patches. |
+| Profiles and saves | Resolve into an immutable profile with ordered pack IDs, versions, hashes, active options, patches, schema versions and a fingerprint of effective gameplay records. Separate presentation metadata. Stage and validate a complete profile before atomic activation. | Exact matches resume. Compatible cosmetic edits keep history. Changed logic requires an explicit tested migration using a disposable copy. Missing content offers restore profile, locate dependency or cancel without bank mutation. |
+| Native manager | Provide profile creation, local installation and removal, dependency inspection, conflict explanations, patch authoring, preview, rollback and launch. Share validation and resolution with the Kit through one native API. Keep mod code execution and distribution rights separate from data resolution. | The same inputs in the Kit, offline validator, manager and game yield identical results, errors and save compatibility. Failed installs leave the previous profile playable. |
+
+Next regional work requires review. Extend shared schedules and local movement before adding deeper economic modules. Anonymous populations, households, production, demographic change, migration and the century benchmark remain deferred. No new quest, combat or crafting surface ships in 07B.
+
+## 07C consolidation checkpoint
+
+Shared native planning, motion, action claims and finite postings now support a bounded calendar with local work, cross-town services, homecoming and a nearby player exchange. The Kit edits those obligations. Existing games can omit the calendar. Further integration of the legacy offer and navigation adapters requires replay equivalence. Growing beyond finite terms will require persistent checkpoints and bounded history compaction. The mod architecture above remains the design baseline. Aggregate populations, households, long histories, century-scale benchmarking, the Mod Manager and unrelated gameplay remain deferred until separately authorized.
+
+## 07D independent review boundary
+
+Continuing calendars, transaction authority and daily native checkpoints provide the baseline for further RPG work. After independent acceptance, return to reusable dialogue and quest tools, factions and reputation, character progression and the subsequent gameplay capabilities above. Use the same persistent IDs and protected save state. Keep regional simulation optional for simple RPGs. Aggregate demographics, households, production chains and long-history experiments remain a separate optional track. The full Mod Manager remains deferred.
+
+## 08A dialogue and quest foundation
+
+The next decisions follow independent review. Expand from one adventure graph per launch toward coordinated quests, reusable dialogue fragments, localization, authored faction/reputation consequences and progression. Maintain the existing scope boundaries on combat, crafting, population simulation and the Mod Manager.
+
+**Core world-authoring milestone.** Integrate Godot's 3D viewport, asset dock, transform gizmos and editor undo stack with Kit identities and publication. Drag resources into a scene, snap to surfaces or a grid, move, rotate and scale instances, inspect overrides, build rooms and exteriors, then visualize collision, navigation and streaming boundaries. Prove edits survive reimport, cross-cell movement, undo and immediate playtest on two independently built environments.
+
+**Configurable fictional calendars.** Add per-game named eras, months, weeks, leap rules, date formatting and conversion to authored day lengths. Keep the monotonic tick clock and physics cadence independent of fictional dates. Test an irregular calendar and a setting without Earth months or weeks across save/restore and scheduled events. Existing 86,400-tick simulation days carry no requirement for Earth chronology.

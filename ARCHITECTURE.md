@@ -1,0 +1,161 @@
+# Milestone 07A implementation
+
+The [native scheduler](engine/journey.hpp) mutates the existing simulation dictionary. The region extension adds a versioned queue, gate commands, progress anchors, ETA, ordered history and receipt. Every actor still has one people record, one position and one inventory owner. A loaded Godot node carries only a binding to that ID. Local animation and observation never schedule an event. The two legacy settlements retain their utility and navigation systems. An ordinary world without a journey definition creates no JourneyWorld service.
+
+The [compiler](game/life/region.gd) checks the named assignments, catalog and swept paths. It builds finite cardinal legs from authored plazas and gates. The C++ scheduler advances the next due event in integer ticks with lexical ID tie breaking, interpolates current centimetre positions and accepts ordered commands after that tick's completions. A barred gate suspends the trip at a safe anchor until reopened. Arrival and sale require physical progress. A sale preflights contact, buyer activity, quantity, owner and funds before publishing the bag and cash changes with the receipt. Failed eligibility records a declined sale. The state is committed using the existing two-bank save service. A candidate is checked by replaying its bounded command log against the original pack and comparing logical state before replacing the active world.
+
+This is a deliberately narrow scheduler for a single delivery with two posts. The three-entry scan is bounded. No per-person aggregate work, service registries or demographic events are created. The [future architecture](REGIONAL07.md) remains a design for the larger system. [Acceptance evidence](REVIEW07A.md)
+
+## Historical Milestone 07 design boundary
+
+Current corrections separate fixed balance roles from item definition and instance IDs, bind validated catalogs atomically, and advance player and world logic independently of render callbacks. [Review and evidence](REVIEW07.md)
+
+The [regional proposal](REGIONAL07.md) and [acceptance plan](ACCEPTANCE07.md) describe future work. Inter-town journeys, cohort simulation, module scheduling and a century of generated history are unimplemented.
+
+## Milestone 06 capability matrix
+
+| Area | Tested scope | Boundary |
+| --- | --- | --- |
+| Navigation | Full cardinal edge clearance, dynamic gates, restored steps, sidesteps | Conservative 33 cm square clearance |
+| Character | Actor stats, weighted formulas, current and maximum pools, two rulesets | No leveling, combat or sprint consumption |
+| Property | Persistent stack and unique IDs, owner permissions, containers, transfers and settlement | Personal locker is logical storage. No equipment or nested inventories |
+| Kit | Actors & items JSON editor, validation, resolved preview and snapshot inspection | Living settlements only |
+| Compatibility | Schema 4 extension, legacy balance migration and changed ruleset refusal | No automatic reconciliation across edited catalogs |
+
+[Tests, data format and limitations](REVIEW06.md)
+
+## Milestone 05 capability matrix
+
+| Area | Tested scope | Boundary |
+| --- | --- | --- |
+| Construction Kit | Settlement recipe import, cells, room shells, collision, service anchors, resident inspection | Trusted local recipes and single-storey rooms |
+| Navigation | Persistent metre grid, dynamic gates, alternate routes, step reservations, bounded retries | No freeform mesh routing or multi-level paths |
+| Autonomy | Physical staffing, contact transfers, changing needs during work, protected stock | Small crowds and authored affordances |
+| Persistence | Active steps, gates and tasks survive transactional reload and streaming | Legacy worlds retain their lane model |
+| Distribution | Current launcher, verified package, archived evidence and measured cleanup | Private Windows review |
+
+[Evidence and limits](REVIEW05.md) | [Future capability tests](ROADMAP.md)
+
+## Historical Milestone 04 capability matrix
+
+| Area | Current scope |
+| --- | --- |
+| Player | Configurable mouse look, walk and run, camera-relative WASD, two views and three imported locomotion clips. [Export checks](results/m04/release.txt) |
+| Living world | Eight residents, four cells, two shops, finite currency and food, workplaces, bed reservations and alarm response. [Pack](game/packs/vale.json) |
+| Decisions | Native bounded search, data-driven utility and action parameters, deterministic shared state and expiring claims. [Traces](results/m04/life-60-0.json) |
+| Editing | Resident editor, preview, undo/redo, snapshot inspection and separate ninth-resident playtest. [Receipts](results/m04/simulation.json) |
+| Persistence | Pack-aware schema 4 for simulation worlds. Compatible earlier save paths, isolated recovery checks and unchanged prior receipts. |
+| Limits | Clear-lane movement, finite supplies, no crowd avoidance or general quest system. The 64-agent load test is diagnostic. [Review](REVIEW04.md) and [performance details](EVIDENCE04.md) |
+
+Prior matrices follow.
+
+# Milestone 03.1 capability matrix
+
+| Capability | Review result |
+| --- | --- |
+| World and player | Three discovered worlds, manifest player settings, generated scene entry, sorted F6 cycle and [export proof](results/m031/release.txt). The default is still Alderwick. |
+| Content compatibility | Strict schema 3 world and ordered pack signatures. Six negative cases preserve both banks. No automatic reconciliation of incompatible packs. |
+| Asset revision | [Original, revised, rolled back and reapplied](results/m031/revision.json). One original static OBJ, six placements, separately authored material. |
+| Camera | [Revised Alderwick](results/m031/alder.png) uses a volume sweep and solid lintels. |
+| Continuity | [Radeon 780M walks](results/m031/hardware.txt) at 1280×720 capped at 60 FPS. All 16 crossings passed. Peak stream work 1.740 and 1.869 ms. Maximum consecutive physics callback gaps 47.040 and 33.318 ms. Smooth frame pacing is not established by these checks. |
+| Teleport | [108 of 2,400 samples](results/m031/teleport.csv) lacked the center cell. This remains a separate overload test. |
+| Regression | [Kit, road, both town profiles and both world suites](results/m031/acceptance.txt) passed. Prior receipts and optional software build remain unchanged. |
+
+[Review procedure and limitations](FOUNDATION031.md). Historical results follow.
+
+# Milestone 03 capability matrix
+
+| Capability | Evidence | Boundary |
+| --- | --- | --- |
+| Hardware streaming | [Radeon 780M release run](results/m03/hardware.txt) at 1280×720, 60 FPS cap. Each world passed 3,928 physics steps and eight crossings at 2.2 m/s. Zero missing current cells, stalls or failed floor probes. Peak measured pump time 1.897 ms in Alderwick and 1.483 ms in Glass Reach. | Four unobstructed legs per world on this PC. These are physics checks, not frame-time guarantees. |
+| Teleport stress | [2,400 samples](results/m03/teleport.csv), 130 with center unavailable (5.42%). | A cold jump still requires loading. Initial play and far restores wait for readiness. |
+| Records and simulation | [Graph and integration tests](game/town/accept.gd) and [receipts](results/m03/acceptance.txt) cover rollback, dependencies, ordering, placement, schedules, collision and eviction. | Schema 1. In-cell patrols, box collision, persistent toggles. |
+| Construction Kit | Editor smoke test creates a definition, searches, places, moves, undoes, redoes, rejects an invalid reference and removes a scratch placement. [Editor workflow](AUTHORING.md) | JSON editing and numeric placement. Play launches the selected scene. The automated editor test does not click Play. |
+| Content reuse | [Alderwick](results/m03/alder.png) has 25 cells and 52 placements. [Glass Reach](results/m03/glass.png) has 12 cells and six placements. Both use the same native DLL and game script. | Nightshift replaces two core definitions. Saves are per world. |
+| Owned conversions | [Admission](results/m03/admission.json), [Unity](results/m03/unity-motion.txt), [Unreal](results/m03/ue-motion.json). Six GLBs and 67 authored files checked twice. Unity reports 52 bones and 202 animated curves. Both editors report a 0.8 s walk. | Palette binding verified. The Godot lit material approximates the Unity unlit shader. |
+| Rendering profiles | [CPU experiment](CPU.md) remains frozen. Hardware stays the release default. Existing road and town regressions pass alongside the CPU logic check. | No new software FPS claim or second-machine benchmark. |
+
+The earlier sections below record historical checkpoints.
+
+# Feasibility checkpoint 01
+
+The initially empty repository uses stock Godot 4.8.stable.official.6b1d9928d. The nearby template.zip was inspected only. It is a 4.7 Mobile project with an MCP autoload, not an export template. No engine, other game or global package changes required. Local build trials showed SCons 4.9.1 selected missing g++. 4.10.1 selected MSVC. No system SCons, CMake, Ninja or game-dev CLI on PATH. Godot's own glTF importer suffices here.
+
+## Boundaries and acceptance
+
+|Capability|Evidence and status|Next gate|
+|---|---|---|
+|Native extension|Tested in headless Godot and release. C++17 WorldLedger owns resident selection, flag validation and snapshots.|Move general record loading and scheduling into native services before expanding content.|
+|World|Tested 25 eviction round trips and separate inn. Five 20 m strips, radius one. Procedural visuals and preloaded GLBs instantiated synchronously.|Measure real disk reads, cancellation, memory plateau and GPU uploads on dense content.|
+|Persistence|Tested fresh ledger reload, pending temporary file, corrupted temporary file fallback, v0 opened array to v1 flag map, invalid type rejection.|Process kill and power loss testing, durable flush and multi-slot rollback before production.|
+|Gameplay|Implemented third-person planar movement, three waving keepers, single-line interaction, coffer toggles and doors. Rendered in release. Manual keyboard session unverified.|Collision, first person, navigation, authored dialogue and NPC schedules planned.|
+|Editor|Implemented Inspector markers, tested loading and unique-key check on valid fixture. No custom dock.|Validate broken references and bounds, then add preview, undo and record editors.|
+|Interchange|Tested GLB static albedo texture and playing transform animation. Original Blender fixture only.|Validate skinned rigs, morphs, LODs, collisions, hierarchies, terrain and PBR maps against reference assets.|
+|Performance|Measured 720p and 900p release on 8845HS. No primary GPU validation.|Repeat with representative density on both machines. Target p99 under 33.33 ms and 16.67 ms respectively.|
+
+Engine code lives in engine/. GDScript in game/ connects native policy to the scene, inputs, generated scenery and Godot file APIs. game/road.tscn is content. tools/ and fixtures/ are outside export. The player uses bounds rather than physics. Intersections and visible strip edges are possible. Static GLBs remain cached even when instances are freed. Save references use Key strings, independent of paths. A checksum envelope wraps JSON. Commit writes and closes a sibling temporary file, rotates a valid current file to backup then renames. Read priority is valid current, temporary, backup. A checksum detects damage, not tampering. Test saves are isolated in results/.
+
+## Asset policy and licensing
+
+fixtures/art.py is the original procedural source for both GLBs and a generated texture. No marketplace or third-party art. Mesh units are metres, glTF Y-up, character faces +Z. The waving arm is a keyed rigid part, not a skeletal test. The GLBs have no required external buffers. Godot extracts the PNG on import. Keep work on generated content in inherited scenes. Reimport runs the texture and playback checks. No general converter or unsupported-feature scanner exists.
+
+Unity 6000.4.3f1 was launched against fixtures/Unity only. After Hub sign-in, tools/unity.ps1 exported synthetic geometry using RoadProbe.Export for a standalone Godot OBJ check. No Unity materials, animation or prefab conversion tested. No Unreal Editor found locally. Both production paths remain planned. Require source hash, license scope, exporter settings and stable mapping before admitting third-party assets. Stage outputs separately. Prefer GLB, use FBX where needed. Bake graph outputs to supported maps and report loss of scripts, Blueprints, components and shader semantics. Reject unexplained differences before replacement.
+
+Godot and godot-cpp are MIT. The release includes engine and bundled component notices and the binding license. SCons 4.10.1 is MIT, Python PSF, Git GPLv2, Blender GPL, MSVC and optional Unity proprietary. These are development tools only. No license for distribution of the project's own code is selected here.
+
+## Phases after review
+
+1. Replace strip generation with a grid index, threaded Godot resource requests, main-thread attachment budget, MultiMesh batches and LOD. Reject stale completions after rapid reversals. Gate on bounded resident bytes and measured frame tails.
+2. Version records with namespaced IDs, dependency graph and deterministic overrides. Separate persistent simulation from views. Gate on missing dependencies, cycles, migration, interrupted saves and off-screen schedule tests.
+3. Prototype import reports and editor tools with actual creators. Require repeat reimports preserving edits and a complete placement, validation and playtest loop without rebuilding.
+4. Add navigation tiers, time and weather, factions, inventory, quests, skills and combat one vertical slice at a time. Validate a second setting using data alone. No engine fork without a measured limitation.
+
+
+
+## Checkpoint 02 • Alderwick
+
+This section supersedes the strip prototype status for the town. See [review instructions](TOWN.md) and [timings](results/town/README.md).
+
+|Area|Status and limitations|
+|---|---|
+|Native services|Tested in Godot. WorldIndex validates unique IDs and finite positions, indexes origins by 2D cell and evaluates walker patrols from fixed ticks without instantiating unloaded actors. Two kinds of in-memory records, no mod overrides or relational persistence yet.|
+|Streaming|Tested 25 separately authored scenes, threaded ResourceLoader requests, discarded stale results and bounded main-thread insertion. Player collides with static scenery and ground. Walkers follow prescribed routes without avoidance. Stress teleports can still show missing cells.|
+|Interaction|Tested in both demos. Toggle changes one visible instance without rebuilding the resident set. Save restore updates visible flags in place.|
+|Storage|Tested schema 2 checksummed JSON with alternating generations and staged recovery, three selectable slots, position, clock and ledger. Every write selects the bank opposite the highest valid generation including staged candidates. Win32 FlushFileBuffers and MoveFileExW with write-through publish a verified staging file. Good staged data can be recovered even after a failed publish. Legacy schema 0 and 1 supported. Fault injection covers four repeated short writes, failed open, interrupted publish, corruption fallback and two isolated slots. Assumes a single writer on a local Windows volume. No physical power-cut or disk-full validation.|
+|Character|Tested the owned Unity FBX through Blender to GLB. Unity measured 10,644 triangles, 8,492 normals and a 0.8 s clip. Godot measured the same triangles and dimensions, 8,550 normals after vertex splitting, 57 imported skeleton nodes including helper transforms and the same clip length. Compared head, hip, hand and foot at three sample times after axis conversion. Maximum error 3.78 mm. No guarantee of identical skin weights or shading.|
+|Material fidelity|Unity Standard palette offset 0.8125 baked into UVs, metallic 0 and glossiness 0.136 mapped to roughness 0.864. Validated texture dimensions, roughness, metallic and unit normals and inspected the render. The first conversion lost the orange offset. Source emission keyword inactive. Synty props use an assigned nonmetal atlas material and assumed roughness 0.82. No pixel-equivalence or custom shader conversion claim.|
+|Unreal|The local 5.7.4 commandlet imported and exported the skeletal model. Null RHI hit a MeshObject assertion. D3D11 with commandlet rendering succeeded. UE recreated a mismatched bind pose and reported absent smoothing groups. Blender read 10,644 triangles and dimensions 1.823 × 0.361 × 1.818 m in Z-up space. The town uses the source conversion, not UE-rebuilt animation.|
+|Owned catalog|Synty Adventure barrel, crate, cart, tree and well checked for source triangle counts, axis-adjusted dimensions and albedo. Source hashes in results/props.json and results/motion.json. Shared atlas copies can still be deduplicated during import. No Fab download was needed.|
+|Performance|Measured 780M, headless and software Vulkan. Primary PC pending. No claim of general scalability. Prioritize streaming readiness, broader stress coverage and animation LOD before increasing population.|
+
+## Software rendering follow-up
+
+A separate CPU-only launch path uses a process-local Mesa Vulkan driver, reduced pavement geometry, a short directional shadow range and diffuse textured lighting. See [CPU measurements](results/cpu/README.md). The 8845HS exceeded 30 FPS on the continuous walk at 900p. The older SwiftShader experiment remains a separate baseline. No minimum CPU specification is established.
+
+## 07B network and identity boundary
+
+See [regional specification](REGIONAL07.md#07b-road-graphs) and the [engineering standard](ENGINEERING.md). A network pack selects one native RoadNetwork service for every local and distant post and courier. The Kit and gameplay use the same configuration adapter. The actor dictionary is a presentation and save projection. Only the native service changes scheduled balances and cargo. Legacy settlement postings and the graph both use settlement_rules.hpp for need utility and checked fixed-slot debits and credits. Highroad retains its old journal protocol. The new schema adds no graph work to worlds without networks.
+
+## 07C authority and exact import
+
+See [shared execution](REGIONAL07.md#07c-shared-actions-and-calendars) and [review evidence](REVIEW07C.md). The existing GDExtension owns the bounded planner, calendar, action windows, reservation checks, movement interpolation and transactions. Local and regional route providers remain distinct. A game without a network or legacy journey declaration has no regional service, projection or regional update call.
+
+The native scanner in engine/exact_json.hpp checks decimal source tokens and decoded member names before Godot materializes a dictionary. Discrete numbers must have an exact integral decimal value within ±9,007,199,254,740,991, with stricter domain limits applied later. A trailing .0 or integral exponent is acceptable. Fractions cannot hide in the parser's rounding. Bound the document to 8 Mi source characters, nesting to 48, keys to 256 codepoints and significands to 128 digits. Continuous coordinates, shape dimensions, paint, player dimensions and control parameters are explicitly routed by schema path. Only the top-level player position array permits real values in saves. Position magnitudes above 1,000,000 are rejected using source digits. The scanner rejects duplicate keys even if one spelling uses a Unicode escape. Normal pack ingestion, Kit edit paths and RPG sidecars check original input. In-memory editor structures are already typed and still pass the normal record validators.
+
+The current envelope and core world, pack, placement, mind, site, action, network and RPG root fields are allowlisted. Unknown envelope fields block automatic access. Replay-owned region fields must match a freshly reconstructed snapshot. Dynamic IDs remain map keys, with domain reference validation. Legacy optional metadata, editor design payloads and some nested legacy structures retain extension fields as data without runtime effects. Unknown data cannot add an executable action. A new behavioral field requires a versioned reader and compatibility tests.
+
+A missing file, incomplete outer write or checksum mismatch permits fallback. A sound checksum with invalid payload, unknown envelope, impossible time, invalid position or ambiguous generation blocks automatic read and write. Unreadable or oversized files are protected. A selected but incompatible or semantically invalid save also blocks use. F10 explicitly tries structurally readable candidates in descending generation order, validating content and state before binding. It does not publish anything or unlock the original slot. Preserve progress using a different slot. A rejected operation cannot commit ledger flags, a player position or a replacement simulation. Generation increments stop before exceeding the exact serialization limit.
+
+## 07D write authority
+
+Sheets is the front door for inventory transfers. An attached regional world denies generic settlement and direct writes into its projection, including merges into reserved identities. Only the continuing personal locker issues a native fixed-slot transfer command. LifeSim purchases, scheduled postings and locker commands all resolve against the same C++ balances. The sheet's read model is refreshed from native state after each accepted command. See [persistent calendars](REGIONAL07.md#07d-persistent-calendars) for the versioned checkpoint, economic proof and replay bounds. Legacy nonregional actors retain their inventory API. No background regional worker runs for those games.
+
+## 08A narrative contracts
+
+A story is optional. Without a story argument there is no graph, condition polling, new bank field or quest simulation. A namespaced quest resolves one living world and up to 128 stage/action records. Person, place, skill, attribute, item-instance and gate references are resolved to typed indices in a table capped at 4,096. Pack data is parsed by the exact integer scanner before conversion. The Kit and game reject unknown fields, mismatched types, duplicate IDs and invalid references. The native [machine](engine/story.hpp) validates typed transitions, effects, condition operands, required and optional loops, duplicate topics and conflicting visits, forward reachability from the single Start and reachability of an Ending. This is structural validation. It cannot prove whether a speaker will have enough coins or a player can meet every combination of checks.
+
+A decision reads live facts from the world and inventory projection. No extra NPC, balance, route or item is created. The native request includes the current tick, observation, distance in centimetres rounded up, and available funds. Only speakers within 270 cm can respond. Only visits within 220 cm can fire. The simulation advances before movement and visit evaluation. One visit can succeed per step, with authored row order as tie breaker. Explicit input uses current state. Simulation ticks and authored row order govern history, with no random rolls or scene callbacks. Individual actions can commit once. A setback may loop back through a different recovery action. A required objective blocks exits until resolved.
+
+The machine creates a private successor before invoking the fixed host posting callback. Authored data never contains code. Native Posting checks local debits and credits through Sheets. A regional effect uses the road command and respects lane reservations, with an already open road satisfying the requested state. If posting fails the successor is discarded. The bridge rejects reentrant writes. Preview evaluation without a posting callback is read-only. A graph check or transition takes at most quadratic work over the bounded graph and transcript. No long-running planner is created.
+
+An opt-in schema 4 bank includes a version 1 quest transcript and a binding digest over the transcript, simulated state, tick and generation. Namespaced IDs, timestamps and observed values are replayed into a fresh native candidate. Effects are never posted on restore. The simulation restores the associated balances and gates once. Candidate success, ledger validation and a matching stage are required. Narrative banks use the same verified two-generation commit and explicit recovery path as existing saves. The graph signature excludes canvas coordinates. Other edits, including text or node reordering, conservatively require the original adventure document or a new save. Historical measurements are checked for bounds and thresholds, not reconstructed from old scenes. Integrity hashes are not authentication against deliberate fabrication. Existing games use their own unchanged save prefixes and readers.

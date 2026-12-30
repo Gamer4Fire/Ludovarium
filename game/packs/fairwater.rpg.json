@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "title": "Settlement",
+  "attributes": {
+    "Endurance": 5
+  },
+  "skills": {
+    "Trade": 1
+  },
+  "derived": {
+    "Health": {
+      "base": 10,
+      "terms": {
+        "Endurance": 2
+      }
+    }
+  },
+  "pools": [
+    "Health"
+  ],
+  "actors": {},
+  "containers": {
+    "fairwater:locker": {
+      "owner": "player",
+      "capacity": 16
+    }
+  },
+  "instances": {
+    "fairwater:parcel1": {
+      "bag": "fairwater:courier1",
+      "item": "fairwater:goods1",
+      "count": 1
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "version": 1,
+      "items": [
+        {
+          "id": "base:meal",
+          "name": "Meals",
+          "slot": "food",
+          "limit": 1000000
+        },
+        {
+          "id": "base:coin",
+          "name": "Coins",
+          "slot": "cash",
+          "limit": 1000000
+        }
+      ]
+    },
+    {
+      "id": "fairwater",
+      "version": 1,
+      "items": [
+        {
+          "id": "fairwater:goods1",
+          "name": "Indigo dye",
+          "limit": 1
+        }
+      ]
+    }
+  ]
+}

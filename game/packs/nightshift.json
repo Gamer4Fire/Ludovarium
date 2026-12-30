@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "nightshift",
+  "requires": [
+    "glass"
+  ],
+  "definitions": [
+    {
+      "id": "core:cache",
+      "kind": "container",
+      "scene": "res://kit/battery.tscn",
+      "label": "Emergency power cell",
+      "action": "Activate beacon",
+      "close": "Deactivate beacon",
+      "size": [
+        1.32,
+        0.85,
+        0.9
+      ],
+      "override": true
+    },
+    {
+      "id": "core:gate",
+      "kind": "door",
+      "scene": "res://kit/seal.tscn",
+      "label": "Pressure seal",
+      "action": "Unlock",
+      "close": "Seal",
+      "size": [
+        2.4,
+        2.6,
+        0.32
+      ],
+      "override": true
+    }
+  ],
+  "instances": [],
+  "version": 1
+}

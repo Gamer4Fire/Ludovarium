@@ -1,0 +1,24 @@
+LUDOVARIUM / 07A / BRINDLE TO CAIRNWICK
+Private Windows x64 review. Extract the whole ZIP. Double-click Play.cmd.
+The EXE by itself still opens Alderwick. For this world use
+.\Ludovarium.exe -- world=highroad
+For the low profile append low.
+
+You start at Brindle's plaza. Face Iven on the road. Press Tab for the
+travel log. The courier starts at tick 1025 and crosses the eastbound
+gate at tick 1200 (20 seconds). Follow the road east to Cairnwick.
+Hold Shift to overtake Iven. The far gate is 120 m from the first gate.
+On an uninterrupted run Iven arrives at tick 4200, sells the Sunstone
+to Perrin for 9 coins at 4435 and walks away to rest.
+
+E near a person inspects without delaying them. T beside Iven during
+travel asks for a 150-tick pause. E at the central barrier closes it.
+Step clear of the opening first. Approach from the far side to reopen
+if the waiting courier is closer than the gate. The delay moves the ETA.
+F5 saves, F9 loads. Use an unused slot (1, 2, 3) to review a journey.
+Restart the world for a fresh run. Loading is manual.
+
+Mouse look / WASD move / Shift run / V change view / Esc release mouse
+I character / Tab residents and recent events / F8 save local trace
+F6 cycles worlds and discards unsaved progress. Click to resume.
+Westhaven and Millwater retain their own autonomous settlement rules.

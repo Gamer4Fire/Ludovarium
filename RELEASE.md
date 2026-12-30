@@ -1,0 +1,72 @@
+# Release definition of done
+
+Every milestone, including maintenance and tooling releases, closes with the following checks. Historical build instructions in earlier review documents describe their original folders. The active locations are now stable.
+
+| Location relative to C:/Games/Ludovarium | Purpose |
+| --- | --- |
+| Play.cmd | Direct launcher for the current review world |
+| Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
+| Releases/Ludovarium-08A.zip | Current private distribution archive |
+| Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
+| results/m08a | Review evidence, including inventory, measurements and receipt hashes |
+| cpu-build | Frozen optional software rendering experiment, explicitly retained |
+
+## Gate for every checkpoint
+
+1. Record a pre-work logical byte inventory including hidden folders. Record the base commit, existing edits and identities of protected dependencies, private assets, save locations, receipts and the frozen CPU profile.
+2. Build in a separate candidate directory. Run authoring, runtime, persistence, migration, regression, input, performance and independent evidence checks. Keep raw timings and errors. A process exit alone is insufficient. Require the expected completion markers.
+3. Preserve notices, provenance and distribution scope. Package a launcher and short play instructions. Verify ZIP CRC, unique names and SHA-256 of every packaged file against the tested candidate. Do not distribute review-only source assets.
+4. Before replacing an earlier release, verify its archive against the installed files and its recorded hashes. Move the verified previous ZIP to Archive. Preserve unique measurements and captures separately. Refuse to replace unknown or edited files. Publish the tested package to Current, launch it from that folder and rerun a disposable smoke test. Retain the previous archive for rollback.
+5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
+6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
+7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 08A procedure
+
+Use a fresh private Windows review copy with the pinned toolchain, licensed inputs, archived 05 through 07D builds and empty results/m08a. Capture the base tree, existing edits, protected identities and pre-work inventory before changing files. Compile with compile.cmd and capture tools/check08a.cmd to results/m08a/native.txt. This includes the older native targets. Run python -B tools/accept08a.py on the 780M. The studio and regression phases use real Godot editor controls and republish the fixture layouts. Use only a disposable copy. Migration, adversary, package, exported, audit and pace run the archived 07D writers, native and bank challenges, final export, observation checks and measured play. The renderer writes private review captures to the results directory. Keep the original unmodified archives available.
+
+One-time python -B tools/release08a.py rotate requires verified 07D Current and 07D ZIP in Releases, candidate, compiler scratch and complete receipts. It compares the quest branches and legacy replay evidence before and after installation. Check Play.cmd and Current/Play.cmd with --verify. Keep Play.cmd deadband as the second launch option. Never rotate an installed 08A build with this script. Use python -B tools/release08a.py measure with the initial inventory permissions for the final cleanup inventory.
+
+## Historical Milestone 07D procedure
+
+Use a separate Windows review copy with the pinned compiler, Godot 4.8, private dependencies and intact 05 through 07C archives. Record the pre-work inventory using the sizes function in tools/release05.py, base Git tree and user changes before creating results/m07d. Build with compile.cmd and run tools/check07c.cmd, which now includes the 07D continuation and posting tests. Capture the complete console in results/m07d/native.txt. Run python -B tools/accept07d.py on the idle Radeon 780M host. The inherited phases publish Kit content, run archived writers, exercise historical and current workloads and export the Windows candidate. Additional phases are migration, attacks, season, exported, audit and traversal. Use python -B tools/audit07d.py for a standalone check directly against checked-in receipts without creating staging.
+
+The one-time python -B tools/release07d.py rotate requires 07C still installed and its verified ZIP in Releases. It checks old digests, regression markers, daily and seasonal comparisons, candidate contents and both launchers. It moves only verified 07C into Archive and installs 07D. It verifies installed replays after cleanup. Use python -B tools/release07d.py measure under the initial inventory permissions to capture the final byte inventory. Never run rotate against the released 07D build. Keep archived writers private.
+
+## Historical Milestone 07C procedure
+
+Use a fresh Windows review copy with the pinned private inputs, 05 through 07B archives and an empty results/m07c directory. Record the byte inventory before work. Run `compile.cmd`, then `tools\check07c.cmd` and retain its full output as results/m07c/native.txt. On an idle 780M host run `python -B tools/accept07c.py`. This drives the Kit for both generations of maps, checks 07A and 07B migrations, earlier regressions, corrupt envelopes, seven-day measurements, rendered traversal and independent ledger reconstruction. The calendar harness sets the predecessor environment flags so inherited receipts land in m07c. Standalone audit command in a review copy is `python -B tools/accept07c.py audit`. The historical runner imports create a candidate directory, so use an isolated copy.
+
+The one-time `python -B tools/release07c.py rotate` expects the original 07B Current and ZIP, a fully tested 07C candidate, the temporary checked 05/06 packs and the compiler output allowlist. It verifies hashes and notices, compares launcher output through shutdown and retests the installed game before and after removal of verified redundant files. Retain the ZIP in Releases and the pre-existing verified 07B ZIP in Archive. Do not rotate an installed 07C build again. Use `python -B tools/release07c.py measure` under the original inventory permissions to capture cleanup size. Keep the CPU profile unchanged.
+
+## Historical Milestone 07B procedure
+
+Apply [ENGINEERING.md](ENGINEERING.md) every milestone. Prove normal content changes through the same validated Kit path used by interactive authors and automation. Retain a reusable regression and document authoring limits.
+
+Use an isolated Windows working copy with the verified original private inputs, licenses, MSVC, Godot 4.8, and 05, 06 and 07A archives. Run `compile.cmd`, `tools\check07b.cmd` capturing its complete output to results/m07b/native.txt, then `python -B tools/accept07b.py`. Use an idle GPU and a fresh evidence folder. The automation exercises actual editor controls, publishes a temporary Highroad rename and restores the original through the Kit. Do not run it against custom work. Use `python -B tools/accept07b.py audit` to recompute the trajectory and ledger audit from the receipts in a review copy.
+
+For this one transition only, `python -B tools/release07b.py rotate` expects 07A in Current and Releases, a complete candidate, archived migration packs, original byte inventory and test receipts. Verify both Play.cmd launchers with `--verify`. Run `python -B tools/release07b.py measure` with the same permissions as the initial inventory. Never rerun rotation on 07B. The one-time bootstrap repair also requires the exact superseded 07B digest and is already complete. The corrected release checks both console streams for shutdown leaks in addition to the engine log. Probe saves and logs are isolated in the results namespace or per-process Godot test slots.
+
+## Historical Milestone 07A procedure
+
+Reproduce in a separate working copy with the private assets, pinned dependencies, Godot 4.8, Visual Studio build tools and the verified 05 and 06 ZIPs in Archive. Run `compile.cmd` from the root to build the extension. Then run `python -B tools/accept07a.py`. It drives the Kit controls and playtest, exercises headless journals and movement, reruns the earlier suite, exports Windows, compares observation modes and checks the raw data independently. Keep the structured probe output and timings. To repeat only the read-only audit use `python -B tools/audit07a.py`.
+
+For this transition only, `python -B tools/release07a.py rotate` expects the original 07 review Current, its ZIP in Releases, the tested candidate and the two migration packs. It validates the installed predecessor before archiving, compares the candidate DLL with the local compile, preserves loose captures, checks both installations against their ZIPs and removes verified duplicate copies. It checks the installed late visit and barrier replay after retirement. Keep release-only binaries outside Git. Use `measure` under the inventory's original permissions. Do not repeat rotation on the released 07A installation.
+
+## Historical Milestone 07 review procedure
+
+Reproduce in a separate copy with the pinned private inputs and verified 05 and 06 ZIPs in Archive or Releases. On an idle Windows host run `python -B tools/paired07.py` then `python -B tools/accept07.py`. The first tests the archived game packs under a shared engine. The second covers Kit import, genuine migration, inventory, physics, navigation, replay, soak, export, rendered rate tests and hardware routes. Preserve all CSVs. Never compare raw sample counts between different durations.
+
+The completed one-time rotation `python -B tools/release07.py rotate` requires the 06 installation, 06 ZIP in Releases, 05 ZIP in Archive, staged pair and tested candidate. It verifies the previous installation, publishes the private review ZIP, archives 06, checks the installed build, removes only verified redundant staging files and retests the installation. Do not repeat it on an installed review build. Use the same permissions for the before and after `measure` inventory.
+
+## Historical Milestone 06 procedure
+
+Use a separate working copy with the private inputs to reproduce the run. Keep the original receipts immutable. Run `python -B tools/accept06.py` for the Kit, thin obstacles, item and persistence tests, historical regressions, export, input, physics and timing checks. Run `python -B tools/accept06.py geometry` for the independent route calculation. Test logs and disposable banks stay in results/m06 or the probe-specific Godot user directory.
+
+The one-time rotation `python -B tools/release06.py rotate` requires the verified 05 Current folder and 05 ZIP in Releases. It checks candidate evidence and notices, preserves unique captures, verifies the new package and archives 05. It installs the tested candidate, checks it before retiring the duplicate and retests both rulesets and physics after retirement. Use `measure` alone for a new size snapshot. Do not rerun rotation on a published 06 build.
+
+## Historical Milestone 05 procedure
+
+From the workspace root with the configured private assets, pinned native extension, Godot 4.8 and Windows dependencies, run `python tools/accept05.py`. It sends the project through the kit import, independent route checker, legacy simulation tests, seven-day soak, export, navigation smoke, player input and full hardware routes. Phase arguments can be used separately. Run `python tools/accept05.py geometry` to inspect the recorded trajectories using only Python.
+
+The migration utility is `python tools/release05.py publish retire measure`. Publish expects a tested candidate and refuses to overwrite a different current build. Retire is specifically for the five older builds listed in the script. It uses exclusive creation of the evidence archive. For later measurement alone use the measure phase. Generated game binaries, archives and root logs stay out of Git. [Archive manifest](results/m05/archive.json) and [build hashes](results/m05/build.json) belong to the checkpoint.

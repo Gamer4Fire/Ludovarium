@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "uplands",
+  "title": "Mere  /  Trade roads",
+  "names": {
+    "uplands:town1": "Mere",
+    "uplands:post1": "Lani",
+    "uplands:town2": "Beacon Hill",
+    "uplands:post2": "Orel",
+    "uplands:town3": "Yarrow",
+    "uplands:post3": "Faye",
+    "uplands:town4": "Crossing",
+    "uplands:courier1": "Ira",
+    "uplands:courier2": "Dax"
+  },
+  "span": 24,
+  "extent": [
+    5,
+    4
+  ],
+  "labels": [
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ],
+    [
+      "Yarrow",
+      "Wilds",
+      "Wilds",
+      "Crossing",
+      "Wilds"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ],
+    [
+      "Mere",
+      "Wilds",
+      "Wilds",
+      "Beacon Hill",
+      "Wilds"
+    ]
+  ],
+  "spawn": [
+    9,
+    87
+  ],
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.2,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  },
+  "sky": "acd6eb",
+  "ambient": "ede5ce",
+  "fog": "d0e3df",
+  "cells": "res://districts/uplands",
+  "entry": "res://uplands.tscn",
+  "simulation": "uplands",
+  "edit": "uplands",
+  "save": "uplands",
+  "packs": [
+    "core",
+    "uplands"
+  ]
+}

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[sub_resource type="StandardMaterial3D" id="ground"]
+albedo_color = Color(0.88,0.63,0.44,1)
+[sub_resource type="BoxMesh" id="floor"]
+size = Vector3(24,0.4,24)
+material = SubResource("ground")
+[sub_resource type="BoxShape3D" id="floorbox"]
+size = Vector3(24,0.4,24)
+[node name="Deck" type="StaticBody3D"]
+[node name="Tile" type="MeshInstance3D" parent="."]
+position = Vector3(12,-0.2,12)
+mesh = SubResource("floor")
+[node name="Floor" type="CollisionShape3D" parent="."]
+position = Vector3(12,-0.2,12)
+shape = SubResource("floorbox")

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "fairwater",
+  "title": "Windward  /  Trade roads",
+  "names": {
+    "fairwater:town1": "Windward",
+    "fairwater:post1": "Len",
+    "fairwater:town2": "Fairwater",
+    "fairwater:post2": "Pia",
+    "fairwater:town3": "Wick",
+    "fairwater:post3": "Mae",
+    "fairwater:town4": "Flint",
+    "fairwater:courier1": "Dean",
+    "fairwater:courier2": "Fran"
+  },
+  "span": 24,
+  "extent": [
+    5,
+    4
+  ],
+  "labels": [
+    [
+      "Windward",
+      "Wilds",
+      "Wilds",
+      "Fairwater",
+      "Wilds"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ],
+    [
+      "Wick",
+      "Wilds",
+      "Wilds",
+      "Flint",
+      "Wilds"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ]
+  ],
+  "spawn": [
+    9,
+    15
+  ],
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.2,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  },
+  "sky": "acd6eb",
+  "ambient": "ede5ce",
+  "fog": "d0e3df",
+  "cells": "res://districts/fairwater",
+  "entry": "res://fairwater.tscn",
+  "simulation": "fairwater",
+  "edit": "fairwater",
+  "save": "fairwater",
+  "packs": [
+    "core",
+    "fairwater"
+  ]
+}

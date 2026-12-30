@@ -1,0 +1,40 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://town/Cart.tscn" id="Cart"]
+[ext_resource type="PackedScene" path="res://town/Barrel.tscn" id="Barrel"]
+[ext_resource type="PackedScene" path="res://town/Crate.tscn" id="Crate"]
+[ext_resource type="PackedScene" path="res://town/Bakery.scn" id="B"]
+[ext_resource type="PackedScene" path="res://town/Tree.tscn" id="E"]
+[ext_resource type="PackedScene" path="res://town/Lodge.scn" id="L"]
+[ext_resource type="PackedScene" path="res://town/Street.scn" id="S"]
+[ext_resource type="PackedScene" path="res://town/Weaver.scn" id="W"]
+[node name="Block24" type="Node3D"]
+[node name="Street0" parent="." instance=ExtResource("S")]
+position = Vector3(12,0,12)
+[node name="Weaver0" parent="." instance=ExtResource("W")]
+position = Vector3(5,0,5)
+[node name="Lodge1" parent="." instance=ExtResource("L")]
+position = Vector3(19,0,5)
+[node name="Bakery2" parent="." instance=ExtResource("B")]
+position = Vector3(5,0,19)
+rotation = Vector3(0,3.141593,0)
+[node name="Elm3" parent="." instance=ExtResource("E")]
+position = Vector3(19,0,19)
+rotation = Vector3(0,3.141593,0)
+[node name="Elm7" parent="." instance=ExtResource("E")]
+position = Vector3(21.5,0,21)
+[node name="Elm11" parent="." instance=ExtResource("E")]
+position = Vector3(16.5,0,16.5)
+[node name="Elm12" parent="." instance=ExtResource("E")]
+position = Vector3(1,0,8)
+[node name="Elm13" parent="." instance=ExtResource("E")]
+position = Vector3(23,0,16)
+[node name="Elm14" parent="." instance=ExtResource("E")]
+position = Vector3(8,0,23)
+[node name="Elm15" parent="." instance=ExtResource("E")]
+position = Vector3(16,0,1)
+[node name="Crate" parent="." instance=ExtResource("Crate")]
+position = Vector3(7.5,0,8.1)
+[node name="Barrel" parent="." instance=ExtResource("Barrel")]
+position = Vector3(6.5,0,8.1)
+[node name="Cart" parent="." instance=ExtResource("Cart")]
+position = Vector3(16.45,0,11.6)

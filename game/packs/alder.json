@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "id": "alder",
+  "requires": [
+    "core"
+  ],
+  "definitions": [],
+  "instances": [
+    {
+      "id": "alder:goods.fir",
+      "definition": "core:cache",
+      "x": 9.9,
+      "z": 14
+    },
+    {
+      "id": "alder:folk.fir",
+      "definition": "core:trader",
+      "x": 12,
+      "z": 10.65,
+      "phase": 0
+    },
+    {
+      "id": "alder:goods.reed",
+      "definition": "core:cache",
+      "x": 33.9,
+      "z": 14
+    },
+    {
+      "id": "alder:folk.reed",
+      "definition": "core:trader",
+      "x": 36,
+      "z": 10.65,
+      "phase": 79
+    },
+    {
+      "id": "alder:goods.slate",
+      "definition": "core:cache",
+      "x": 57.9,
+      "z": 14
+    },
+    {
+      "id": "alder:folk.slate",
+      "definition": "core:trader",
+      "x": 60,
+      "z": 10.65,
+      "phase": 158
+    },
+    {
+      "id": "alder:goods.sage",
+      "definition": "core:cache",
+      "x": 81.9,
+      "z": 14
+    },
+    {
+      "id": "alder:folk.sage",
+      "definition": "core:trader",
+      "x": 84,
+      "z": 10.65,
+      "phase": 237
+    },
+    {
+      "id": "alder:goods.ash",
+      "definition": "core:cache",
+      "x": 105.9,
+      "z": 14
+    },
+    {
+      "id": "alder:folk.ash",
+      "definition": "core:trader",
+      "x": 108,
+      "z": 10.65,
+      "phase": 316
+    },
+    {
+      "id": "alder:goods.tin",
+      "definition": "core:cache",
+      "x": 9.9,
+      "z": 38
+    },
+    {
+      "id": "alder:folk.tin",
+      "definition": "core:trader",
+      "x": 12,
+      "z": 34.65,
+      "phase": 143
+    },
+    {
+      "id": "alder:goods.lime",
+      "definition": "core:cache",
+      "x": 33.9,
+      "z": 38
+    },
+    {
+      "id": "alder:folk.lime",
+      "definition": "core:trader",
+      "x": 36,
+      "z": 34.65,
+      "phase": 222
+    },
+    {
+      "id": "alder:goods.bell",
+      "definition": "core:cache",
+      "x": 57.9,
+      "z": 38
+    },
+    {
+      "id": "alder:folk.bell",
+      "definition": "core:trader",
+      "x": 60,
+      "z": 34.65,
+      "phase": 301
+    },
+    {
+      "id": "alder:goods.hazel",
+      "definition": "core:cache",
+      "x": 81.9,
+      "z": 38
+    },
+    {
+      "id": "alder:folk.hazel",
+      "definition": "core:trader",
+      "x": 84,
+      "z": 34.65,
+      "phase": 380
+    },
+    {
+      "id": "alder:goods.quay",
+      "definition": "core:cache",
+      "x": 105.9,
+      "z": 38
+    },
+    {
+      "id": "alder:folk.quay",
+      "definition": "core:trader",
+      "x": 108,
+      "z": 34.65,
+      "phase": 459
+    },
+    {
+      "id": "alder:goods.oak",
+      "definition": "core:cache",
+      "x": 9.9,
+      "z": 62
+    },
+    {
+      "id": "alder:folk.oak",
+      "definition": "core:trader",
+      "x": 12,
+      "z": 58.65,
+      "phase": 286
+    },
+    {
+      "id": "alder:goods.red",
+      "definition": "core:cache",
+      "x": 33.9,
+      "z": 62
+    },
+    {
+      "id": "alder:folk.red",
+      "definition": "core:trader",
+      "x": 36,
+      "z": 58.65,
+      "phase": 365
+    },
+    {
+      "id": "alder:goods.guild",
+      "definition": "core:cache",
+      "x": 57.9,
+      "z": 62
+    },
+    {
+      "id": "alder:folk.guild",
+      "definition": "core:trader",
+      "x": 60,
+      "z": 58.65,
+      "phase": 444
+    },
+    {
+      "id": "alder:goods.blue",
+      "definition": "core:cache",
+      "x": 81.9,
+      "z": 62
+    },
+    {
+      "id": "alder:folk.blue",
+      "definition": "core:trader",
+      "x": 84,
+      "z": 58.65,
+      "phase": 523
+    },
+    {
+      "id": "alder:goods.hill",
+      "definition": "core:cache",
+      "x": 105.9,
+      "z": 62
+    },
+    {
+      "id": "alder:folk.hill",
+      "definition": "core:trader",
+      "x": 108,
+      "z": 58.65,
+      "phase": 602
+    },
+    {
+      "id": "alder:goods.bay",
+      "definition": "core:cache",
+      "x": 9.9,
+      "z": 86
+    },
+    {
+      "id": "alder:folk.bay",
+      "definition": "core:trader",
+      "x": 12,
+      "z": 82.65,
+      "phase": 429
+    },
+    {
+      "id": "alder:goods.wren",
+      "definition": "core:cache",
+      "x": 33.9,
+      "z": 86
+    },
+    {
+      "id": "alder:folk.wren",
+      "definition": "core:trader",
+      "x": 36,
+      "z": 82.65,
+      "phase": 508
+    },
+    {
+      "id": "alder:goods.gate",
+      "definition": "core:cache",
+      "x": 57.9,
+      "z": 86
+    },
+    {
+      "id": "alder:folk.gate",
+      "definition": "core:trader",
+      "x": 60,
+      "z": 82.65,
+      "phase": 587
+    },
+    {
+      "id": "alder:goods.pine",
+      "definition": "core:cache",
+      "x": 81.9,
+      "z": 86
+    },
+    {
+      "id": "alder:folk.pine",
+      "definition": "core:trader",
+      "x": 84,
+      "z": 82.65,
+      "phase": 666
+    },
+    {
+      "id": "alder:goods.mill",
+      "definition": "core:cache",
+      "x": 105.9,
+      "z": 86
+    },
+    {
+      "id": "alder:folk.mill",
+      "definition": "core:trader",
+      "x": 108,
+      "z": 82.65,
+      "phase": 745
+    },
+    {
+      "id": "alder:goods.elm",
+      "definition": "core:cache",
+      "x": 9.9,
+      "z": 110
+    },
+    {
+      "id": "alder:folk.elm",
+      "definition": "core:trader",
+      "x": 12,
+      "z": 106.65,
+      "phase": 572
+    },
+    {
+      "id": "alder:goods.salt",
+      "definition": "core:cache",
+      "x": 33.9,
+      "z": 110
+    },
+    {
+      "id": "alder:folk.salt",
+      "definition": "core:trader",
+      "x": 36,
+      "z": 106.65,
+      "phase": 651
+    },
+    {
+      "id": "alder:goods.rose",
+      "definition": "core:cache",
+      "x": 57.9,
+      "z": 110
+    },
+    {
+      "id": "alder:folk.rose",
+      "definition": "core:trader",
+      "x": 60,
+      "z": 106.65,
+      "phase": 730
+    },
+    {
+      "id": "alder:goods.bee",
+      "definition": "core:cache",
+      "x": 81.9,
+      "z": 110
+    },
+    {
+      "id": "alder:folk.bee",
+      "definition": "core:trader",
+      "x": 84,
+      "z": 106.65,
+      "phase": 809
+    },
+    {
+      "id": "alder:goods.fern",
+      "definition": "core:cache",
+      "x": 105.9,
+      "z": 110
+    },
+    {
+      "id": "alder:folk.fern",
+      "definition": "core:trader",
+      "x": 108,
+      "z": 106.65,
+      "phase": 888
+    },
+    {
+      "id": "alder:west.entry",
+      "definition": "core:gate",
+      "x": 36,
+      "z": 56
+    },
+    {
+      "id": "alder:guild.entry",
+      "definition": "core:gate",
+      "x": 60,
+      "z": 67
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "title": "Afterfall / Dust Basin",
+  "attributes": {
+    "Grit": 9,
+    "Focus": 4
+  },
+  "skills": {
+    "Repair": 6,
+    "Survival": 3
+  },
+  "derived": {
+    "Stamina": {
+      "base": 30,
+      "terms": {
+        "Grit": 3,
+        "Survival": 2
+      }
+    },
+    "Filter": {
+      "base": 5,
+      "terms": {
+        "Repair": 5
+      }
+    },
+    "Salvage": {
+      "base": 0,
+      "terms": {
+        "Repair": 3,
+        "Focus": 1
+      }
+    }
+  },
+  "pools": [
+    "Stamina",
+    "Filter"
+  ],
+  "actors": {
+    "player": {
+      "Grit": 10
+    },
+    "vale:mae": {
+      "Repair": 8
+    }
+  },
+  "containers": {
+    "vale:locker": {
+      "owner": "player",
+      "capacity": 2
+    }
+  },
+  "instances": {
+    "vale:token": {
+      "bag": "player",
+      "item": "vale:heirloom",
+      "count": 1
+    },
+    "vale:supply": {
+      "bag": "player",
+      "item": "vale:parts",
+      "count": 6
+    }
+  },
+  "layers": [
+    {
+      "id": "vale",
+      "version": 1,
+      "items": [
+        {
+          "id": "vale:food",
+          "name": "Field ration",
+          "limit": 1000000,
+          "slot": "food"
+        },
+        {
+          "id": "vale:money",
+          "name": "Scrip",
+          "limit": 1000000,
+          "slot": "cash"
+        },
+        {
+          "id": "vale:heirloom",
+          "name": "Survey meter",
+          "limit": 1
+        },
+        {
+          "id": "vale:parts",
+          "name": "Fuses",
+          "limit": 6
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "version": 2,
+      "items": [
+        {
+          "id": "vale:parts",
+          "name": "Fuses",
+          "limit": 8,
+          "override": true
+        }
+      ]
+    }
+  ]
+}

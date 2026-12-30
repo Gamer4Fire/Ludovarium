@@ -1,0 +1,38 @@
+[gd_scene format=3]
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color=Color(0.325,0.1166,0.0546,1)
+[sub_resource type="BoxMesh" id="b0"]
+size=Vector3(1.2, 0.88, 1)
+material=SubResource("m0")
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color=Color(0.0582,0.0342,0.0303,1)
+[sub_resource type="BoxMesh" id="b1"]
+size=Vector3(0.1, 0.94, 1.02)
+material=SubResource("m1")
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color=Color(0.0582,0.0342,0.0303,1)
+[sub_resource type="BoxMesh" id="b2"]
+size=Vector3(0.1, 0.94, 1.02)
+material=SubResource("m2")
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color=Color(0.6253,0.3158,0.1036,1)
+[sub_resource type="BoxMesh" id="b3"]
+size=Vector3(1.28, 0.1, 1.08)
+material=SubResource("m3")
+[node name="pantry" type="Node3D"]
+[node name="Shape0" type="MeshInstance3D" parent="."]
+position=Vector3(0, 0.44, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b0")
+[node name="Shape1" type="MeshInstance3D" parent="."]
+position=Vector3(-0.4, 0.47, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b1")
+[node name="Shape2" type="MeshInstance3D" parent="."]
+position=Vector3(0.4, 0.47, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b2")
+[node name="Shape3" type="MeshInstance3D" parent="."]
+position=Vector3(0, 0.95, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b3")

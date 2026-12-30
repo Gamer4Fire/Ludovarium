@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "bellford",
+  "title": "Vale End  /  Trade roads",
+  "names": {
+    "bellford:town1": "Vale End",
+    "bellford:post1": "Kent",
+    "bellford:town2": "Bellford",
+    "bellford:post2": "Rue",
+    "bellford:town3": "Sedge",
+    "bellford:post3": "Glen",
+    "bellford:town4": "Long Bend",
+    "bellford:courier1": "Aden",
+    "bellford:courier2": "Wren"
+  },
+  "span": 24,
+  "extent": [
+    5,
+    4
+  ],
+  "labels": [
+    [
+      "Vale End",
+      "Wilds",
+      "Wilds",
+      "Bellford",
+      "Wilds"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ],
+    [
+      "Sedge",
+      "Wilds",
+      "Wilds",
+      "Long Bend",
+      "Wilds"
+    ],
+    [
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds",
+      "Wilds"
+    ]
+  ],
+  "spawn": [
+    9,
+    15
+  ],
+  "player": {
+    "scene": "res://private/Runner.glb",
+    "idle": "Idle",
+    "walk": "Walk",
+    "speed": 2.2,
+    "height": 1.8,
+    "radius": 0.32,
+    "run": "Run",
+    "run_speed": 5.3,
+    "sensitivity": 0.0025
+  },
+  "sky": "acd6eb",
+  "ambient": "ede5ce",
+  "fog": "d0e3df",
+  "cells": "res://districts/bellford",
+  "entry": "res://bellford.tscn",
+  "simulation": "bellford",
+  "edit": "bellford",
+  "save": "bellford",
+  "packs": [
+    "core",
+    "bellford"
+  ]
+}

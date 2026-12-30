@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "title": "Brindle to Cairnwick",
+  "attributes": {
+    "Endurance": 5
+  },
+  "skills": {
+    "Trade": 1
+  },
+  "derived": {
+    "Health": {
+      "base": 10,
+      "terms": {
+        "Endurance": 2
+      }
+    }
+  },
+  "pools": [
+    "Health"
+  ],
+  "actors": {},
+  "containers": {},
+  "instances": {
+    "highroad:consignment": {
+      "bag": "highroad:iven",
+      "item": "highroad:goods",
+      "count": 1
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "version": 1,
+      "items": [
+        {
+          "id": "base:meal",
+          "name": "Meals",
+          "slot": "food",
+          "limit": 1000000
+        },
+        {
+          "id": "base:coin",
+          "name": "Coins",
+          "slot": "cash",
+          "limit": 1000000
+        }
+      ]
+    },
+    {
+      "id": "highroad",
+      "version": 1,
+      "items": [
+        {
+          "id": "highroad:goods",
+          "name": "Sunstone",
+          "limit": 1
+        }
+      ]
+    }
+  ]
+}

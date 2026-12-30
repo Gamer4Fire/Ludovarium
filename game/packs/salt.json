@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "salt",
+  "version": 1,
+  "requires": [
+    "core"
+  ],
+  "definitions": [
+    {
+      "id": "salt:jade",
+      "kind": "prop",
+      "label": "Jade cairn",
+      "scene": "res://kit/cairn.tscn",
+      "size": [
+        1.4,
+        2.4,
+        1.4
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "salt:p0",
+      "definition": "salt:jade",
+      "x": 8,
+      "z": 9
+    },
+    {
+      "id": "salt:p1",
+      "definition": "salt:jade",
+      "x": 16,
+      "z": 9
+    },
+    {
+      "id": "salt:p2",
+      "definition": "salt:jade",
+      "x": 8,
+      "z": 17
+    },
+    {
+      "id": "salt:p3",
+      "definition": "salt:jade",
+      "x": 16,
+      "z": 17
+    },
+    {
+      "id": "salt:p4",
+      "definition": "salt:jade",
+      "x": 32,
+      "z": 9
+    },
+    {
+      "id": "salt:p5",
+      "definition": "salt:jade",
+      "x": 40,
+      "z": 9
+    },
+    {
+      "id": "salt:keeper",
+      "definition": "core:trader",
+      "x": 12,
+      "z": 8
+    },
+    {
+      "id": "salt:vault",
+      "definition": "core:cache",
+      "x": 10,
+      "z": 14
+    },
+    {
+      "id": "salt:gate",
+      "definition": "core:gate",
+      "x": 27,
+      "z": 12
+    }
+  ]
+}

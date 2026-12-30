@@ -1,0 +1,92 @@
+[gd_scene format=3]
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color=Color(0.1636,0.0638,0.0399,1)
+[sub_resource type="BoxMesh" id="b0"]
+size=Vector3(2, 0.9, 1.5)
+material=SubResource("m0")
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color=Color(0.4647,0.1768,0.0582,1)
+[sub_resource type="BoxMesh" id="b1"]
+size=Vector3(0.2, 0.9, 1)
+material=SubResource("m1")
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color=Color(0.4647,0.1768,0.0582,1)
+[sub_resource type="BoxMesh" id="b2"]
+size=Vector3(0.2, 0.9, 1)
+material=SubResource("m2")
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color=Color(0.7667,0.5924,0.187,1)
+[sub_resource type="BoxMesh" id="b3"]
+size=Vector3(0.19, 0.75, 0.27)
+material=SubResource("m3")
+[sub_resource type="StandardMaterial3D" id="m4"]
+albedo_color=Color(0.7299,0.2195,0.06,1)
+[sub_resource type="BoxMesh" id="b4"]
+size=Vector3(0.19, 0.75, 0.27)
+material=SubResource("m4")
+[sub_resource type="StandardMaterial3D" id="m5"]
+albedo_color=Color(0.7667,0.5924,0.187,1)
+[sub_resource type="BoxMesh" id="b5"]
+size=Vector3(0.19, 0.75, 0.27)
+material=SubResource("m5")
+[sub_resource type="StandardMaterial3D" id="m6"]
+albedo_color=Color(0.7299,0.2195,0.06,1)
+[sub_resource type="BoxMesh" id="b6"]
+size=Vector3(0.19, 0.75, 0.27)
+material=SubResource("m6")
+[sub_resource type="StandardMaterial3D" id="m7"]
+albedo_color=Color(0.7667,0.5924,0.187,1)
+[sub_resource type="BoxMesh" id="b7"]
+size=Vector3(0.19, 0.75, 0.27)
+material=SubResource("m7")
+[sub_resource type="StandardMaterial3D" id="m8"]
+albedo_color=Color(0.7299,0.2195,0.06,1)
+[sub_resource type="BoxMesh" id="b8"]
+size=Vector3(0.19, 0.75, 0.27)
+material=SubResource("m8")
+[sub_resource type="StandardMaterial3D" id="m9"]
+albedo_color=Color(0.7667,0.5924,0.187,1)
+[sub_resource type="BoxMesh" id="b9"]
+size=Vector3(0.19, 0.75, 0.27)
+material=SubResource("m9")
+[node name="mill" type="Node3D"]
+[node name="Shape0" type="MeshInstance3D" parent="."]
+position=Vector3(0, 0.45, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b0")
+[node name="Shape1" type="MeshInstance3D" parent="."]
+position=Vector3(-0.8, 1.35, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b1")
+[node name="Shape2" type="MeshInstance3D" parent="."]
+position=Vector3(0.8, 1.35, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b2")
+[node name="Shape3" type="MeshInstance3D" parent="."]
+position=Vector3(-0.6, 1.3, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b3")
+[node name="Shape4" type="MeshInstance3D" parent="."]
+position=Vector3(-0.39999999999999997, 1.3, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b4")
+[node name="Shape5" type="MeshInstance3D" parent="."]
+position=Vector3(-0.19999999999999996, 1.3, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b5")
+[node name="Shape6" type="MeshInstance3D" parent="."]
+position=Vector3(1.1102230246251565e-16, 1.3, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b6")
+[node name="Shape7" type="MeshInstance3D" parent="."]
+position=Vector3(0.20000000000000007, 1.3, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b7")
+[node name="Shape8" type="MeshInstance3D" parent="."]
+position=Vector3(0.4, 1.3, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b8")
+[node name="Shape9" type="MeshInstance3D" parent="."]
+position=Vector3(0.6000000000000002, 1.3, 0)
+rotation_degrees=Vector3(0,0,0)
+mesh=SubResource("b9")

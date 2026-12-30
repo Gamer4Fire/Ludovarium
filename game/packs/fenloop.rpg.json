@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "title": "Settlement",
+  "attributes": {
+    "Endurance": 5
+  },
+  "skills": {
+    "Trade": 1
+  },
+  "derived": {
+    "Health": {
+      "base": 10,
+      "terms": {
+        "Endurance": 2
+      }
+    }
+  },
+  "pools": [
+    "Health"
+  ],
+  "actors": {},
+  "containers": {},
+  "instances": {
+    "fenloop:parcel1": {
+      "bag": "fenloop:courier1",
+      "item": "fenloop:goods1",
+      "count": 1
+    },
+    "fenloop:parcel2": {
+      "bag": "fenloop:courier2",
+      "item": "fenloop:goods2",
+      "count": 1
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "version": 1,
+      "items": [
+        {
+          "id": "base:meal",
+          "name": "Meals",
+          "slot": "food",
+          "limit": 1000000
+        },
+        {
+          "id": "base:coin",
+          "name": "Coins",
+          "slot": "cash",
+          "limit": 1000000
+        }
+      ]
+    },
+    {
+      "id": "fenloop",
+      "version": 1,
+      "items": [
+        {
+          "id": "fenloop:goods1",
+          "name": "Indigo dye",
+          "limit": 1
+        },
+        {
+          "id": "fenloop:goods2",
+          "name": "Bronze bell",
+          "limit": 1
+        }
+      ]
+    }
+  ]
+}
