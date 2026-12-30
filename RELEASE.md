@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-08C.zip | Current private distribution archive |
+| Releases/Ludovarium-08D.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m08c | Review evidence, including inventory, measurements and receipt hashes |
+| results/m08d | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -20,6 +20,14 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 08D procedure
+
+Start from the verified private 08C Current, ZIP, older archives and pinned dependencies. Use an isolated project, inventory the workspace before work and preserve the original hashes. Rebuild with compile.cmd and capture tools/check08a.cmd as results/m08d/native.txt. Run the pinned Blender 5.1 in background with --factory-startup --python-exit-code 1 -P tools/prepare08d.py. This requires the locally licensed Synty Farm and City source archives in Desktop/Synty and the original Walker input. Allow Godot to finish importing. Verify sources.json before proceeding. No private model belongs in the code backup.
+
+Run python -B tools/accept08d.py in a disposable copy. Set LUDO_M08D=1 for separate legacy runs. Run editors sequentially. Keep the old and new admission sources, exact output hashes, editor receipts, denied-operation diagnostics, 08C writer and 08D reader transcripts, exported measurements and screenshots. The replay intentionally exercises rollback and republishes both samples. To recreate them from first placement use the clean pre-authoring copy. The original 08C documents stay as legacy migration fixtures.
+
+Use python -B tools/release08d.py rotate only for verified 08C to 08D installation. It verifies both generations, checks earlier suites and exercises the installed 08D interactions. Check Play.cmd --verify and Current/Play.cmd --verify without runner flags. Use python -B tools/release08d.py measure at the original permission boundary. Never run an old rotation against a newer installation.
 
 ## Milestone 08C procedure
 

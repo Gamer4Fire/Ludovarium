@@ -1,6 +1,6 @@
 @tool
 extends RefCounted
-var settings_path=OS.get_environment("LUDO_RECEIPTS")+"/controls.cfg" if "location-studio" in OS.get_cmdline_user_args() else "user://construction-controls.cfg"
+var settings_path=OS.get_environment("LUDO_RECEIPTS")+"/controls.cfg" if Array(OS.get_cmdline_user_args()).any(func(a):return a in ["location-studio","asset-studio","id-studio"]) else "user://construction-controls.cfg"
 const PROFILES=["Godot","Custom","Blender","Maya","3ds Max","DAZ","Unreal","Unity"]
 var config=ConfigFile.new()
 var active="Godot"

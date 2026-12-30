@@ -4,6 +4,7 @@ const Canvas="res://addons/construction/Canvas.tscn"
 const Location=preload("res://town/location.gd")
 const Brush=preload("res://addons/construction/brush.gd")
 const Writer=preload("res://addons/construction/road_builder.gd")
+var assets_panel
 var commands=preload("res://addons/construction/commands.gd").new()
 var kit
 var ui
@@ -26,7 +27,7 @@ var last
 var candidate
 var buttons={}
 var previous=""
-var serial=0
+var allocation
 var hint=Label.new()
 var view=VBoxContainer.new()
 var frames=0
@@ -51,6 +52,10 @@ func setup(host):
 	var row=HBoxContainer.new()
 	view.add_child(row)
 	button(row,"3D canvas",canvas)
+	assets_panel=preload("res://addons/construction/assets_editor.gd").new()
+	add_child(assets_panel)
+	assets_panel.setup(self)
+	button(row,"Library",func(): commands.invoke("Asset library"))
 	button(row,"Stories",ui.show_editor)
 	slug.placeholder_text="Location ID"
 	view.add_child(slug)
@@ -91,6 +96,7 @@ func setup(host):
 	tint.custom_minimum_size.x=46
 	tint.tooltip_text="Ground colour"
 	row.add_child(tint)
+	commands.register("Asset library",KEY_MASK_ALT|KEY_L,func():assets_panel.popup_centered())
 	commands.register("Place",KEY_P|KEY_MASK_ALT,func(): mode="place"; say("Click ground. Esc cancels."))
 	commands.register("Check",KEY_V|KEY_MASK_ALT,validate)
 	commands.register("Grid and collision",KEY_G|KEY_MASK_ALT,overlay)
@@ -136,8 +142,10 @@ func active_canvas():
 
 func browse(query=""):
 	palette.clear()
+	if not lib: return
 	for key in lib.palette:
 		var title=key
+		if key in lib.assets.entries: title=lib.assets.entries[key].kind+" / "+key
 		if key in lib.templates: title=lib.base.index.catalog()[lib.templates[key].definition].label+" / "+key
 		if query=="" or title.to_lower().contains(query.to_lower()):
 			palette.add_item(title)
@@ -162,12 +170,42 @@ func shape(brush,asset):
 	model.surface_set_material(0,mat)
 	brush.mesh=model
 	brush.position.y=0
+	if asset in lib.assets.entries:
+		var tint=brush.tint.to_html(false) if brush is Brush else ""
+		var imported=lib.assets.view(asset,tint)
+		imported.set_meta("asset_view",true)
+		brush.add_child(imported)
+		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color.a=0
+		if brush is Brush:
+			brush.interactive=lib.assets.entries[asset].kind=="Container"
+			if lib.assets.entries[asset].kind=="Resident":
+				brush.routines=lib.routines()
+				if not brush.routine and brush.routines.size(): brush.routine=brush.routines[0]
+			brush.set_meta("last_tint",tint)
 	if asset in lib.sources:
 		var item=load(lib.sources[asset]).instantiate()
 		brush.add_child(item)
 		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.albedo_color.a=.09
 
+
+func refresh_assets(id):
+	if not active_canvas(): return
+	lib.assets=assets_panel.db
+	var dims=Location.Assets.vec(lib.assets.entries[id].mm)
+	lib.palette[id]=[dims.x,dims.y,dims.z,"d4a35c"]
+	for n in root.get_children():
+		if n is Brush and n.asset==id: refresh_view(n)
+	browse(search.text)
+	previous=""
+
+func refresh_view(n):
+	for child in n.get_children():
+		if child.has_meta("asset_view"): child.free()
+	var pos=n.position
+	shape(n,n.asset)
+	n.position=pos
 
 func show_piece(i):
 	for child in preview.get_children(): child.free()
@@ -207,7 +245,8 @@ func begin(id,graph):
 	slug.text=id
 	saved={}
 	ids.clear()
-	serial=0
+	allocation=Location.Ids.new()
+	allocation.prefix=lib.pack.id+":"+id+"_"
 	previous=""
 	search.clear()
 	browse()
@@ -239,6 +278,7 @@ func reopen():
 	var error=check.compile_document(bundle.design,bundle.story)
 	if error: return say(error,true)
 	if not begin(slug.text,bundle.story): return false
+	allocation=check.allocation
 	ui.begin(bundle.story.world,bundle.story.id.get_slice(":",0))
 	ui.draft=Location.Sim.integers(bundle.story)
 	ui.draw_graph()
@@ -246,19 +286,16 @@ func reopen():
 	for r in bundle.design.rows:
 		var n=place(r.asset,Vector3(r.at[0],r.at[1],r.at[2])*.01,r.id,false)
 		n.scale=Vector3(r.scale[0],r.scale[1],r.scale[2])*.01
-		n.rotation.y=r.turn*PI*.5
+		if r.asset in lib.assets.entries:
+			n.rotation.y=deg_to_rad(r.turn*.01)
+			n.tint=Color(r.tint)
+			n.routine=r.get("routine",n.routine)
+			refresh_view(n)
+		else: n.rotation.y=r.turn*PI*.5
 		n.prerequisite=r.link
 		n.display_name=r.label
 	saved[path]=FileAccess.get_file_as_string(path)
 	return validate()
-
-func mint():
-	serial+=1
-	var key=lib.pack.id+":"+active+"_"+str(serial)
-	while key in ids:
-		serial+=1
-		key=lib.pack.id+":"+active+"_"+str(serial)
-	return key
 
 func select_node(n):
 	var selection=EditorInterface.get_selection()
@@ -268,10 +305,12 @@ func select_node(n):
 func insert(n):
 	root.add_child(n,true)
 	n.owner=root
+	if n.has_meta('prior_index'): root.move_child(n,mini(n.get_meta('prior_index'),root.get_child_count()-1))
 	select_node(n)
 
 func remove(n):
 	EditorInterface.get_selection().remove_node(n)
+	n.set_meta("prior_index",n.get_index())
 	root.remove_child(n)
 
 func place(asset,at,id="",undo=true):
@@ -284,7 +323,11 @@ func place(asset,at,id="",undo=true):
 				return n
 		if asset!="Spawn": id=asset
 	var b=Brush.new()
-	b.stable_id=id if id else mint()
+	b.stable_id=id if id else allocation.mint(asset)
+	if not b.stable_id or b.stable_id in allocation.retired or (id and id not in lib.templates and allocation.issued.get(id)!=asset):
+		b.free()
+		say("Exhausted or retired placement identity "+id,true)
+		return null
 	ids[b.stable_id]=b.get_instance_id()
 	b.asset=asset
 	b.name=asset.replace(":","_")
@@ -303,7 +346,7 @@ func place(asset,at,id="",undo=true):
 	return b
 
 func refresh_links(b):
-	if b.asset!="Door": return
+	if b.asset!="Door" and not b.interactive: return
 	var choices=PackedStringArray([""])
 	for action in ui.draft.nodes:
 		if action.kind in [4,5]: choices.append(action.id)
@@ -326,10 +369,13 @@ func duplicate_piece():
 	if list.size()!=1 or list[0].asset in lib.templates or list[0].asset=="Spawn": return say("Select a single module or door. Named records cannot be cloned.",true)
 	var original=list[0]
 	var copy=place(original.asset,original.position+Vector3.RIGHT*step.value)
+	if not copy: return false
 	copy.scale=original.scale
 	copy.rotation=original.rotation
 	copy.prerequisite=original.prerequisite
 	copy.display_name=original.display_name
+	copy.tint=original.tint
+	copy.routine=original.routine
 	return true
 
 func turn():
@@ -373,13 +419,17 @@ func document():
 	for n in root.get_children():
 		if n is Brush:
 			if ids.get(n.stable_id)!=n.get_instance_id():
-				n.stable_id=mint()
+				n.stable_id=allocation.mint(n.asset)
+				if not n.stable_id: return {}
 				ids[n.stable_id]=n.get_instance_id()
 			refresh_links(n)
-			records.append(n.record())
+			if n.asset in lib.assets.entries and n.get_meta("last_tint","")!=n.tint.to_html(false): refresh_view(n)
+			var row=n.record()
+			if not row: return {}
+			records.append(row)
 		elif not n.has_meta("guide"):
 			return {}
-	return {"schema":1,"id":active,"rows":records,"ground":tint.color.to_html(false)}
+	return {"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
 
 func validate():
 	if not active_canvas(): return say("Open the location first",true)
@@ -396,7 +446,10 @@ func validate():
 				red.no_depth_test=true
 				n.material_overlay=red
 	if error: return say(error,true)
-	say("Valid / "+str(last.rows.size())+" placements")
+	ui.sim=candidate.sim
+	ui.model.catalog(candidate.sim)
+	ui.labels.merge(candidate.resolved.config.get("names",{}),true)
+	say("Valid / "+str(last.rows.size())+" placements\n"+"\n".join(candidate.warnings.slice(0,4)))
 	return true
 
 func overlay():
@@ -413,6 +466,7 @@ func publish():
 	if not validate(): return false
 	var w=Writer.new()
 	var path=Location.path(active)
+	if FileAccess.file_exists(path) and not saved.has(path): return say("Reopen the existing location to retain identity history",true)
 	w.files[path]=JSON.stringify({"design":last,"story":ui.draft},"  ",true)+"\n"
 	var issue=w.publish(saved)
 	if issue: return say(issue,true)
@@ -424,7 +478,8 @@ func publish():
 func walk():
 	if not validate(): return false
 	ui.leave()
-	if not ui.play(): return say(ui.status.text,true)
+	ui.playing=true
+	ui.seeds.clear()
 	ui.sim=candidate.sim
 	ui.model=Location.Story.new()
 	var error=ui.model.prepare(ui.sim,ui.draft)

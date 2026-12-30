@@ -9,7 +9,7 @@ const customer="harbor:lin"
 var errors=[]
 var output={}
 var pack
-var folder=((((("res://../results/m08c/" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/")
+var folder=((((("res://../results/m08d/" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/")
 func expect(ok,issue):
 	if not ok and issue not in errors:
 		errors.append(issue)

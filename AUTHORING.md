@@ -1,5 +1,26 @@
 # Milestone 03 · Data-driven world authoring
 
+## 08D | Imported pieces and permanent placements
+
+### First project
+
+Use the private review workspace. Open the **Locations** dock, **3D canvas**, then select **windfall** or **lastmile** and click **Open**. Drag the dock tab to rearrange your workspace. Use the scroll area for commands. **Library** opens the asset window. The same action is rebindable as **Asset library** (Alt+L). Search by type or ID. Choose a definition to see its preview, triangle count, material IDs, dimensions, units, collision policy and source fingerprint. Choose **Use in canvas**, then click the ground. The dock search also includes admitted definitions.
+
+### Admit a trusted model
+
+1. Copy a licensed GLB, glTF with its dependent files, or compatible imported scene into the private project's FileSystem. Allow Godot to finish importing. Use a separate filename for each revision. The sample uses game/private which is excluded from Git. Keep unreviewed assets out of the release project. Use trusted files only. Resource inspection is not a sandbox.
+2. Choose **Browse** and a project resource. Enter a permanent lowercase definition ID such as library:wood_crate. Record the source, owner and use rights. Pick the category. Set millimetres per source unit to 1000 for metre-based imports. Check the preview and dimensions. Some City assets needed 100000 after conversion. Use **Inspect** then **Admit / revise**. An unplaced source can be recalibrated, while an existing placement protects its unit scale.
+3. Use **Module** or **Prop** for static solids and **Scenery** for nonblocking decoration. **Container** gives a persistent inspect/close flag and optional action lock. It does not spawn inventory. **Resident** creates a named individual with a unique actor state, a local nonessential resident's starting occupation and home template, and zero starting food and money. The animated rig must supply Idle and Walk clips. Choose Routine Template in the Inspector to copy a nonessential local resident profile. The new actor receives a separate ID, empty trust list and no copied cash or food. Use the local settlement and actor tools for additional rules. Rename the new individual in Display Name. The first adapter still inherits services and residents from a local district.
+4. Static imported pieces accept upright yaw in hundredths of a degree and independent percentage scale. The pivot is the bottom centre of the imported bounds. Physical solids use one oriented box. An empty doorway in a single mesh will be solid. Build such openings from separate pieces. Use integer grid coordinates, ground level, unit scale and quarter turns for interactive containers. Residents use native scale, appearance and facing. Do not shear or tilt. For static and interactive models, Tint multiplies imported base colours without replacing textures. Only the RGB channels are recorded.
+5. **Check** the location to expose the new cast to Stories. Select the new actor in the reply inspector. Use **Unlock After** on a door or container to select the action. The local graph and placements publish together. Toggle **Grid and collision** to inspect routes. Green edges are open, red edges blocked. Amber outlines include authored proxies. Warnings use the starting door state. They cannot predict whether a player can complete a quest.
+6. Use **Walk draft** before publishing. P resumes the disposable character. Q and 1 talk, E interacts, J opens the journal, F3 overlays collision and navigation, F4 resets and F6 closes. **Publish location** writes the location. Saving the scratch Godot scene is not a substitute. Open a different save slot for a changed content signature.
+
+### Revisions and deletion
+
+Select a definition in Library, browse to the revised source, inspect and commit using its existing ID. Category, material slots, clip list and bounds must stay compatible. Dimension changes are limited to ten percent or two millimetres, whichever is greater. The Kit checks affected published locations before replacing the catalogue. **Rollback** swaps the current and preceding revisions. Keep both sources. Use the same workflow to reapply. Reopen a location to reload changed imports. Versioned files protect the original when an import fails.
+
+A delete retires its ID on publication. Undo in the same editing session can restore the original object. After reopening, placing another object always allocates a fresh suffix. A deleted quest target needs its references removed or retargeted before publication. Display names, transforms, material tint and source revisions do not change a placement ID. The Kit reserves legacy gaps and never searches them for new IDs.
+
 ## 08C | Build and walk a location
 
 1. Open the Godot project with Construction Kit enabled. Find **Locations** in the right dock. Drag the tab to move it and resize the dock by its divider. Godot manages saved editor layouts. Click **3D canvas**, select **hawthorn** or **nadir** in the published locations list and click **Open**. Select a door and use **Focus selection** or Godot F. The inspector exposes Display Name and Unlock After. Change display text freely. Scene tree names do not determine identity.

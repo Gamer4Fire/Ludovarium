@@ -45,6 +45,21 @@ func block(x,z,w,d,gate=""):
 				if not i%2 and not j%2: cells.append(node/2)
 	return cells
 
+# Test both grid vertices and the entire one-metre edge in box-local space.
+func rotated(x,z,w,d,yaw):
+	var basis=Basis(Vector3.UP,deg_to_rad(yaw)).inverse()
+	var span=ceili(sqrt(w*w+d*d)*.5)+2
+	var box=AABB(Vector3(-w*.5-.33,-1,-d*.5-.33),Vector3(w+.66,2,d+.66))
+	for i in range(maxi(2,(floori(x)-span)*2),mini(grid.region.end.x,(ceili(x)+span)*2+1)):
+		for j in range(maxi(2,(floori(z)-span)*2),mini(grid.region.end.y,(ceili(z)+span)*2+1)):
+			if i%2 and j%2: continue
+			var mid=Vector3(i*.5-x,0,j*.5-z)
+			var half=Vector3(i%2*.5,0,j%2*.5)
+			if box.grow(.00001).has_point(basis*mid) or box.intersects_segment(basis*(mid-half),basis*(mid+half))!=null:
+				var v=Vector2i(i,j)
+				grid.set_point_solid(v,true)
+				fixed[v]=true
+
 func available(node,flags):
 	if not grid.region.has_point(node) or node in fixed: return false
 	for id in gates:
@@ -65,11 +80,14 @@ func configure(pack):
 		for j in range(3,grid.region.end.y,2): grid.set_point_solid(Vector2i(i,j),true)
 	if not data.get("geometry") is Array or data.geometry.size()>512: return "Invalid geometry"
 	for box in data.geometry:
-		if not box is Array or box.size()!=7: return "Expected x,z,width,depth,height,base,colour"
+		if not box is Array or box.size() not in [7,8]: return "Expected x,z,width,depth,height,base,colour"
 		for i in 6:
 			if not (box[i] is float or box[i] is int) or not is_finite(box[i]) or box[i]<0 or box[i]>1024: return "Invalid box dimension"
 		if box[2]<=0 or box[3]<=0 or box[4]<=0 or not box[6] is String or not Color.html_is_valid(box[6]): return "Invalid block"
-		if box[5]<1.9: block(box[0],box[1],box[2],box[3])
+		if box.size()==8:
+			if not box[7] is int or box[7]<0 or box[7]>=36000 or box[2]>24 or box[3]>24: return "Invalid oriented collider"
+			if box[5]<1.9: rotated(box[0],box[1],box[2],box[3],box[7]*.01)
+		elif box[5]<1.9: block(box[0],box[1],box[2],box[3])
 	var defs={}
 	for d in pack.definitions: defs[d.id]=d
 	var starts={}

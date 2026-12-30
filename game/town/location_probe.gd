@@ -39,12 +39,42 @@ func run(host):
 		h.player.position=pos+Vector3(0,.08,1.35)
 		key(KEY_E)
 		check(not h.is_open(gate),"requires quest")
+		if doc.interactive:
+			log.assets={}
+			for item in doc.interactive:
+				var record=doc.interactive[item]
+				var asset=doc.assets.entries[record.asset]
+				log.assets[item]=[record.asset,asset.hash,record.tint,record.link]
+				check(item in h.objects and not h.ledger.opened(item),"bound container")
+				h.toggle(item)
+				check(not h.ledger.opened(item),"locked container")
+			check(speaker in doc.cast and speaker in h.actors,"new resident")
+			log.instances=doc.placed.size()
+			log.solids=[]
+			for cell in h.grid.live.values():
+				for body in cell.get_children():
+					if not body.has_meta("placement"): continue
+					var key_id=body.get_meta("placement")
+					var placed=doc.placed[key_id]
+					var def=doc.assets.entries[placed.asset]
+					if def.kind=="Scenery":
+						check(not body is StaticBody3D,"scenery has no collider")
+						continue
+					var dims=doc.Assets.vec(def.mm)*Vector3(placed.scale[0],placed.scale[1],placed.scale[2])*.01
+					var angle=deg_to_rad(placed.turn*.01)
+					check(body is StaticBody3D and body.get_child(1).shape.size.is_equal_approx(dims) and body.basis.is_equal_approx(Basis(Vector3.UP,angle)),"oriented collision "+key_id)
+					log.solids.append([key_id,placed.turn,doc.Assets.triple(dims)])
+			check(log.solids.size()>2,"streamed collision")
 		var speaker_pos=h.story.point(speaker)
 		h.player.position=speaker_pos+Vector3(0,.08,1)
 		key(KEY_Q)
 		key(KEY_1)
 		check(h.story.done(doc.gates[gate]),"linked dialogue")
 		h.conversation.close_panel()
+		for item in doc.interactive:
+			h.player.position=h.db.position_at(item)+Vector3(0,.08,1.25)
+			key(KEY_E)
+			check(h.ledger.opened(item),"unlocked container "+item)
 		h.player.position=pos+Vector3(0,.08,1.35)
 		key(KEY_E)
 		check(h.is_open(gate) and sim.nav.walkable(tile) and h.objects[gate].collision_layer==0,"door open")
@@ -57,6 +87,7 @@ func run(host):
 			check(not h.is_open(gate),"close gate")
 			key(KEY_F9)
 			check(h.is_open(gate) and h.story.done(doc.gates[gate]),"save restores quest and door")
+			for item in doc.interactive: check(h.ledger.opened(item),"saved container")
 			for ext in [".a",".b"]:
 				if FileAccess.file_exists(slot.path+ext): DirAccess.remove_absolute(slot.path+ext)
 		h.player.position=start
@@ -67,7 +98,7 @@ func run(host):
 		h.input_test.key(KEY_W)
 		var samples=[]
 		var last=Time.get_ticks_usec()
-		for i in 100:
+		for i in (240 if doc.interactive else 100):
 			await tree.process_frame
 			var now=Time.get_ticks_usec()
 			samples.append(now-last)

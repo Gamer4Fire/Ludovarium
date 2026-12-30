@@ -10,6 +10,14 @@ const PARTS={
 	"Alloy":[4,3,.25,"526480"],"Strut":[.26,3,.34,"1c2d43"],"Canopy":[4,.3,4,"273448"],
 	"Light":[3,.12,.12,"62fbff"],"Console":[1.5,1,.75,"22324b"],"Cargo":[1,1,1,"b76336"],
 	"Door":[2.4,2.6,.32,"764421"],"Spawn":[.5,.2,.5,"39ef77"]}
+const Assets=preload("res://town/assets.gd")
+var assets
+var placed={}
+var interactive={}
+var warnings=[]
+var cast={}
+const Ids=preload("res://town/identities.gd")
+var allocation=Ids.new()
 var resolved
 var sim
 var gates={}
@@ -22,9 +30,21 @@ var base
 var spawn
 var boxes={}
 
-static func path(id): return "res://locations/"+id+".json"
+static func path(id):
+	if Engine.is_editor_hint() and "location-studio" in OS.get_cmdline_user_args():
+		return OS.get_environment("LUDO_RECEIPTS")+"/"+id+"-studio.test"
+	if Engine.is_editor_hint() and "id-studio" in OS.get_cmdline_user_args():
+		return OS.get_environment("LUDO_RECEIPTS")+"/"+id+".test"
+	return "res://locations/"+id+".json"
 
 func library(world):
+	if not assets:
+		assets=Assets.new()
+		var issue=assets.read()
+		if issue: return issue
+	for id in assets.entries:
+		var dims=Assets.vec(assets.entries[id].mm)
+		palette[id]=[.65,1.8,.65,"5cbeae"] if assets.entries[id].kind=="Resident" else [dims.x,dims.y,dims.z,"d4a35c"]
 	base=World.new()
 	var error=base.open(world)
 	if error: return error
@@ -45,12 +65,22 @@ func library(world):
 	return ""
 
 func compile_document(doc,story):
-	if not Story.shape(doc,["schema","id","ground","rows"]) or doc.schema!=1 or not doc.id is String or not doc.id.is_valid_identifier() or doc.id.length()>32 or not doc.rows is Array or doc.rows.size()>256 or not Sim.discrete(doc): return "Invalid location header or too many objects"
+	var fields=["schema","id","ground","rows"]
+	if doc is Dictionary and doc.get("schema")==2: fields.append("allocation")
+	if not Story.shape(doc,fields) or (doc.schema!=1 and doc.schema!=2) or not doc.id is String or not doc.id.is_valid_identifier() or doc.id.length()>32 or not doc.rows is Array or doc.rows.size()>256 or not Sim.discrete(doc): return "Invalid location header or too many objects"
 	doc=Sim.integers(doc.duplicate(true))
 	if not doc.ground is String or not Color.html_is_valid(doc.ground): return "Invalid ground colour"
-	if not story is Dictionary or not story.get("world") is String: return "Select an adventure"
+	if not story is Dictionary or not story.get("world") is String or not story.get("nodes") is Array: return "Select an adventure"
+	if not assets and not doc.rows.any(func(row): return row is Dictionary and row.get("asset") is String and row.asset.begins_with("library:")): assets=Assets.new()
 	var problem=library(story.world)
 	if problem: return problem
+	problem=allocation.read(doc,pack.id,templates)
+	if problem: return problem
+	if story.get("nodes") is Array:
+		for node in story.nodes:
+			if node is Dictionary:
+				for field in ["ref","who","target"]:
+					if node.get(field) is String and node[field] in allocation.retired: return "Retired placement "+node[field]+" referenced by "+str(node.get("id"))
 	var nav=pack.rules.navigation
 	nav.geometry=[]
 	nav.paint=[]
@@ -59,12 +89,23 @@ func compile_document(doc,story):
 	var ids={}
 	var occupied={}
 	var taken={}
+	var checked_sources={}
 	for r in doc.rows:
-		if not Story.shape(r,["id","asset","label","at","scale","turn","link"]) or not r.asset is String or not r.asset in palette or not r.id is String or not Sim.Sheets.key(r.id) or ids.has(r.id): return "Unknown asset or duplicate placement "+str(r)
+		var imported=r is Dictionary and r.get("asset") is String and r.asset in assets.entries
+		var keys=["id","asset","label","at","scale","turn","link"]
+		if imported:
+			if assets.entries[r.asset].kind=="Resident" and r.has("routine"): keys.append("routine")
+			keys.append("tint")
+			if Engine.is_editor_hint() and not r.asset in checked_sources:
+				var source=assets.entries[r.asset]
+				if Assets.fingerprint(source.path)!=source.hash: return "Source changed outside revision workflow "+r.asset
+				checked_sources[r.asset]=true
+		if not Story.shape(r,keys) or not r.asset is String or not r.asset in palette or not r.id is String or not Sim.Sheets.key(r.id) or ids.has(r.id): return "Unknown asset or duplicate placement "+str(r)
 		var key=r.id
+		if r.link is String and r.link in allocation.retired: return "Retired placement "+r.link+" referenced by "+key
 		ids[key]=true
-		if not r.label is String or not r.label.strip_edges() or r.label.length()>72 or not r.link is String or (r.link!="" and r.asset!="Door"): return "Check label or link on "+key
-		if not r.at is Array or r.at.size()!=3 or not r.scale is Array or r.scale.size()!=3 or not number(r.turn,0,3): return "Bad transform "+key
+		if not r.label is String or not r.label.strip_edges() or r.label.length()>72 or not r.link is String or (r.link!="" and r.asset!="Door" and not (imported and assets.entries[r.asset].kind=="Container")): return "Check label or link on "+key
+		if not r.at is Array or r.at.size()!=3 or not r.scale is Array or r.scale.size()!=3 or not number(r.turn,0,35999 if imported else 3): return "Unsupported transform on "+key+" / keep upright, no shear. Imported modules use 0.01 degree yaw, basic pieces use quarter turns."
 		for i in 3:
 			if not number(r.at[i],0,307200) or not number(r.scale[i],5,1200): return "Bad position or scale "+key
 		var x=r.at[0]*.01
@@ -72,13 +113,23 @@ func compile_document(doc,story):
 		var z=r.at[2]*.01
 		var a=palette[r.asset]
 		var size=Vector3(a[0]*r.scale[0],a[1]*r.scale[1],a[2]*r.scale[2])*.01
-		if int(r.turn)%2: size=Vector3(size.z,size.y,size.x)
+		var local=size
+		if imported:
+			if not r.tint is String or r.tint.length()!=6 or not Color.html_is_valid(r.tint): return "Invalid tint "+key
+			if local.x>23 or local.z>23: return "Module too large "+key
+			var rotation=Basis(Vector3.UP,deg_to_rad(r.turn*.01))
+			size=(Transform3D(rotation,Vector3.ZERO)*AABB(Vector3.ZERO,local)).size
+		elif int(r.turn)%2: size=Vector3(size.z,size.y,size.x)
 		var box=AABB(Vector3(x-size.x/2,y,z-size.z/2),size)
 		boxes[key]=box
 		var footprint=str(box)
 		if occupied.has(footprint): return "Duplicate volume "+key+" / "+occupied[footprint]
 		occupied[footprint]=key
 		if box.position.x<0 or box.end.x>base.size.x*24 or box.position.z<0 or box.end.z>base.size.y*24 or box.end.y>24 or size.x>23 or size.z>23: return "Outside grid "+key
+		if imported:
+			var issue=add_import(r,local,x,y,z,nav)
+			if issue: return issue
+			continue
 		if r.asset in templates or r.asset in ["Door","Spawn"]:
 			if y!=0 or round(x)!=x or round(z)!=z or r.scale!=[100,100,100]: return "Snap actor, service, door or spawn to whole metres at ground level, scale 1 / "+key
 			var tile=Vector2i(x,z)
@@ -116,6 +167,9 @@ func compile_document(doc,story):
 	var graph=Story.new()
 	problem=graph.prepare(sim,story)
 	if problem: return problem
+	for key in interactive:
+		var link=interactive[key].link
+		if link and (not link in graph.ids or not graph.rows()[graph.ids.find(link)].kind in [4,5]): return "Unknown interaction prerequisite "+key
 	for id in gates:
 		var at=resolved.index.position_at(id)
 		var cell=Vector2i(roundi(at.x),roundi(at.z))
@@ -128,14 +182,20 @@ func compile_document(doc,story):
 			if spawn in sim.nav.doors[id]: return "Spawn inside locked door "+id
 			sim.state.gates[id]=false
 	sim.nav.sync(sim.state.gates)
+	check_paths(story)
 	var names=resolved.config.get("names",{}).duplicate()
 	for row in doc.rows:
-		if row.asset in templates or row.asset=="Door": names[row.id]=row.label
+		if row.asset in templates or row.asset=="Door" or row.asset in assets.entries: names[row.id]=row.label
 	resolved.config.names=names
 	resolved.config.spawn=[spawn.x,spawn.y]
 	resolved.config.title=story.title
 	resolved.config.save+="_"+doc.id
-	resolved.signature["location"]=JSON.stringify(doc,"",true).sha256_text()
+	var content=doc.duplicate(true)
+	content.erase("allocation")
+	content.schema=1
+	for row in content.rows:
+		if row.asset in assets.entries: row["revision_hash"]=assets.entries[row.asset].hash
+	resolved.signature["location"]=JSON.stringify(content,"",true).sha256_text()
 	return ""
 
 static func number(v,low,high):
@@ -158,14 +218,103 @@ func overlay():
 				lines.surface_set_color(Color("3ec593") if clear else Color("ef5360"))
 				lines.surface_add_vertex(Vector3(x,.05,z))
 				lines.surface_add_vertex(Vector3(next.x,.05,next.y))
-	for box in boxes.values():
+	for key in boxes:
+		var box=boxes[key]
+		var pose=Transform3D.IDENTITY
+		if key in placed:
+			var r=placed[key]
+			var a=assets.entries[r.asset]
+			if a.kind=="Scenery": continue
+			var ext=Assets.vec(a.mm)*Vector3(r.scale[0],r.scale[1],r.scale[2])*.01
+			pose=Transform3D(Basis(Vector3.UP,deg_to_rad(r.turn*.01)),Vector3(r.at[0],r.at[1],r.at[2])*.01)
+			box=AABB(Vector3(-ext.x*.5,0,-ext.z*.5),ext)
 		for i in 8:
 			for j in [1,2,4]:
 				if i&j: continue
 				lines.surface_set_color(Color("ffc24d"))
-				lines.surface_add_vertex(box.get_endpoint(i))
-				lines.surface_add_vertex(box.get_endpoint(i+j))
+				lines.surface_add_vertex(pose*box.get_endpoint(i))
+				lines.surface_add_vertex(pose*box.get_endpoint(i+j))
 	lines.surface_end()
 	var view=MeshInstance3D.new()
 	view.mesh=lines
 	return view
+
+func routines():
+	var choices=PackedStringArray()
+	for key in templates:
+		var row=templates[key]
+		if row.has("mind") and not row.mind.essential and row.mind.role!="staff": choices.append(key)
+	return choices
+
+func add_import(r,size,x,y,z,nav):
+	var asset=assets.entries[r.asset]
+	if r.id in templates or r.id.get_slice(":",0)!=pack.id: return "Identity conflict "+r.id
+	if asset.kind in ["Resident","Container"]:
+		if y!=0 or round(x)!=x or round(z)!=z or r.scale!=[100,100,100] or r.turn%9000 or (asset.kind=="Resident" and (r.turn!=0 or r.tint!="ffffff")): return "Interaction and actor records use whole metres, unit scale and quarter turns. Actors use native appearance and facing / "+r.id
+		var def=pack.id+":model_"+r.asset.get_slice(":",1)
+		var inst={"id":r.id,"definition":def,"x":x,"z":z,"yaw":int(r.turn/100)}
+		var spec={"id":def,"scene":asset.path,"label":r.asset.get_slice(":",1).capitalize()}
+		if asset.kind=="Resident":
+			var models=routines()
+			if not models: return "Need a nonessential resident template"
+			var profile=r.get("routine",models[0])
+			if not profile is String or not profile in models: return "Unknown resident routine "+r.id
+			inst.mind=templates[profile].mind.duplicate(true)
+			inst.mind.cash=0
+			inst.mind.food=0
+			inst.mind.trust={}
+			spec.merge({"kind":"npc","action":"Speak","schedule":[{"ticks":60,"x":0,"clip":"Idle","line":"At home."}]})
+			cast[r.id]=r
+		else:
+			spec.merge({"kind":"container","size":[size.x,size.y,size.z],"action":"Inspect","close":"Close"})
+			interactive[r.id]=r
+		if not pack.definitions.any(func(d):return d.id==def): pack.definitions.append(spec)
+		pack.instances.append(inst)
+	else:
+		placed[r.id]=r
+		if asset.kind!="Scenery":
+			nav.geometry.append([x,z,size.x,size.z,size.y,y,"ffffff",r.turn])
+	return ""
+
+func check_paths(story):
+	var nav=sim.nav
+	var reachable={}
+	var pending=[spawn]
+	reachable[spawn]=true
+	while pending.size():
+		var here=pending.pop_back()
+		for step in [Vector2i.RIGHT,Vector2i.LEFT,Vector2i.UP,Vector2i.DOWN]:
+			var next=here+step
+			if next in reachable or not nav.walkable(next) or nav.grid.is_point_solid(here+next): continue
+			reachable[next]=true
+			pending.append(next)
+	for key in nav.footprint:
+		if not nav.tile(nav.footprint[key]) in reachable: warnings.append("Isolated service "+key)
+	for n in story.nodes:
+		if n.who in sim.ids and not nav.tile(sim.state.people[n.who].pos) in reachable:
+			warnings.append("Isolated quest speaker "+n.who+" / "+n.id)
+	for key in interactive:
+		var pos=resolved.index.position_at(key)
+		var tile=Vector2i(roundi(pos.x),roundi(pos.z))
+		if not [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT].any(func(v):return tile+v in reachable or tile+2*v in reachable):
+			warnings.append("Check interaction access "+key)
+
+func attach(cell,parent):
+	for id in placed:
+		var r=placed[id]
+		if Vector2i(floori(r.at[0]/2400.0),floori(r.at[2]/2400.0))!=cell: continue
+		var entry=assets.entries[r.asset]
+		var body=StaticBody3D.new() if entry.kind!="Scenery" else Node3D.new()
+		parent.add_child(body)
+		body.set_meta("placement",id)
+		body.global_position=Vector3(r.at[0],r.at[1],r.at[2])*.01
+		body.rotation.y=deg_to_rad(r.turn*.01)
+		var visual=assets.view(r.asset,r.tint)
+		body.add_child(visual)
+		visual.scale=Vector3(r.scale[0],r.scale[1],r.scale[2])*.01
+		if body is StaticBody3D:
+			var shape=CollisionShape3D.new()
+			shape.shape=BoxShape3D.new()
+			shape.shape.size=Assets.vec(entry.mm)*visual.scale
+			shape.position.y=shape.shape.size.y*.5
+			body.add_child(shape)

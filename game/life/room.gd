@@ -29,6 +29,7 @@ func _ready():
 		data=get_parent().living.pack.rules.navigation
 	add_box(Vector3(12,-.2,12),Vector3(24,.4,24),data.get("ground","94a568"))
 	for b in data.geometry:
+		if b.size()==8: continue # Rendered by the imported placement adapter.
 		if Vector2i(floori(b[0]/24),floori(b[1]/24))!=tile: continue
 		add_box(Vector3(b[0]-tile.x*24,b[5]+b[4]*.5,b[1]-tile.y*24),Vector3(b[2],b[4],b[3]),b[6])
 	for b in data.get("paint",[]):

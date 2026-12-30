@@ -1,0 +1,24 @@
+LUDOVARIUM 08D  |  PRIVATE WINDOWS REVIEW
+
+Extract the complete ZIP and double-click Play.cmd for Windfall Orchard.
+For Last Mile Depot run Play.cmd lastmile from the same directory.
+Run the EXE directly with one of these arguments to select a location.
+
+  Ludovarium.exe -- location=windfall
+  Ludovarium.exe -- location=lastmile
+
+The bare executable opens Alderwick. Play.cmd hawthorn, nadir, toll
+and flux remain available.
+
+Look for Rose at the orchard or Pax at the depot. The resident starts
+ahead and a little left of the player, then follows settlement needs.
+Use Q to talk nearby. Choose response 1 and close with Q. The gate and
+two marked containers now permit E interaction. At the orchard, inspect
+the two apple crates. At the depot look for bins near the taxis.
+J opens the quest journal. The containers remember open/closed state.
+They do not generate loot.
+
+Mouse look, WASD, Shift to run, V for camera, Esc to release the mouse.
+F3 toggles the inspection overlay. F5 saves and F9 loads. Use separate
+slots for different content revisions. Older incompatible slots are protected.
+Keep this build and the licensed assets private.
