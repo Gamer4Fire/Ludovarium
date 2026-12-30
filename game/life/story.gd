@@ -140,6 +140,7 @@ func done(id):
 func point(key):
 	if key in sim.ids: return sim.position(key)
 	var p=sim.state.sites[key].pos
+	if sim.nav and sim.nav.layers: return sim.nav.layers.physical(sim.nav.tile(p))
 	return Vector3(p[0]*.01,0,p[1]*.01)
 
 func value(n):

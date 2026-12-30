@@ -607,9 +607,9 @@ func walk(design=null):
 	if encoded.length()>27000: return report("Draft exceeds process argument budget. Reset the test character.",true)
 	var args=["--path",ProjectSettings.globalize_path("res://"),"--resolution","1280x720","res://town.tscn","--","kit-preview="+encoded]
 	if "coordinated-test" in OS.get_cmdline_user_args(): args.append("kit-walk-test")
-	if design!=null and ("location-studio" in OS.get_cmdline_user_args() or "asset-studio" in OS.get_cmdline_user_args()):
+	if design!=null and ("location-studio" in OS.get_cmdline_user_args() or "asset-studio" in OS.get_cmdline_user_args() or "floor-studio" in OS.get_cmdline_user_args()):
 		args.append("location-test")
-		args=["--quit-after","900","--log-file",OS.get_environment("LUDO_RECEIPTS")+"/"+design.id+"-child.log"]+args
+		args=["--quit-after","1600","--log-file",OS.get_environment("LUDO_RECEIPTS")+"/"+design.id+"-child.log"]+args
 	child_pid=OS.create_process(OS.get_executable_path(),args)
 	if child_pid<0: return report("Could not launch Godot",true)
 	report("Draft running in Godot. P pause, period single step, F4 reset, F6 close.")

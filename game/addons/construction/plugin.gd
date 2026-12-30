@@ -50,13 +50,16 @@ func _forward_3d_gui_input(cam,event):
 	if locations and locations.input_camera(cam,event): return EditorPlugin.AFTER_GUI_INPUT_STOP
 	return EditorPlugin.AFTER_GUI_INPUT_PASS
 
+var guard=preload("res://addons/construction/export_guard.gd").new()
 func _enter_tree():
+	add_export_plugin(guard)
 	set_input_event_forwarding_always_enabled()
 	locations=preload("res://addons/construction/location_editor.gd").new()
 	locations.setup(self)
 	add_control_to_dock(DOCK_SLOT_RIGHT_BL,locations)
 	if "location-studio" in OS.get_cmdline_user_args(): location_test.call_deferred()
 	if "id-studio" in OS.get_cmdline_user_args(): id_test.call_deferred()
+	if "floor-studio" in OS.get_cmdline_user_args(): floor_test.call_deferred()
 	if "asset-studio" in OS.get_cmdline_user_args(): asset_test.call_deferred()
 	smoke="kit-check" in OS.get_cmdline_user_args()
 	panel=VBoxContainer.new()
@@ -149,6 +152,9 @@ func _enter_tree():
 	if worlds.item_count: load_world(0)
 	if smoke: smoke_test.call_deferred()
 
+func floor_test():
+	await load("res://addons/construction/floor_test.gd").new().run(locations)
+
 func asset_test():
 	await preload("res://addons/construction/library_test.gd").new().run(locations)
 
@@ -159,6 +165,7 @@ func location_test():
 	await preload("res://addons/construction/location_test.gd").new().run(locations)
 
 func _exit_tree():
+	remove_export_plugin(guard)
 	remove_control_from_docks(locations)
 	locations.queue_free()
 	history.clear_history()
@@ -404,7 +411,7 @@ func smoke_test():
 	if validate_all("",{})!="": failures.append("worlds")
 	var admitted=library.item_count
 	if admitted<source.index.catalog().size()+5: failures.append("assets")
-	testing_path=ProjectSettings.globalize_path((((((("res://../results/m08d/editor.save" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.save" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.save" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.save" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.save" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.save" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.save") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.save") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.save") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.save") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.save") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m03/editor.save"))
+	testing_path=ProjectSettings.globalize_path((((((("res://../results/m08e/editor.save" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.save" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.save" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.save" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.save" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.save" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.save" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.save") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.save") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.save") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.save") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.save") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m03/editor.save"))
 	var file=FileAccess.open(testing_path,FileAccess.WRITE)
 	file.store_string(disk)
 	file.close()
@@ -457,7 +464,7 @@ func check_resident(failures):
 		if worlds.get_item_text(i)=="vale":
 			worlds.select(i)
 			load_world(i)
-	testing_path=ProjectSettings.globalize_path((((((("res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
+	testing_path=ProjectSettings.globalize_path((((((("res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
 	var f=FileAccess.open(testing_path,FileAccess.WRITE)
 	f.store_string(disk)
 	f.close()
@@ -490,7 +497,7 @@ func check_resident(failures):
 	tool.advance(298)
 	var hash_value=tool.preview.digest()
 	if not tool.trace.text.contains("eat@vale:reviewer"): failures.append("decision trace")
-	var out=FileAccess.open((((((("res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt"),FileAccess.WRITE)
+	var out=FileAccess.open((((((("res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt"),FileAccess.WRITE)
 	out.store_line(hash_value)
 	out.close()
 	tool.change("alarm")
@@ -583,7 +590,7 @@ func road_test():
 	if "kit-live" in OS.get_cmdline_user_args() and ok:
 		for i in 20: await get_tree().process_frame
 		RenderingServer.force_draw()
-		road.get_texture().get_image().save_png(ProjectSettings.globalize_path((("res://../results/m08d/studio.png" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/studio.png" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/studio.png" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/studio.png" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/studio.png" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/studio.png" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/studio.png") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/studio.png")))
+		road.get_texture().get_image().save_png(ProjectSettings.globalize_path((("res://../results/m08e/studio.png" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/studio.png" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/studio.png" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/studio.png" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/studio.png" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/studio.png" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/studio.png" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/studio.png") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/studio.png")))
 		road.test_button.pressed.emit()
 		await get_tree().create_timer(4).timeout
 		ok=EditorInterface.is_playing_scene()

@@ -5,6 +5,8 @@ const Story=preload("res://life/story.gd")
 const Sim=preload("res://life/sim.gd")
 # Dimensions in metres. The navigation compiler accepts upright orthogonal boxes.
 const PARTS={
+	"Collider":[1,1,1,"00ffff00"],"Deck":[4,.2,4,"a48360"],"Ceiling":[4,.2,4,"8b9cae"],
+	"Stairs":[2,3,6,"99683e"],"Ramp":[2,3,6,"648ea1"],
 	"Plaster":[4,3,.25,"e8cd96"],"Timber":[.36,3.2,.36,"593428"],"Shingles":[5,.34,5,"973f2b"],
 	"Stone":[2,.6,.5,"98897a"],"Window":[1.3,1,.15,"48999a"],"Beam":[4,.26,.36,"603a29"],
 	"Alloy":[4,3,.25,"526480"],"Strut":[.26,3,.34,"1c2d43"],"Canopy":[4,.3,4,"273448"],
@@ -29,6 +31,10 @@ var pack
 var base
 var spawn
 var boxes={}
+var levels={}
+var slopes=[]
+
+func elevation(id): return levels.get(id,0)*3
 
 static func path(id):
 	if Engine.is_editor_hint() and "location-studio" in OS.get_cmdline_user_args():
@@ -83,6 +89,9 @@ func compile_document(doc,story):
 					if node.get(field) is String and node[field] in allocation.retired: return "Retired placement "+node[field]+" referenced by "+str(node.get("id"))
 	var nav=pack.rules.navigation
 	nav.geometry=[]
+	var decks=[]
+	var layered=doc.rows.any(func(r):return r is Dictionary and r.get("asset") in ["Deck","Ramp","Stairs"])
+	if layered: nav.layers={"floors":levels,"decks":decks,"links":slopes}
 	nav.paint=[]
 	nav.ground=doc.ground
 	pack.instances=[]
@@ -96,9 +105,10 @@ func compile_document(doc,story):
 		if imported:
 			if assets.entries[r.asset].kind=="Resident" and r.has("routine"): keys.append("routine")
 			keys.append("tint")
-			if Engine.is_editor_hint() and not r.asset in checked_sources:
+			if OS.has_feature("editor") and not r.asset in checked_sources:
 				var source=assets.entries[r.asset]
-				if Assets.fingerprint(source.path)!=source.hash: return "Source changed outside revision workflow "+r.asset
+				var stale=Assets.verify(source)
+				if stale: return r.asset+" / "+stale
 				checked_sources[r.asset]=true
 		if not Story.shape(r,keys) or not r.asset is String or not r.asset in palette or not r.id is String or not Sim.Sheets.key(r.id) or ids.has(r.id): return "Unknown asset or duplicate placement "+str(r)
 		var key=r.id
@@ -112,6 +122,13 @@ func compile_document(doc,story):
 		var y=r.at[1]*.01
 		var z=r.at[2]*.01
 		var a=palette[r.asset]
+		if r.asset in ["Deck","Ceiling"]: y-=.2
+		if r.asset in ["Ramp","Stairs","Deck","Ceiling"]:
+			if r.at[1]%300 or r.at[1]>1200 or r.scale[1]!=100: return "Use a 3 m storey and original thickness / "+key
+			if r.asset in ["Deck","Ceiling"] and y<0: return "Select an upper level for the deck or ceiling / "+key
+			if r.asset in ["Ramp","Stairs"]:
+				if r.at[0]%100 or r.at[2]%100 or r.scale!=[100,100,100] or r.at[1]>=1200: return "Snap link centre to metres / fixed 3 m rise and 6 m run / "+key
+				slopes.append([int(x),int(z),int(y/3),r.turn,key])
 		var size=Vector3(a[0]*r.scale[0],a[1]*r.scale[1],a[2]*r.scale[2])*.01
 		var local=size
 		if imported:
@@ -126,13 +143,18 @@ func compile_document(doc,story):
 		if occupied.has(footprint): return "Duplicate volume "+key+" / "+occupied[footprint]
 		occupied[footprint]=key
 		if box.position.x<0 or box.end.x>base.size.x*24 or box.position.z<0 or box.end.z>base.size.y*24 or box.end.y>24 or size.x>23 or size.z>23: return "Outside grid "+key
+		if r.asset=="Deck": decks.append([r.at[0],r.at[2],roundi(size.x*100),roundi(size.z*100),int(r.at[1]/300)])
+		if r.asset in ["Ramp","Stairs"]: continue
+		if r.asset in templates or r.asset=="Door" or (imported and assets.entries[r.asset].kind in ["Resident","Container"]):
+			if r.at[1]%300 or r.at[1]>1200 or (y and not layered): return "Choose a supported floor / "+key
+			levels[key]=int(r.at[1]/300)
 		if imported:
 			var issue=add_import(r,local,x,y,z,nav)
 			if issue: return issue
 			continue
 		if r.asset in templates or r.asset in ["Door","Spawn"]:
-			if y!=0 or round(x)!=x or round(z)!=z or r.scale!=[100,100,100]: return "Snap actor, service, door or spawn to whole metres at ground level, scale 1 / "+key
-			var tile=Vector2i(x,z)
+			if (r.asset=="Spawn" and y!=0) or round(x)!=x or round(z)!=z or r.scale!=[100,100,100]: return "Snap actor, service, door or spawn to whole metres at ground level, scale 1 / "+key
+			var tile=Vector2i(x,z)+preload("res://life/levels.gd").offset(levels.get(key,0))
 			if tile in taken: return "Occupied by "+taken[tile]+" / "+key
 			taken[tile]=key
 			if r.asset=="Spawn":
@@ -163,7 +185,16 @@ func compile_document(doc,story):
 	sim=Sim.new()
 	problem=sim.setup(pack)
 	if problem: return problem
-	if not sim.nav.walkable(spawn): return "Blocked player spawn"
+	if not sim.nav.walkable(spawn) or (sim.nav.layers and spawn in sim.nav.layers.heights): return "Blocked player spawn"
+	if sim.nav.layers:
+		for row in pack.instances:
+			var tile=Vector2i(row.x,row.z)+sim.nav.plane(row.id)
+			if not sim.nav.layers.grounded(tile*2) or tile in sim.nav.layers.heights: return "No flat support for "+row.id
+		for key in placed:
+			var r=placed[key]
+			if r.at[1]>0 and r.at[1]%300==0:
+				var plane=sim.nav.layers.offset(int(r.at[1]/300))
+				if not sim.nav.layers.grounded(Vector2i(roundi(r.at[0]/50.0),roundi(r.at[2]/50.0))+plane*2): warnings.append("Check unsupported placement "+key)
 	var graph=Story.new()
 	problem=graph.prepare(sim,story)
 	if problem: return problem
@@ -172,7 +203,8 @@ func compile_document(doc,story):
 		if link and (not link in graph.ids or not graph.rows()[graph.ids.find(link)].kind in [4,5]): return "Unknown interaction prerequisite "+key
 	for id in gates:
 		var at=resolved.index.position_at(id)
-		var cell=Vector2i(roundi(at.x),roundi(at.z))
+		var cell=Vector2i(roundi(at.x),roundi(at.z))+sim.nav.plane(id)
+		if sim.nav.layers and not cell in sim.nav.layers.points: return "Unsupported door "+id
 		var axis=Vector2i.DOWN if int(resolved.index.lookup(id).yaw)%180==0 else Vector2i.RIGHT
 		for k in range(-2,3):
 			if cell*2+axis*k in sim.nav.fixed: return "Doorway obstructed "+id
@@ -201,20 +233,30 @@ func compile_document(doc,story):
 static func number(v,low,high):
 	return (v is int or v is float) and v==floor(v) and v>=low and v<=high
 
-func overlay():
+func overlay(route=[]):
 	var lines=ImmediateMesh.new()
 	var mat=StandardMaterial3D.new()
 	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.vertex_color_use_as_albedo=true
 	mat.no_depth_test=true
 	lines.surface_begin(Mesh.PRIMITIVE_LINES,mat)
-	var grid=sim.nav.grid
+	var layers=sim.nav.layers
+	if layers:
+		for p in layers.edges:
+			for q in layers.edges[p]:
+				if p>q or (not p in layers.heights and not q in layers.heights and p.y<128): continue
+				lines.surface_set_color(Color("38caf7") if sim.nav.edge(p,q,sim.state.gates) else Color("ff4343"))
+				for v in [p,q]: lines.surface_add_vertex(layers.physical(v)+Vector3.UP*.07)
+	for i in range(1,route.size()):
+		lines.surface_set_color(Color.YELLOW)
+		for v in [route[i-1],route[i]]:
+			lines.surface_add_vertex((layers.physical(v) if layers else Vector3(v.x,0,v.y))+Vector3.UP*.25)
 	for x in range(1,resolved.size.x*24):
 		for z in range(1,resolved.size.y*24):
 			var p=Vector2i(x,z)
 			for dir in [Vector2i.RIGHT,Vector2i.DOWN]:
 				var next=p+dir
-				var clear=sim.nav.walkable(p) and sim.nav.walkable(next) and not grid.is_point_solid(p*2+dir)
+				var clear=sim.nav.walkable(p) and sim.nav.walkable(next) and sim.nav.edge(p,next,sim.state.gates)
 				lines.surface_set_color(Color("3ec593") if clear else Color("ef5360"))
 				lines.surface_add_vertex(Vector3(x,.05,z))
 				lines.surface_add_vertex(Vector3(next.x,.05,next.y))
@@ -250,7 +292,7 @@ func add_import(r,size,x,y,z,nav):
 	var asset=assets.entries[r.asset]
 	if r.id in templates or r.id.get_slice(":",0)!=pack.id: return "Identity conflict "+r.id
 	if asset.kind in ["Resident","Container"]:
-		if y!=0 or round(x)!=x or round(z)!=z or r.scale!=[100,100,100] or r.turn%9000 or (asset.kind=="Resident" and (r.turn!=0 or r.tint!="ffffff")): return "Interaction and actor records use whole metres, unit scale and quarter turns. Actors use native appearance and facing / "+r.id
+		if (r.asset=="Spawn" and y!=0) or round(x)!=x or round(z)!=z or r.scale!=[100,100,100] or r.turn%9000 or (asset.kind=="Resident" and (r.turn!=0 or r.tint!="ffffff")): return "Interaction and actor records use whole metres, unit scale and quarter turns. Actors use native appearance and facing / "+r.id
 		var def=pack.id+":model_"+r.asset.get_slice(":",1)
 		var inst={"id":r.id,"definition":def,"x":x,"z":z,"yaw":int(r.turn/100)}
 		var spec={"id":def,"scene":asset.path,"label":r.asset.get_slice(":",1).capitalize()}
@@ -283,11 +325,15 @@ func check_paths(story):
 	reachable[spawn]=true
 	while pending.size():
 		var here=pending.pop_back()
-		for step in [Vector2i.RIGHT,Vector2i.LEFT,Vector2i.UP,Vector2i.DOWN]:
-			var next=here+step
-			if next in reachable or not nav.walkable(next) or nav.grid.is_point_solid(here+next): continue
+		var adjacent=nav.layers.edges.get(here,[]) if nav.layers else [here+Vector2i.RIGHT,here+Vector2i.LEFT,here+Vector2i.UP,here+Vector2i.DOWN]
+		for next in adjacent:
+			if next in reachable or not nav.walkable(next) or not nav.edge(here,next,sim.state.gates): continue
 			reachable[next]=true
 			pending.append(next)
+	if nav.layers:
+		for level in range(1,nav.Levels.LIMIT):
+			if nav.layers.slabs.any(func(s):return s[1]==level) and not reachable.keys().any(func(v):return nav.Levels.level(v)==level):
+				warnings.append("No route to floor "+str(level)+" / check landings and locked doors")
 	for key in nav.footprint:
 		if not nav.tile(nav.footprint[key]) in reachable: warnings.append("Isolated service "+key)
 	for n in story.nodes:
@@ -295,11 +341,18 @@ func check_paths(story):
 			warnings.append("Isolated quest speaker "+n.who+" / "+n.id)
 	for key in interactive:
 		var pos=resolved.index.position_at(key)
-		var tile=Vector2i(roundi(pos.x),roundi(pos.z))
+		var tile=Vector2i(roundi(pos.x),roundi(pos.z))+nav.plane(key)
 		if not [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT].any(func(v):return tile+v in reachable or tile+2*v in reachable):
 			warnings.append("Check interaction access "+key)
 
 func attach(cell,parent):
+	for s in slopes:
+		if Vector2i(int(s[0]/24),int(s[1]/24))!=cell: continue
+		var stair=StaticBody3D.new()
+		parent.add_child(stair)
+		stair.global_position=Vector3(s[0],s[2]*3,s[1])
+		stair.rotation.y=s[3]*PI/2
+		preload("res://life/incline.gd").assemble(stair,allocation.issued[s[4]]=="Stairs",true)
 	for id in placed:
 		var r=placed[id]
 		if Vector2i(floori(r.at[0]/2400.0),floori(r.at[2]/2400.0))!=cell: continue

@@ -60,13 +60,15 @@ func handle(event):
 func direction():
 	return Vector3(int(held.has(KEY_D))-int(held.has(KEY_A)),0,int(held.has(KEY_S))-int(held.has(KEY_W))).normalized().rotated(Vector3.UP,yaw)
 
+var layered=false
 func move(body,model,anim,live,dir,delta):
 	var running=held.has(KEY_SHIFT)
 	var speed=run_speed if running else walk_speed
 	var dest=body.position+dir*(settings.radius+.1+delta*speed)
 	if not live.has(Vector2i(floori(dest.x/24),floori(dest.z/24))): dir=Vector3.ZERO
+	var falling=body.velocity.y
 	body.velocity=dir*speed
-	if not body.is_on_floor(): body.velocity.y=-.5
+	if not body.is_on_floor(): body.velocity.y=maxf(-25,minf(falling,0)-18*delta) if layered else -.5
 	body.move_and_slide()
 	var v=body.get_position_delta()
 	v.y=0

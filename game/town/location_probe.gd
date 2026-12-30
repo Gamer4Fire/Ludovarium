@@ -98,6 +98,7 @@ func run(host):
 		h.input_test.key(KEY_W)
 		var samples=[]
 		var last=Time.get_ticks_usec()
+		h.startup.trace_begin=last
 		for i in (240 if doc.interactive else 100):
 			await tree.process_frame
 			var now=Time.get_ticks_usec()
@@ -105,6 +106,7 @@ func run(host):
 			last=now
 			if i==38: h.input_test.key(KEY_W,false)
 		log.frames_us=samples
+		log.startup=h.startup
 		log.metres=start.distance_to(h.player.position)
 		check(log.metres>.25 and h.player.is_on_floor(),"movement")
 		if DisplayServer.get_name()!="headless":

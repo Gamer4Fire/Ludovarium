@@ -40,6 +40,15 @@ func say(msg,bad=false):
 func button(parent,title,method):
 	buttons[title]=kit.button(parent,title,method)
 
+var storey=OptionButton.new()
+var cutaway=CheckButton.new()
+var surface=CheckButton.new()
+
+func slice_floor(_i=0):
+	if not active_canvas(): return
+	for n in root.get_children():
+		if n is Brush: n.visible=not cutaway.button_pressed or n.position.y<=storey.selected*3+.01
+
 func setup(host):
 	kit=host
 	process_priority=9999
@@ -66,6 +75,18 @@ func setup(host):
 	view.add_child(row)
 	button(row,"New from story",func(): confirm_replace(fresh))
 	button(row,"Open",func(): confirm_replace(reopen))
+	row=HBoxContainer.new()
+	view.add_child(row)
+	for f in 5: storey.add_item("Ground" if not f else "Level %d / %d m"%[f,f*3])
+	row.add_child(storey)
+	storey.item_selected.connect(slice_floor)
+	cutaway.text="Cutaway"
+	row.add_child(cutaway)
+	cutaway.toggled.connect(slice_floor)
+	surface.text="Snap to visible horizontal tops"
+	surface.tooltip_text="Click the top of a deck, module or prop. Cut away higher floors first."
+	view.add_child(surface)
+	button(view,"Route to selected resident or service",route_preview)
 	view.add_child(status)
 	status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	view.add_child(hint)
@@ -160,16 +181,23 @@ func shape(brush,asset):
 	box.size=Vector3(a[0],a[1],a[2])
 	var mat=StandardMaterial3D.new()
 	mat.albedo_color=Color(a[3])
+	if asset=="Collider":
+		mat.albedo_color=Color(0,.85,1,.26)
+		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	box.material=mat
 	var arrays=box.get_mesh_arrays()
 	var verts=arrays[Mesh.ARRAY_VERTEX]
-	for i in verts.size(): verts[i].y+=a[1]*.5
+	for i in verts.size(): verts[i].y+=a[1]*(-.5 if asset in ["Deck","Ceiling"] else .5)
 	arrays[Mesh.ARRAY_VERTEX]=verts
 	var model=ArrayMesh.new()
 	model.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	model.surface_set_material(0,mat)
 	brush.mesh=model
 	brush.position.y=0
+	if asset in ["Ramp","Stairs"]:
+		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color.a=0
+		preload("res://life/incline.gd").assemble(brush,asset=="Stairs",false)
 	if asset in lib.assets.entries:
 		var tint=brush.tint.to_html(false) if brush is Brush else ""
 		var imported=lib.assets.view(asset,tint)
@@ -241,6 +269,9 @@ func begin(id,graph):
 	guide=null
 	commands.pinned=false
 	lib=next
+	storey.select(0)
+	cutaway.button_pressed=false
+	surface.button_pressed=false
 	active=id
 	slug.text=id
 	saved={}
@@ -401,16 +432,34 @@ func next_object():
 	var i=all.find(selected()[0]) if selected() else -1
 	select_node(all[(i+1)%all.size()])
 
+func surface_hit(origin,ray):
+	if ray.y>=-.0001: return null
+	var best=null
+	for n in root.get_children():
+		if not n is Brush or not n.visible or not n.mesh or n.asset in ["Stairs","Ramp","Spawn","Door","Ceiling"] or n.asset in lib.templates: continue
+		if n.asset in lib.assets.entries and lib.assets.entries[n.asset].kind=="Resident": continue
+		var bounds=n.get_aabb()
+		var y=n.to_global(bounds.end).y
+		if best!=null and best.y>=y: continue
+		var hit=Plane(Vector3.UP,y).intersects_ray(origin,ray)
+		if hit!=null and bounds.grow(.0001).has_point(n.to_local(hit)): best=hit
+	return best
+
 func input_camera(cam,event):
 	if not active_canvas(): return false
 	if commands.key(event) or commands.navigate(event,cam): return true
 	if commands.pinned and commands.mode==0 and event is InputEventMouseButton: commands.pinned=false
 	if event is InputEventKey and event.keycode==KEY_ESCAPE: mode=""
 	if mode!="place" or not event is InputEventMouseButton or not event.pressed or event.button_index!=MOUSE_BUTTON_LEFT: return false
-	var p=Plane(Vector3.UP,0).intersects_ray(cam.project_ray_origin(event.position),cam.project_ray_normal(event.position))
+	var p=Plane(Vector3.UP,storey.selected*3).intersects_ray(cam.project_ray_origin(event.position),cam.project_ray_normal(event.position))
+	if surface.button_pressed:
+		p=surface_hit(cam.project_ray_origin(event.position),cam.project_ray_normal(event.position))
+		if p==null: say("Choose a visible flat top or disable surface snap",true)
 	if p!=null and palette.get_selected_items().size():
 		var snap=step.value
-		place(palette.get_item_metadata(palette.get_selected_items()[0]),p.snapped(Vector3.ONE*snap))
+		var point=p.snapped(Vector3.ONE*snap)
+		point.y=snappedf(p.y,.01) if surface.button_pressed else storey.selected*3
+		place(palette.get_item_metadata(palette.get_selected_items()[0]),point)
 	mode=""
 	return true
 
@@ -451,6 +500,22 @@ func validate():
 	ui.labels.merge(candidate.resolved.config.get("names",{}),true)
 	say("Valid / "+str(last.rows.size())+" placements\n"+"\n".join(candidate.warnings.slice(0,4)))
 	return true
+
+func route_preview():
+	var list=selected()
+	if list.size()!=1 or not validate(): return
+	var key=list[0].stable_id
+	var sim=candidate.sim
+	var nav=sim.nav
+	var dest=sim.state.people[key].pos if key in sim.ids else nav.footprint.get(key)
+	if not dest: return say("Choose a resident or service",true)
+	var steps=nav.route(nav.cm(candidate.spawn),dest)
+	if not steps: return say("No route from spawn. Check locked doors and landings.",true)
+	if is_instance_valid(guide): guide.free()
+	guide=candidate.overlay(steps)
+	guide.set_meta("guide",true)
+	root.add_child(guide)
+	say("Route from spawn / %d edges"%(steps.size()-1))
 
 func overlay():
 	if is_instance_valid(guide):

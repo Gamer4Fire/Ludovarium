@@ -14,7 +14,13 @@ var location
 var guide
 const Location=preload("res://town/location.gd")
 
+var startup={"physics":[],"stream":[],"assets":[],"frames":[]}
+var startup_last=0
 func location_probe():
+	if living.sim.nav.layers:
+		story_probe=preload("res://town/floor_probe.gd").new()
+		story_probe.run.call_deferred(self)
+		return
 	story_probe=preload("res://town/location_probe.gd").new()
 	story_probe.run.call_deferred(self)
 
@@ -99,7 +105,10 @@ func human(parent,clip,resource):
 	return model
 
 func attach(c,node):
-	if location: location.attach(c,node)
+	if location:
+		var start=Time.get_ticks_usec()
+		location.attach(c,node)
+		if probe and startup.assets.size()<12: startup.assets.append([start,Time.get_ticks_usec()-start])
 	if cpu_mode and "original-road" not in args: street_lod.prepare(node)
 	for id in db.at_cell(c):
 		if living and id in living.sim.ids: continue
@@ -117,6 +126,7 @@ func attach(c,node):
 			var box=StaticBody3D.new()
 			node.add_child(box)
 			box.global_position=rec.origin
+			if location: box.global_position.y=location.elevation(id)
 			box.rotation_degrees.y=rec.yaw
 			var size=Vector3(rec.size[0],rec.size[1],rec.size[2])
 			body_shape(box,size,Vector3.UP*size.y*.5)
@@ -163,7 +173,8 @@ func update_object(id):
 		relics[id].visible=ledger.opened(id)
 	elif objects.has(id) and db.lookup(id).kind=="door":
 		var gate=objects[id]
-		gate.position.y=-3 if is_open(id) else 0
+		gate.visible=not is_open(id)
+		gate.position.y=location.elevation(id) if location else (-3 if is_open(id) else 0)
 		gate.collision_layer=0 if is_open(id) else 1
 
 func toggle(id):
@@ -198,7 +209,7 @@ func nearest():
 	var distance=INF
 	for id in objects.keys()+actors.keys():
 		if db.lookup(id).kind=="prop" and (not living or id not in living.sim.places): continue
-		var offset=(actors[id].global_position if actors.has(id) else db.position_at(id))-player.position
+		var offset=(actors[id].global_position if actors.has(id) else (objects[id].global_position if location else db.position_at(id)))-player.position
 		if offset.length()>2.7: continue
 		if living and living.sim.nav:
 			var eye=player.position+Vector3.UP*1.2
@@ -212,7 +223,15 @@ func nearest():
 			best=id
 	return best
 
+func mark_draw():
+	startup.presented_us.append(Time.get_ticks_usec())
+	if startup.presented_us.size()>=48: RenderingServer.frame_post_draw.disconnect(mark_draw)
+
 func _ready():
+	startup.ready_us=Time.get_ticks_usec()
+	if "location-test" in args:
+		startup.presented_us=[]
+		if DisplayServer.get_name()!="headless": RenderingServer.frame_post_draw.connect(mark_draw)
 	if not get_tree().has_meta('world_started'):
 		get_tree().set_meta('world_started',true)
 		for arg in args:
@@ -224,6 +243,10 @@ func _ready():
 	for arg in args:
 		if arg.begins_with("location="):
 			var slug=arg.trim_prefix("location=")
+			if not OS.has_feature("editor") and not FileAccess.file_exists("res://validated.catalog"):
+				printerr("PACK ERROR validation receipt missing")
+				get_tree().quit(1)
+				return
 			var bundle=Location.Story.read(Location.path(slug)) if slug.is_valid_identifier() else null
 			if not Location.Story.shape(bundle,["design","story"]) or not bundle.design is Dictionary or bundle.design.get("id")!=slug:
 				printerr("PACK ERROR invalid location")
@@ -251,11 +274,14 @@ func _ready():
 		world_id=adventure.world
 	var overrides={}
 	if OS.has_feature("editor") and "ninth-check" in args:
-		overrides["vale"]=Records.read_json((((((("res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
+		overrides["vale"]=Records.read_json((((((("res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
 	var error=""
 	if design!=null:
 		location=Location.new()
+		startup.compile_start=Time.get_ticks_usec()
 		error=location.compile_document(design,adventure)
+		startup.compiled=Time.get_ticks_usec()
+		if not error: startup.definition_scene_us=[location.base.scene_us,location.resolved.scene_us]
 		if not error:
 			world=location.resolved
 			world_id=adventure.world
@@ -297,6 +323,7 @@ func _ready():
 	add_child(player)
 	player.position=Vector3(world.config.spawn[0],.06,world.config.spawn[1])
 	player.floor_snap_length=.28
+	controls.layered=location!=null and living.sim.nav.layers!=null
 	var capsule=CollisionShape3D.new()
 	capsule.shape=CapsuleShape3D.new()
 	capsule.shape.height=hero.height
@@ -493,7 +520,7 @@ func restore(file,recover=false):
 		ledger.restore(flags)
 	if file.has_position:
 		var p=file.restored_position
-		player.position=Vector3(clampf(p.x,.5,world.size.x*24-.5),.15,clampf(p.z,.5,world.size.y*24-.5))
+		player.position=Vector3(clampf(p.x,.5,world.size.x*24-.5),p.y if location and living.sim.nav.layers else .15,clampf(p.z,.5,world.size.y*24-.5))
 		player.velocity=Vector3.ZERO
 		grid.request(player.position)
 		loading=not grid.settled()
@@ -502,6 +529,7 @@ func restore(file,recover=false):
 	return true
 
 func _physics_process(delta):
+	var first_us=Time.get_ticks_usec() if probe and startup.physics.size()<16 else 0
 	if auto_test or stress or loading: return
 	if preview and preview.frozen and not preview.stepping: return
 	if preview: preview.stepping=false
@@ -513,6 +541,7 @@ func _physics_process(delta):
 		var triggered=story.trigger(player.position)
 		if triggered: say(triggered.body)
 		conversation.refresh()
+	if first_us: startup.physics.append([first_us,Time.get_ticks_usec()-first_us])
 
 func move_player(dir,delta):
 	controls.move(player,avatar,animation,grid.live,dir,delta)
@@ -522,6 +551,10 @@ func follow():
 	crosshair.visible=controls.first
 
 func _process(delta):
+	if probe and startup.frames.size()<40:
+		var now=Time.get_ticks_usec()
+		startup.frames.append([now,now-startup_last if startup_last else 0])
+		startup_last=now
 	if auto_test: return
 	var now=Time.get_ticks_usec()
 	if stress and not walk_test:
@@ -549,13 +582,16 @@ func _process(delta):
 			player.position=Vector3(60,.05,77-i*.1)
 			controls.yaw=.24*sin(i*.022)
 		delta=1.0/30
+	var mark=Time.get_ticks_usec() if probe and startup.stream.size()<40 else 0
 	grid.pump(player.position)
+	if mark: startup.stream.append([mark,Time.get_ticks_usec()-mark,grid.attached_us,grid.live.size()])
 	if grid.errors:
 		printerr("Cell load failed ",grid.failed)
 		get_tree().quit(1)
 		return
 	if loading:
 		if not grid.settled(): return
+		if probe and not startup.has("settled"): startup.settled=Time.get_ticks_usec()
 		loading=false
 		veil.visible=false
 	if stress:
@@ -695,7 +731,7 @@ func advance_world(delta):
 		living.sim.advance(int(elapsed),not actors.is_empty())
 		if OS.has_feature("editor") and "ninth-check" in args and living.sim.state.tick==300:
 			var hash_value=living.sim.digest()
-			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
+			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
 			print("NINTH hash=",hash_value," match=",ok)
 			get_tree().quit(0 if ok else 1)
 	elapsed-=int(elapsed)

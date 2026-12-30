@@ -8,7 +8,15 @@ if not exist "Ludovarium.exe" (
   exit /b 1
 )
 if /I "%~1"=="--verify" (
-  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=windfall location-test
+  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=kettle location-test
+  exit /b
+)
+if /I "%~1"=="relay" (
+  start "" "%CD%\Ludovarium.exe" -- location=relay
+  exit /b
+)
+if /I "%~1"=="windfall" (
+  start "" "%CD%\Ludovarium.exe" -- location=windfall
   exit /b
 )
 if /I "%~1"=="lastmile" (
@@ -35,4 +43,4 @@ if /I "%~1"=="deadband" (
   start "" "%CD%\Ludovarium.exe" -- story=deadband
   exit /b
 )
-start "" "%CD%\Ludovarium.exe" -- location=windfall
+start "" "%CD%\Ludovarium.exe" -- location=kettle

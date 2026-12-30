@@ -74,3 +74,8 @@ fixtures/Unity/ProjectSettings/*.asset
 /results/m08d/*.save*
 /results/m08d/*.test
 /results/m08d/*.test.restored
+
+/results/m08e/*.log
+/results/m08e/*.save*
+/results/m08e/*.test
+/results/m08e/*.test.restored

@@ -1,0 +1,21 @@
+LUDOVARIUM 08E  |  PRIVATE WINDOWS REVIEW
+
+Extract the entire package and run Play.cmd for The Copper Kettle.
+Run Play.cmd relay for Ion Relay. The executable also accepts
+  Ludovarium.exe -- location=kettle
+  Ludovarium.exe -- location=relay
+The bare EXE opens Alderwick. Windfall and Last Mile are available
+with Play.cmd windfall and Play.cmd lastmile.
+
+Face the clerk just left of the stairs or ramp. Press Q and choose
+response 1. Walk up, face the door and press E. Follow the passage
+to the counter. Give the clerk time to make the trip. A resident
+coming downstairs can have the right of way.
+
+Mouse look, WASD movement, hold Shift to run. J journal, F3 route
+overlay, F5 save, F9 restore. Saves are separate for each location.
+The floor is part of the saved position. Use the Kit's Walk action
+for a disposable preview. Press P to resume the paused preview.
+
+Private review only. Keep the PCK, world.dll and notices with the EXE.
+The source-only backup omits licensed art, builds and private receipts.

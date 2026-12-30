@@ -1,5 +1,15 @@
 # Milestone 03 · Data-driven world authoring
 
+## 08E | Floors and passages
+
+1. In **Locations**, open **3D canvas** and choose **kettle** or **relay**. For an independent build use **New from story** with a local navigation district. Keep its named services and residents. Spawn starts on ground.
+2. Pick the working floor. Each level is 3 m above the previous one. **Cutaway** hides higher placements. The selected plane works with the ordinary palette, **Place**, grid snap, selection, focus, Godot transforms, duplicate and undo/redo. Turn off cutaway to review the roof.
+3. Place **Deck** on Level 1. Its upper face sits on the selected plane. Scale X/Z with the gizmo and leave thickness unchanged. Use **Ceiling** for a non-walkable lid. Build a hollow room from separate wall runs with openings. For imported shells admit the visual as Scenery and arrange **Collider** boxes along solid sections. These cyan guides compile into physical and navigation obstacles invisible in play. Ordinary imported solids retain their own oriented box.
+4. On the lower level place **Stairs** or **Ramp**. The two-metre-wide link runs six metres toward local -Z, rising three metres. Turn in quarter turns to reverse or redirect travel. Its centre must snap to a whole metre. Meet the high end with the edge of the upper deck. Leave space before and after the link. Keep doors, slabs and beams clear of its headroom. Configure separate links for more floors.
+5. Place a **Door** a couple of metres beyond the landing. Choose **unlock_after** in the Inspector. Move a named service upstairs with the same placement tool. Its service point and staff post move with it. Set a floor before placing actors. For modules use **Snap to visible horizontal tops** and click the visible deck or the top of a box. This uses the brush bounds, so use the floor plane for irregular art. Turn surface snapping off to insert floating beams.
+6. Validate, toggle the navigation overlay and select a resident or service for **Route to selected resident or service**. Yellow shows a route from Spawn with initial locks. Cyan shows upper paths and red marks blocked segments. An inaccessible locked shop can be intentional. Walk the draft to try the unlocking conversation and inspect the resulting route. Playtest changes do not publish. Review warnings and publish separately.
+7. Keep the admitted file and its dependencies immutable. Restore the original import and reimport it if an edit was made in place. Copy to a new source name for the revision, finish importing, select the existing definition, browse to the new file, inspect, then **Admit / revise**. **Rollback** checks the previous import before switching. A changed scale outside the compatible size tolerance requires a separate definition. Use the release preflight in RELEASE.md before distribution.
+
 ## 08D | Imported pieces and permanent placements
 
 ### First project

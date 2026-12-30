@@ -4,6 +4,7 @@ extends RefCounted
 var config={}
 var player_scene
 var signature={}
+var scene_us=0
 
 static func names():
 	var ids=[]
@@ -47,7 +48,7 @@ static func pack_fields(pack):
 			if not fields(step,"line ticks x clip"): return false
 	var rules=pack.get("rules",{})
 	if not fields(rules,"actions commitment day journey navigation needs network relief schema shift_bonus travel_weight work_score"): return false
-	if not fields(rules.get("navigation",{}),"extent geometry ground paint") or not rules.get("actions",{}) is Dictionary: return false
+	if not fields(rules.get("navigation",{}),"extent geometry ground paint layers") or not rules.get("actions",{}) is Dictionary: return false
 	for action in rules.get("actions",{}).values():
 		if not fields(action,"target cost duration food cash"): return false
 	if not fields(rules.get("journey",{}),"barrier cargo origin price road schema service start towns traveler"): return false
@@ -91,6 +92,7 @@ func open(name:String,changes={}):
 		var pack=changes[key] if changes.has(key) else read_json("res://packs/"+key+".json")
 		if not pack is Dictionary or pack.get("id")!=key: return "Missing or invalid pack "+key
 		if not pack_fields(pack): return "Unexpected or malformed pack field"
+		if not changes.has(key) and pack.get("rules",{}).get("navigation",{}).has("layers"): return "Layer charts must be compiled by Locations"
 		var version=pack.get("version")
 		if not (version is int or version is float) or version<1 or version!=floor(version) or version>2147483647: return "Invalid pack version "+key
 		batch.append(pack)
@@ -112,6 +114,7 @@ func open(name:String,changes={}):
 		for row in life.instances:
 			var kind=candidate.lookup(row.id).kind
 			if (row.has("mind") and kind!="npc") or (row.has("site") and kind!="prop"): return "Invalid simulation kind "+row.id
+	var scene_start=Time.get_ticks_usec()
 	var resources={}
 	for def in candidate.catalog().values():
 		if not ResourceLoader.exists(def.scene,"PackedScene"): return "Missing scene for "+def.id
@@ -151,6 +154,7 @@ func open(name:String,changes={}):
 		if hero.has(key) and (not (hero[key] is int or hero[key] is float) or hero[key]<=0): valid=false
 	preview.free()
 	if not valid: return "Invalid player rig or clips"
+	scene_us=Time.get_ticks_usec()-scene_start
 	player_scene=model
 	config=data
 	size=bounds

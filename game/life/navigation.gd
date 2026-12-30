@@ -2,6 +2,17 @@
 extends RefCounted
 # Centimetres in the simulation. One graph vertex per metre. No scene queries.
 const STEP=25
+const Levels=preload("res://life/levels.gd")
+var layers
+
+func plane(id):
+	return layers.origin(id) if layers else Vector2i.ZERO
+
+func edge(a,b,flags):
+	if layers:
+		if not a in layers.points or not b in layers.edges[a]: return false
+		if [a,b] in layers.links: return true
+	return a.distance_to(b)==1 and available(a+b,flags)
 var actions=LifePlanner.new()
 var grid=AStarGrid2D.new()
 var doors={}
@@ -71,6 +82,12 @@ func configure(pack):
 	if not data is Dictionary or not point(data.get("extent")): return "Grid extent required"
 	var size=Vector2i(data.extent[0],data.extent[1])*24
 	if size.x<24 or size.y<24 or size.x*size.y>16384: return "Invalid navigation bounds"
+	var extent=size
+	if data.has("layers"):
+		layers=Levels.new()
+		var issue=layers.setup(data.layers,size)
+		if issue: return issue
+		size.y+=Levels.STRIDE*(Levels.LIMIT-1)
 	grid.region=Rect2i(Vector2i.ONE*2,size*2-Vector2i.ONE*3)
 	grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_NEVER
 	grid.default_compute_heuristic=AStarGrid2D.HEURISTIC_MANHATTAN
@@ -86,14 +103,18 @@ func configure(pack):
 		if box[2]<=0 or box[3]<=0 or box[4]<=0 or not box[6] is String or not Color.html_is_valid(box[6]): return "Invalid block"
 		if box.size()==8:
 			if not box[7] is int or box[7]<0 or box[7]>=36000 or box[2]>24 or box[3]>24: return "Invalid oriented collider"
-			if box[5]<1.9: rotated(box[0],box[1],box[2],box[3],box[7]*.01)
-		elif box[5]<1.9: block(box[0],box[1],box[2],box[3])
+		for f in (Levels.LIMIT if layers else 1):
+			if box[5]>=f*3+1.9 or box[5]+box[4]<=f*3: continue
+			var z=box[1]+Levels.STRIDE*f
+			if box.size()==8: rotated(box[0],z,box[2],box[3],box[7]*.01)
+			else: block(box[0],z,box[2],box[3])
 	var defs={}
 	for d in pack.definitions: defs[d.id]=d
 	var starts={}
 	for row in pack.instances:
 		if not point([row.x,row.z]): return row.id+" needs metre coordinates"
-		var cell=Vector2i(row.x,row.z)
+		var off=plane(row.id)
+		var cell=Vector2i(row.x,row.z)+off
 		if not grid.region.has_point(cell*2): return row.id+" outside navigation bounds"
 		if row.has("mind"):
 			if cell in starts: return "Duplicate start"
@@ -108,33 +129,37 @@ func configure(pack):
 			w=def.size[2]
 			d=def.size[0]
 		if def.kind=="door":
-			doors[row.id]=[row.x,row.z,w,d]
+			doors[row.id]=[row.x,row.z+off.y,w,d]
 			continue
-		block(row.x,row.z,w,d)
+		block(row.x,row.z+off.y,w,d)
 		if row.has("site"):
-			if not point(row.get("use")) or cell.distance_to(Vector2i(row.use[0],row.use[1]))>2.5: return row.id+" invalid interaction anchor"
-			footprint[row.id]=cm(Vector2i(row.use[0],row.use[1]))
+			if not point(row.get("use")) or cell.distance_to(Vector2i(row.use[0],row.use[1])+off)>2.5: return row.id+" invalid interaction anchor"
+			footprint[row.id]=cm(Vector2i(row.use[0],row.use[1])+off)
 			if row.site.staff!="":
-				if not point(row.get("post")) or cell.distance_to(Vector2i(row.post[0],row.post[1]))>3: return "Invalid staff station"
+				if not point(row.get("post")) or cell.distance_to(Vector2i(row.post[0],row.post[1])+off)>3: return "Invalid staff station"
 				if row.site.staff in posts: return "Duplicate staff assignment"
-				posts[row.site.staff]=cm(Vector2i(row.post[0],row.post[1]))
+				posts[row.site.staff]=cm(Vector2i(row.post[0],row.post[1])+off)
 				units[row.site.staff]=row.id
 	for id in doors:
 		var b=doors[id]
 		gates[id]={}
 		var cells=block(b[0],b[1],b[2],b[3],id)
 		doors[id]=cells
+	if layers:
+		var issue=layers.build(self,data.geometry)
+		if issue: return issue
 	for at in starts:
-		if grid.is_point_solid(at*2): return "Blocked resident "+starts[at]
+		if not walkable(at): return "Blocked resident "+starts[at]
 	for p in footprint.values()+posts.values():
 		if not walkable(tile(p)): return "Blocked service anchor "+str(p)
 	sync({})
 	return ""
 
 func walkable(at):
-	return grid.region.has_point(at*2) and not grid.is_point_solid(at*2)
+	return grid.region.has_point(at*2) and (not layers or (at.y%Levels.STRIDE>0 and at.y%Levels.STRIDE<layers.size.y and layers.grounded(at*2) and not at*2 in fixed)) and not grid.is_point_solid(at*2)
 
 func sync(flags):
+	if layers: layers.sync(self,flags)
 	for id in doors:
 		for node in gates[id]: grid.set_point_solid(node,not available(node,flags))
 
@@ -169,9 +194,11 @@ func route(start,finish,occupied={}):
 			grid.set_point_solid(at*2,true)
 			blocked.append(at)
 	stats.searches+=1
-	var raw=grid.get_id_path(src*2,dest*2)
 	var path=[]
-	for i in range(0,raw.size(),2): path.append(raw[i]/2)
+	if layers: path=layers.route(src,dest,blocked)
+	else:
+		var raw=grid.get_id_path(src*2,dest*2)
+		for i in range(0,raw.size(),2): path.append(raw[i]/2)
 	for at in blocked: grid.set_point_solid(at*2,false)
 	return path
 
@@ -196,6 +223,7 @@ func interpolate(state,id):
 	if not state.steps.has(id): return p
 	var q=state.steps[id]
 	var f=state.tick%STEP
+	if layers and absi(q[1]-p[1])>100: return p if f*2<STEP else q
 	return [actions.motion(p[0],q[0],f),actions.motion(p[1],q[1],f)]
 
 func arrive(sim):
@@ -223,13 +251,20 @@ func dispatch(sim):
 			sim.fail(id,"no route")
 			continue
 		if path.size()==1: continue
+		if layers and path[1] in layers.corridors and not path[0] in layers.corridors[path[1]]:
+			var busy=layers.corridors[path[1]].any(func(v):return v in occupied and occupied[v]!=id)
+			if actions.claim(s.tick,STEP,true,busy)<0:
+				stats.waits+=1
+				t.wait+=1
+				if t.wait>=24: sim.fail(id,"busy incline")
+				continue
 		if path[1] in occupied:
 			var obstruction=occupied[path[1]]
 			var resting=s.people[obstruction]
 			if resting.task.is_empty() and not s.steps.has(obstruction) and not posts.has(obstruction) and not resting.essential:
 				for dir in [Vector2i.DOWN,Vector2i.RIGHT,Vector2i.UP,Vector2i.LEFT]:
 					var aside=path[1]+dir
-					if walkable(aside) and not grid.is_point_solid(path[1]+aside) and not occupied.has(aside):
+					if (not layers or not aside in layers.corridors) and walkable(aside) and edge(path[1],aside,s.gates) and not occupied.has(aside):
 						s.steps[obstruction]=cm(aside)
 						occupied[aside]=obstruction
 						stats.detours+=1
@@ -249,7 +284,11 @@ func dispatch(sim):
 		occupied[path[1]]=id
 		s.steps[id]=cm(path[1])
 
+static func sim_count(n,limit):
+	return (n is int or n is float) and n>=0 and n<=limit and n==floor(n)
+
 func valid_state(data):
+	if layers and (not sim_count(data.get("revision"),9007199254740990) or data.get("steps") is Dictionary and data.steps.values().any(func(v):return not point(v))): return false
 	if not data.get("steps") is Dictionary or not data.get("gates") is Dictionary or not data.has("revision"): return false
 	if data.gates.size()!=doors.size(): return false
 	for id in doors:
@@ -258,19 +297,20 @@ func valid_state(data):
 	for id in data.people:
 		var a=data.people[id]
 		var p=tile(a.pos)
-		if p in occupied or not available(p*2,data.gates) or not point(a.pos) or a.pos[0]!=p.x*100 or a.pos[1]!=p.y*100: return false
+		if p in occupied or (layers and not p in layers.points) or not available(p*2,data.gates) or not point(a.pos) or a.pos[0]!=p.x*100 or a.pos[1]!=p.y*100: return false
 		occupied[p]=id
 		if a.task:
 			if not a.task.has("wait") or not a.task.get("route",[]) is Array: return false
+			if layers and (not tile(a.task.dest) in layers.points or a.task.get("route",[]).size()>layers.points.size() or not sim_count(a.task.wait,24)): return false
 			var last=tile(data.steps.get(id,a.pos))
 			for pt in a.task.get("route",[]):
-				if not point(pt) or last.distance_to(tile(pt))!=1 or not grid.region.has_point(tile(pt)*2) or pt[0]!=tile(pt).x*100 or pt[1]!=tile(pt).y*100: return false
-				if a.task.get("topology")==data.revision and not available(last+tile(pt),data.gates): return false
+				if not point(pt) or (last.distance_to(tile(pt))!=1 and (not layers or not [last,tile(pt)] in layers.links)) or not grid.region.has_point(tile(pt)*2) or pt[0]!=tile(pt).x*100 or pt[1]!=tile(pt).y*100: return false
+				if a.task.get("topology")==data.revision and not edge(last,tile(pt),data.gates): return false
 				last=tile(pt)
 	for id in data.steps:
 		var q=data.steps[id]
 		if not point(q) or not data.people.has(id) or q[0]!=tile(q).x*100 or q[1]!=tile(q).y*100 or tile(q) in occupied: return false
 		var src=tile(data.people[id].pos)
-		if tile(q).distance_to(src)!=1 or not available(src+tile(q),data.gates): return false
+		if not edge(src,tile(q),data.gates): return false
 		occupied[tile(q)]=id
 	return true

@@ -151,7 +151,8 @@ func rollback():
 	return install(key.text,db.previous[key.text])
 
 func install(id,row):
-	if Assets.fingerprint(row.path)!=row.hash: return report("Source hash mismatch")
+	var stale=Assets.verify(row)
+	if stale: return report(stale)
 	var next=Assets.new()
 	next.entries=db.entries.duplicate(true)
 	next.previous=db.previous.duplicate(true)
@@ -159,7 +160,7 @@ func install(id,row):
 	if id in db.entries:
 		var prior=db.entries[id]
 		if JSON.stringify(prior,"",true)==JSON.stringify(row,"",true): return true
-		if Assets.fingerprint(prior.path)!=prior.hash: return report("Changed original. Restore its bytes first")
+		if Assets.verify(prior): return report("Changed original. Restore its bytes first")
 		next.previous[id]=prior
 	next.entries[id]=row
 	for slot in row.slots:

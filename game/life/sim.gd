@@ -118,6 +118,7 @@ func _build(pack,catalog):
 		if not discrete(row.get("mind")) or not discrete(row.get("site")): return "Non-integral resident data"
 		var loc=[roundi(row.x*100),roundi(row.z*100)]
 		if row.has("mind"):
+			if nav and nav.layers: loc[1]+=nav.plane(row.id).y*100
 			var a=integers(row.mind)
 			a.merge({"pos":loc,"task":{},"wake":1,"cool":{},"observed":{},"goal":"","failures":0,"safe":false,"rev":0,"rest":0})
 			state.people[row.id]=a
@@ -253,6 +254,12 @@ func location(id):
 	return p
 
 func position(id):
+	if nav and nav.layers:
+		var p=nav.layers.physical(nav.tile(state.people[id].pos))
+		if id in state.steps:
+			var q=nav.layers.physical(nav.tile(state.steps[id]))
+			return p.lerp(q,float(state.tick%nav.STEP)/nav.STEP)
+		return p
 	var p=location(id)
 	return Vector3(p[0]*.01,0,p[1]*.01)
 

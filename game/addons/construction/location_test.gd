@@ -31,10 +31,10 @@ func click(piece,x,z):
 	e.button_index=MOUSE_BUTTON_LEFT
 	e.pressed=true
 	var camera=studio.camera()
-	e.position=camera.unproject_position(Vector3(x,0,z))
+	e.position=camera.unproject_position(Vector3(x,studio.storey.selected*3,z))
 	expect(studio.input_camera(camera,e),"click "+piece)
 	var node=studio.selected()[0]
-	expect(node.asset==piece and node.position.is_equal_approx(Vector3(x,0,z)),"hit "+piece+" "+str(node.position))
+	expect(node.asset==piece and node.position.is_equal_approx(Vector3(x,studio.storey.selected*3,z)),"hit "+piece+" "+str(node.position))
 	return node
 
 func inspect(brush,key,value):

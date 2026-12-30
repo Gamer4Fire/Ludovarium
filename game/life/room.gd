@@ -13,6 +13,7 @@ func add_box(center,size,tint,solid=true):
 	var view=MeshInstance3D.new()
 	view.mesh=mesh
 	view.position=center
+	view.visible=material.albedo_color.a>0
 	add_child(view)
 	if solid:
 		var shape=CollisionShape3D.new()

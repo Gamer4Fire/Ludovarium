@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-08D.zip | Current private distribution archive |
+| Releases/Ludovarium-08E.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m08d | Review evidence, including inventory, measurements and receipt hashes |
+| results/m08e | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -20,6 +20,16 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 08E procedure
+
+Use an isolated private working project with the pinned Godot 4.8 editor, original private 08D dependencies, 08D Current, archive receipts and no author changes. Capture sizes using the release05 boundary before creating results/m08e. Capture base commit, protected hashes and original edits. Run compile.cmd and tools/check08a.cmd. Set LUDO_M08E=1 and LUDO_RECEIPTS to the absolute results/m08e directory. All editors must finish sequentially.
+
+For migration of a verified legacy catalog only, run Godot with --headless --path game --script ../tools/pin08e.gd -- upgrade. This checks original sidecars and loaded dimensions through the admission API before one atomic publish. A fresh checkout of the checkpoint already has the new pins. Run python -B tools/import08e.py and save stdout in import.txt. This performs the destructive asset challenge inside a disposable copy. Never accept an export from its stale fixture.
+
+Run python -B tools/accept08d.py for inherited gates with evidence redirected to m08e. The test changes the apple revision through the Kit and restores its effective appearance. Run python -B tools/accept08e.py for the old writer and current reader, dock test, adversaries, guarded export, pacing and audit. Use a copy without the new locations to exercise fresh creation. An existing location is reopened. Preserve the initial creation transcript as first-kit.txt for repetitions. See REVIEW08E.md for the actual run sequence and limitations. Validate that export_guard logged success. Godot can produce a package even when the export plugin reports failure. The reviewed launcher requires a valid location receipt.
+
+For the verified transition only run python -B tools/release08e.py rotate once. Verify both Play.cmd --verify entry points outside the harness, compare both ZIP manifests and Current, and run python -B tools/release08e.py measure with original permissions. Do not rerun rotation on an installed 08E release.
 
 ## Milestone 08D procedure
 

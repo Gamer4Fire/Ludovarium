@@ -15,9 +15,9 @@
         0
       ],
       "path": "res://private/appleB.glb",
-      "revision": 6,
+      "revision": 8,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "900da56c02acf7371f20b7e517c7fc968775478b3dba4b9b63291cb54a9f381c",
+      "settings": "v2-d01f24bb17230c08472a0c022a8efc44239f4119edbea661b8c2c9a992e1a321",
       "slots": [
         "material:farm"
       ],
@@ -41,7 +41,7 @@
       "path": "res://private/baleA.glb",
       "revision": 1,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "2d44eed70f0aee04b0ed82c9245d4e6b202ccae3c2aadba579d4c3a9a5315f62",
+      "settings": "v2-d7127f4813c691c003bc0079a54b8d24b4dcebe39a5a4c8820ac0762f1f453e7",
       "slots": [
         "material:farm_mat"
       ],
@@ -65,7 +65,7 @@
       "path": "res://private/benchA.glb",
       "revision": 2,
       "rights": "Private review / Synty Studios / City",
-      "settings": "2443226d3438a61f9c099d4bf2a19eaba747f5bb11c76aed4b276c007837fa5b",
+      "settings": "v2-7e54f17c2141343de86c0c8d73c5650587b00ca1fc5e73d7034c97be123f489a",
       "slots": [
         "material:blinn_283"
       ],
@@ -89,7 +89,7 @@
       "path": "res://private/binA.glb",
       "revision": 2,
       "rights": "Private review / Synty Studios / City",
-      "settings": "e411b110dc6fad8253cee23522180634b5ae3145624e94c751c23f4660c80eb5",
+      "settings": "v2-e4c243a109906a9a44117719f28e435cc7d9eb031b8666c28266461a5a92dc83",
       "slots": [
         "material:blinn_283"
       ],
@@ -113,7 +113,7 @@
       "path": "res://private/fenceA.glb",
       "revision": 1,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "369d06437670864e61f0f38ccde738ec86c75ecf3457270652acb28df9427ef7",
+      "settings": "v2-553ad4735b08047f7bd1d6a98a2cd6dd90fe4d77275289282a0c6beb48dcf026",
       "slots": [
         "material:farm_mat"
       ],
@@ -137,7 +137,7 @@
       "path": "res://private/hydrantA.glb",
       "revision": 2,
       "rights": "Private review / Synty Studios / City",
-      "settings": "c125c2bbd654bc1d1150bed224663295806e9f5861054c38da09b38b85fb8da8",
+      "settings": "v2-ab249d78287568a78f792824afcb115c9f9c22ab24cc8b9020f516da7fd9ee74",
       "slots": [
         "material:blinn_283"
       ],
@@ -161,7 +161,7 @@
       "path": "res://private/orchardA.glb",
       "revision": 1,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "636f66537591d60e14e859043c3170731be6c7552ee7b24790273a746f5ff160",
+      "settings": "v2-4553d7992e9d30075a03f61adbe993d6df9abb0f1d11f1fff5fd8bf0362ffcf4",
       "slots": [
         "material:farm"
       ],
@@ -185,7 +185,7 @@
       "path": "res://private/palmA.glb",
       "revision": 2,
       "rights": "Private review / Synty Studios / City",
-      "settings": "208500f654de4427183a94c90fe4cbacd846c2be587855f6e2384e8971ed4bc9",
+      "settings": "v2-ad57d8317f0540ce86ea70efd969086a10f72d9b9a14e6b90c66f3cf9c6f767e",
       "slots": [
         "material:blinn_283"
       ],
@@ -209,7 +209,7 @@
       "path": "res://private/shopA.glb",
       "revision": 2,
       "rights": "Private review / Synty Studios / City",
-      "settings": "e5a127c3ddfd965a00f09252891263956e90a3b443023190ce2966bb89734c0b",
+      "settings": "v2-5102086437413ae3049789abd458088908038eaf7043a1ce74ce8b02a601090a",
       "slots": [
         "material:blinn_283"
       ],
@@ -233,7 +233,7 @@
       "path": "res://private/siloA.glb",
       "revision": 1,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "d872e855b66a25c788ebe82d316139ac87676659c3e28abd7532f2480682fb99",
+      "settings": "v2-4bb3d5ce76eeb9892215d85a2eda4e915c50c0cd41acde981e578641e6a5f7a8",
       "slots": [
         "material:farm"
       ],
@@ -257,7 +257,7 @@
       "path": "res://private/taxiA.glb",
       "revision": 1,
       "rights": "Private review / Synty Studios / City",
-      "settings": "075b07eefd0069a66c1b2e661a3212892b2e9fd0ff14bfb16ed135680bbdf411",
+      "settings": "v2-d12517a5b1d60f4a50fe24f48f1825c51b9b3886b880ead9db247ab643b3db10",
       "slots": [
         "material:body",
         "material:glass",
@@ -288,7 +288,7 @@
       "path": "res://private/towerA.glb",
       "revision": 1,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "e158090fa16e2aeb39d490b3738c78cfa2104beee7fa790e3bd71c7027de6671",
+      "settings": "v2-c48b0aeaf8ebca2a7b91779e7c770cf728937fc5404655799abb578fdd048b32",
       "slots": [
         "material:farm"
       ],
@@ -315,7 +315,7 @@
       "path": "res://private/Walker.glb",
       "revision": 1,
       "rights": "Private review / Kevin Iglesias - Human Animations",
-      "settings": "e376fab094128d57a2783163091ff4fba3dd5cfa55ab8f4ee76166871ef6ee70",
+      "settings": "v2-d4b0352a18ad04a3d6430b8d3fa704d81bc8d7710be2c49245f1835e0e7ec0b3",
       "slots": [
         "material:default_material"
       ],
@@ -365,9 +365,9 @@
         0
       ],
       "path": "res://private/appleA.glb",
-      "revision": 5,
+      "revision": 7,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "476d5e25fcf73276fecc9ab8bc6209c4d06624914197d6756a27b3bb571ca887",
+      "settings": "v2-d09cc3c770ea7ea77880aa372d9ec843129340cbca82a854dedacc64064e028d",
       "slots": [
         "material:farm"
       ],
@@ -391,7 +391,7 @@
       "path": "res://private/baleA.glb",
       "revision": 1.0,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "2d44eed70f0aee04b0ed82c9245d4e6b202ccae3c2aadba579d4c3a9a5315f62",
+      "settings": "v2-d7127f4813c691c003bc0079a54b8d24b4dcebe39a5a4c8820ac0762f1f453e7",
       "slots": [
         "material:farm_mat"
       ],
@@ -415,7 +415,7 @@
       "path": "res://private/benchA.glb",
       "revision": 2.0,
       "rights": "Private review / Synty Studios / City",
-      "settings": "2443226d3438a61f9c099d4bf2a19eaba747f5bb11c76aed4b276c007837fa5b",
+      "settings": "v2-7e54f17c2141343de86c0c8d73c5650587b00ca1fc5e73d7034c97be123f489a",
       "slots": [
         "material:blinn_283"
       ],
@@ -439,7 +439,7 @@
       "path": "res://private/binA.glb",
       "revision": 2.0,
       "rights": "Private review / Synty Studios / City",
-      "settings": "e411b110dc6fad8253cee23522180634b5ae3145624e94c751c23f4660c80eb5",
+      "settings": "v2-e4c243a109906a9a44117719f28e435cc7d9eb031b8666c28266461a5a92dc83",
       "slots": [
         "material:blinn_283"
       ],
@@ -463,7 +463,7 @@
       "path": "res://private/fenceA.glb",
       "revision": 1.0,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "369d06437670864e61f0f38ccde738ec86c75ecf3457270652acb28df9427ef7",
+      "settings": "v2-553ad4735b08047f7bd1d6a98a2cd6dd90fe4d77275289282a0c6beb48dcf026",
       "slots": [
         "material:farm_mat"
       ],
@@ -487,7 +487,7 @@
       "path": "res://private/hydrantA.glb",
       "revision": 2.0,
       "rights": "Private review / Synty Studios / City",
-      "settings": "c125c2bbd654bc1d1150bed224663295806e9f5861054c38da09b38b85fb8da8",
+      "settings": "v2-ab249d78287568a78f792824afcb115c9f9c22ab24cc8b9020f516da7fd9ee74",
       "slots": [
         "material:blinn_283"
       ],
@@ -511,7 +511,7 @@
       "path": "res://private/orchardA.glb",
       "revision": 1.0,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "636f66537591d60e14e859043c3170731be6c7552ee7b24790273a746f5ff160",
+      "settings": "v2-4553d7992e9d30075a03f61adbe993d6df9abb0f1d11f1fff5fd8bf0362ffcf4",
       "slots": [
         "material:farm"
       ],
@@ -535,7 +535,7 @@
       "path": "res://private/palmA.glb",
       "revision": 2.0,
       "rights": "Private review / Synty Studios / City",
-      "settings": "208500f654de4427183a94c90fe4cbacd846c2be587855f6e2384e8971ed4bc9",
+      "settings": "v2-ad57d8317f0540ce86ea70efd969086a10f72d9b9a14e6b90c66f3cf9c6f767e",
       "slots": [
         "material:blinn_283"
       ],
@@ -559,7 +559,7 @@
       "path": "res://private/shopA.glb",
       "revision": 2.0,
       "rights": "Private review / Synty Studios / City",
-      "settings": "e5a127c3ddfd965a00f09252891263956e90a3b443023190ce2966bb89734c0b",
+      "settings": "v2-5102086437413ae3049789abd458088908038eaf7043a1ce74ce8b02a601090a",
       "slots": [
         "material:blinn_283"
       ],
@@ -583,7 +583,7 @@
       "path": "res://private/siloA.glb",
       "revision": 1.0,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "d872e855b66a25c788ebe82d316139ac87676659c3e28abd7532f2480682fb99",
+      "settings": "v2-4bb3d5ce76eeb9892215d85a2eda4e915c50c0cd41acde981e578641e6a5f7a8",
       "slots": [
         "material:farm"
       ],
@@ -607,7 +607,7 @@
       "path": "res://private/taxiA.glb",
       "revision": 1.0,
       "rights": "Private review / Synty Studios / City",
-      "settings": "075b07eefd0069a66c1b2e661a3212892b2e9fd0ff14bfb16ed135680bbdf411",
+      "settings": "v2-d12517a5b1d60f4a50fe24f48f1825c51b9b3886b880ead9db247ab643b3db10",
       "slots": [
         "material:body",
         "material:glass",
@@ -638,7 +638,7 @@
       "path": "res://private/towerA.glb",
       "revision": 1.0,
       "rights": "Private review / Synty Studios / Farm",
-      "settings": "e158090fa16e2aeb39d490b3738c78cfa2104beee7fa790e3bd71c7027de6671",
+      "settings": "v2-c48b0aeaf8ebca2a7b91779e7c770cf728937fc5404655799abb578fdd048b32",
       "slots": [
         "material:farm"
       ],
@@ -665,7 +665,7 @@
       "path": "res://private/Walker.glb",
       "revision": 1.0,
       "rights": "Private review / Kevin Iglesias - Human Animations",
-      "settings": "e376fab094128d57a2783163091ff4fba3dd5cfa55ab8f4ee76166871ef6ee70",
+      "settings": "v2-d4b0352a18ad04a3d6430b8d3fa704d81bc8d7710be2c49245f1835e0e7ec0b3",
       "slots": [
         "material:default_material"
       ],

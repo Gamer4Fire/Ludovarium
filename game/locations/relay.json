@@ -1,0 +1,999 @@
+{
+  "design": {
+    "allocation": {
+      "high": 42,
+      "retired": {
+        "harbor:relay_19": "library:bin"
+      }
+    },
+    "ground": "415265",
+    "id": "relay",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          4200,
+          300,
+          400
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          1300,
+          0,
+          600
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          700,
+          0,
+          600
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          1600,
+          0,
+          2000
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          4000,
+          0,
+          1800
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          3800,
+          0,
+          700
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          4700,
+          0,
+          1900
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          4200,
+          0,
+          1900
+        ],
+        "id": "harbor:relay_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Ramp",
+        "at": [
+          4200,
+          0,
+          1400
+        ],
+        "id": "harbor:relay_2",
+        "label": "Ramp",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          3600,
+          0,
+          600
+        ],
+        "id": "harbor:relay_3",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Console",
+        "at": [
+          3900,
+          0,
+          500
+        ],
+        "id": "harbor:relay_4",
+        "label": "Console",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          3630,
+          0,
+          1080
+        ],
+        "id": "harbor:relay_5",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          4800,
+          0,
+          600
+        ],
+        "id": "harbor:relay_6",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Console",
+        "at": [
+          4500,
+          0,
+          500
+        ],
+        "id": "harbor:relay_7",
+        "label": "Console",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4770,
+          0,
+          1080
+        ],
+        "id": "harbor:relay_8",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          4200,
+          0,
+          100
+        ],
+        "id": "harbor:relay_9",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          300,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          4600,
+          0,
+          200
+        ],
+        "id": "harbor:relay_10",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Deck",
+        "at": [
+          4200,
+          300,
+          600
+        ],
+        "id": "harbor:relay_11",
+        "label": "Deck",
+        "link": "",
+        "scale": [
+          300,
+          100,
+          250
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:worker",
+        "at": [
+          3800,
+          300,
+          700
+        ],
+        "id": "harbor:relay_12",
+        "label": "Nova",
+        "link": "",
+        "routine": "harbor:lin",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Door",
+        "at": [
+          4200,
+          300,
+          900
+        ],
+        "id": "harbor:relay_13",
+        "label": "Door",
+        "link": "relay:pass",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          3840,
+          300,
+          900
+        ],
+        "id": "harbor:relay_14",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          4000,
+          300,
+          350
+        ],
+        "id": "harbor:relay_15",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          4560,
+          300,
+          900
+        ],
+        "id": "harbor:relay_16",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          4400,
+          300,
+          350
+        ],
+        "id": "harbor:relay_17",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "library:bin",
+        "at": [
+          4600,
+          300,
+          500
+        ],
+        "id": "harbor:relay_18",
+        "label": "Bin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          3600,
+          300,
+          600
+        ],
+        "id": "harbor:relay_20",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          3630,
+          300,
+          1080
+        ],
+        "id": "harbor:relay_21",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          4800,
+          300,
+          600
+        ],
+        "id": "harbor:relay_22",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4770,
+          300,
+          1080
+        ],
+        "id": "harbor:relay_23",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          4200,
+          300,
+          100
+        ],
+        "id": "harbor:relay_24",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          300,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          4600,
+          300,
+          200
+        ],
+        "id": "harbor:relay_25",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Ceiling",
+        "at": [
+          4200,
+          600,
+          600
+        ],
+        "id": "harbor:relay_26",
+        "label": "Ceiling",
+        "link": "",
+        "scale": [
+          300,
+          100,
+          250
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:hydrant",
+        "at": [
+          4700,
+          300,
+          200
+        ],
+        "id": "harbor:relay_27",
+        "label": "Hydrant",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Console",
+        "at": [
+          3800,
+          300,
+          400
+        ],
+        "id": "harbor:relay_28",
+        "label": "Console",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          4700,
+          300,
+          700
+        ],
+        "id": "harbor:relay_29",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          3840,
+          245,
+          920
+        ],
+        "id": "harbor:relay_30",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          155,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          3900,
+          0,
+          800
+        ],
+        "id": "harbor:relay_31",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          3840,
+          0,
+          920
+        ],
+        "id": "harbor:relay_32",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          70,
+          86,
+          70
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          3840,
+          545,
+          920
+        ],
+        "id": "harbor:relay_33",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          155,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          3840,
+          410,
+          920
+        ],
+        "id": "harbor:relay_34",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          160,
+          85,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4050,
+          300,
+          920
+        ],
+        "id": "harbor:relay_35",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          80,
+          85,
+          80
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          4560,
+          245,
+          920
+        ],
+        "id": "harbor:relay_36",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          155,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          4500,
+          0,
+          800
+        ],
+        "id": "harbor:relay_37",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4560,
+          0,
+          920
+        ],
+        "id": "harbor:relay_38",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          70,
+          86,
+          70
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Light",
+        "at": [
+          4560,
+          545,
+          920
+        ],
+        "id": "harbor:relay_39",
+        "label": "Light",
+        "link": "",
+        "scale": [
+          155,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          4560,
+          410,
+          920
+        ],
+        "id": "harbor:relay_40",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          160,
+          85,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4350,
+          300,
+          920
+        ],
+        "id": "harbor:relay_41",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          80,
+          85,
+          80
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          4200,
+          562,
+          920
+        ],
+        "id": "harbor:relay_42",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          65,
+          60,
+          80
+        ],
+        "turn": 0
+      }
+    ],
+    "schema": 2
+  },
+  "story": {
+    "id": "relay:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "relay:outside",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Request access",
+        "who": "",
+        "x": 10,
+        "y": 70
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "relay:inside",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Upstairs access",
+        "who": "",
+        "x": 680,
+        "y": 70
+      },
+      {
+        "amount": 0,
+        "body": "Your badge now opens the seal.",
+        "dest": "relay:inside",
+        "effect": 0,
+        "id": "relay:pass",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "relay:outside",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Can I use the relay?",
+        "who": "harbor:bea",
+        "x": 330,
+        "y": 60
+      }
+    ],
+    "schema": 1,
+    "title": "Ion Relay",
+    "world": "harbor"
+  }
+}
