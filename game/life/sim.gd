@@ -215,8 +215,9 @@ func restore(data,validate_only=false):
 	if not valid_region(data,data.tick): return false
 	if nav and not region and not nav.valid_state(data): return false
 	if data.player_food>1000000: return false
-	if inventory.growth and not data.has("rpg"): return false
-	if data.has("rpg") and not inventory.valid(data.rpg): return false
+	if (inventory.growth or inventory.equipment) and not data.has("rpg"): return false
+	var fresh={}
+	if data.has("rpg") and not inventory.valid(data.rpg,fresh): return false
 	var replay={}
 	if society:
 		replay=society.review(data.get("civic"),data.tick)
@@ -226,6 +227,7 @@ func restore(data,validate_only=false):
 	state=integers(data.duplicate(true))
 	if not state.has("rpg"): state.rpg=inventory.seed.duplicate(true)
 	inventory.state=state
+	if inventory.equipment: inventory.equipment.bind(fresh)
 	if society: society.bind(state,replay)
 	if nav: nav.sync(state.gates)
 	for id in ids: traces[id].clear()

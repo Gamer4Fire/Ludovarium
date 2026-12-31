@@ -109,6 +109,8 @@ func dump():
 	return "Decision snapshot saved   /   Open Live trace in Construction Kit"
 
 func update(host):
+	if sim.inventory.equipment:
+		preload("res://town/outfit_view.gd").sync(host.avatar,"player",sim.inventory)
 	for id in sim.ids:
 		var pos=sim.position(id)
 		var visible=host.grid.live.has(Vector2i(floori(pos.x/24),floori(pos.z/24)))
@@ -126,6 +128,7 @@ func update(host):
 			ap.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 			host.motions[id]=[ap,0.0]
 			badge(npc,id,2.13)
+		if visible and sim.inventory.equipment: preload("res://town/outfit_view.gd").sync(host.actors[id],id,sim.inventory)
 	if sim.state.tick<next_refresh: return
 	next_refresh=sim.state.tick+10
 	for id in labels.keys():
@@ -185,6 +188,7 @@ func exchange():
 func summary():
 	var inv=sim.inventory
 	var actor=inv.inspect("player")
+	if inv.equipment: return gear_summary(inv,actor)
 	var lines=[inv.schema.title+"     /     I   Close",""]
 	for group in ["attributes","skills","derived"]:
 		var fields=[]
@@ -208,3 +212,68 @@ func summary():
 		lines.append("K   Store meal     L   Store coin     Shift + K / L   Withdraw")
 	elif locker(): lines.append("R   Move unique item between pack and locker")
 	return "\n".join(lines)
+
+var chosen=""
+var result_text=""
+
+func selection():
+	var rows=[]
+	var inv=sim.inventory
+	for uid in sim.state.rpg.stacks:
+		var row=sim.state.rpg.stacks[uid]
+		if row.item in inv.equipment.items and row.bag in ["player",locker(),inv.equipment.GROUND]: rows.append(uid)
+	rows.sort()
+	if not chosen in rows: chosen=rows[0] if rows else ""
+	return rows
+
+func inventory_input(host,code):
+	if code not in [KEY_UP,KEY_DOWN,KEY_E,KEY_R,KEY_G,KEY_X]: return false
+	var rows=selection()
+	if not rows: return true
+	var inv=sim.inventory
+	var row=inv.state.rpg.stacks[chosen]
+	var ok=false
+	match code:
+		KEY_UP,KEY_DOWN:
+			chosen=rows[posmod(rows.find(chosen)+(1 if code==KEY_DOWN else -1),rows.size())]
+			ok=true
+		KEY_E: ok=inv.wear("player",chosen,not row.worn)
+		KEY_R:
+			if row.bag in ["player",locker()]: ok=inv.transfer("player",row.bag,locker() if row.bag=="player" else "player",chosen,row.count)
+		KEY_G:
+			if row.bag==inv.equipment.GROUND: ok=inv.transfer("player",row.bag,"player",chosen,row.count)
+			elif row.bag=="player": ok=inv.dispose(chosen,"drop")
+		KEY_X: ok=inv.dispose(chosen,"sell",host.nearest())
+	result_text="" if ok else "Unavailable. Check owner, slot, funds, condition and requirements."
+	next_refresh=0
+	panel.text=summary()
+	return true
+
+func gear_summary(inv,actor):
+	var gear=inv.equipment
+	var rows=selection()
+	var fields=[]
+	for name in actor.stats:
+		var v=actor.stats[name]
+		fields.append("%s  %d"%[name,v]+(" (%d earned)"%actor.earned[name] if v!=actor.earned[name] else ""))
+	var pools=[]
+	for name in actor.current: pools.append("%s  %d / %d"%[name,actor.current[name],actor.derived[name]])
+	var text=PackedStringArray(["INVENTORY      Equipment weight %d g     Coins %d     Food %d"%[actor.grams,sim.state.rpg.wallet,sim.state.player_food],"     ".join(fields),"     ".join(pools),""])
+	var start=maxi(0,rows.find(chosen)-4)
+	for uid in rows.slice(start,start+9):
+		var r=sim.state.rpg.stacks[uid]
+		var d=gear.items[r.item]
+		var location="WORN" if r.worn else ("Pack" if r.bag=="player" else ("Dropped" if r.bag==gear.GROUND else "Locker"))
+		text.append("%s %s   %s  ×%d    %d g each   %d coins    %.2f%%"%[">" if uid==chosen else " ",location,d.name,r.count,d.grams,d.price,r.condition*.01])
+	if chosen:
+		var row=sim.state.rpg.stacks[chosen]
+		var d=gear.items[row.item]
+		text.append("\n"+chosen+"     "+gear.summary(row.item))
+		text.append("Slots    "+", ".join(d.slots))
+	for uid in actor.instances:
+		var r=actor.instances[uid]
+		if not r.item in gear.items: text.append(inv.definitions[r.item].name+" ×"+str(r.count))
+	if inv.growth: text.append(inv.growth.describe(sim.state.rpg,true))
+	text.append("\n↑ ↓  Select    E  Wear / remove    R  Locker    G  Drop / recover    X  Sell to nearby resident    I  Close")
+	text.append(result_text)
+	return "\n".join(text)

@@ -2,7 +2,7 @@
 import csv,hashlib,json,os,statistics,subprocess,sys,zipfile,math
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-out=root/('results/m09b' if os.getenv('LUDO_M09B')=='1' else 'results/m09a' if os.getenv('LUDO_M09A')=='1' else 'results/m08e' if os.getenv('LUDO_M08E')=='1' else 'results/m08d' if os.getenv('LUDO_M08D')=='1' else 'results/m08c' if os.getenv('LUDO_M08C')=='1' else 'results/m08b' if os.getenv('LUDO_M08B')=='1' else 'results/m08a' if os.getenv('LUDO_M08A')=='1' else 'results/m07d' if os.getenv('LUDO_M07D')=='1' else 'results/m07c' if os.getenv('LUDO_M07C')=='1' else 'results/m07b' if os.getenv('LUDO_M07B')=='1' else 'results/m07a' if os.getenv('LUDO_M07A')=='1' else 'results/m07')
+out=root/('results/m10a' if os.getenv('LUDO_M10A')=='1' else 'results/m09b' if os.getenv('LUDO_M09B')=='1' else 'results/m09a' if os.getenv('LUDO_M09A')=='1' else 'results/m08e' if os.getenv('LUDO_M08E')=='1' else 'results/m08d' if os.getenv('LUDO_M08D')=='1' else 'results/m08c' if os.getenv('LUDO_M08C')=='1' else 'results/m08b' if os.getenv('LUDO_M08B')=='1' else 'results/m08a' if os.getenv('LUDO_M08A')=='1' else 'results/m07d' if os.getenv('LUDO_M07D')=='1' else 'results/m07c' if os.getenv('LUDO_M07C')=='1' else 'results/m07b' if os.getenv('LUDO_M07B')=='1' else 'results/m07a' if os.getenv('LUDO_M07A')=='1' else 'results/m07')
 scratch=root/'Releases/.paired'
 editor=Path(os.getenv('GODOT03',r'C:\Games\Godot_v4.8-stable_win64\Godot_v4.8-stable_win64_console.exe'))
 route=root/'game/town/timed_route.gd'

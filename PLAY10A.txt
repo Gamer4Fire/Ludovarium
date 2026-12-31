@@ -1,0 +1,22 @@
+LUDOVARIUM 10A  |  PRIVATE WINDOWS REVIEW
+
+Extract the complete archive together. Play.cmd opens The Herald's Office.
+Use Play.cmd beacon for Signal Watch. The bare executable opens Alderwick.
+Previous examples remain accessible with Play.cmd scribe, signal, guildhall,
+outpost, kettle or relay.
+
+Move with WASD and the mouse. Hold Shift to run. Find Lin by the stall.
+Try Q first, then close the conversation. Open I and use Up or Down.
+Press E on the coat or undersuit. Vitality capacity increases by ten
+without restoring current points. Equip the herald's cuirass or decoder
+visor next. Reading rises from 1 to 3. The other copy has less integrity
+and cannot overlap the occupied slots.
+
+R moves the selected stack to or from your locker. G drops or recovers
+it in shared location storage. X sells to a nearby funded resident.
+Moving worn gear removes its bonus. Returning it leaves it unequipped.
+Close I, approach Lin and press Q. Choose the numbered skill response
+while wearing the second piece. J opens the journal.
+
+F5 saves and F9 loads. Use an empty slot for experiments. The inventory
+panel does not pause the game. Press Escape to release the mouse.

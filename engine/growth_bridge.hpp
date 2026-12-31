@@ -15,7 +15,7 @@ class GrowthRules: public RefCounted {
 protected:
     static void _bind_methods(){
         ClassDB::bind_method(D_METHOD("setup","types","rules"),&GrowthRules::setup);
-        ClassDB::bind_method(D_METHOD("evaluate","counts","action"),&GrowthRules::evaluate);
+        ClassDB::bind_method(D_METHOD("evaluate","counts","action","effective"),&GrowthRules::evaluate,DEFVAL(Array()));
     }
 public:
     int64_t setup(const Array& tags,const Array& lines){
@@ -33,12 +33,14 @@ public:
         }
         return plan.configure(keys,rows);
     }
-    Dictionary evaluate(const Array& counts,const Variant& action) const {
+    Dictionary evaluate(const Array& counts,const Variant& action,const Array& effective) const {
         Dictionary result;
         std::vector<growth::I> values;
         growth::View view;
+        std::vector<growth::I> observed;
+        if(!decode(effective,observed)) return result;
         if(action.get_type()!=Variant::INT||int64_t(action)<-1||int64_t(action)>511||
-           !decode(counts,values)||!plan.evaluate(values,int32_t(action),view)) return result;
+           !decode(counts,values)||!plan.evaluate(values,int32_t(action),view,observed)) return result;
         Array stats,uses;
         for(auto v:view.stats) stats.append(v);
         for(auto v:view.uses) uses.append(v);

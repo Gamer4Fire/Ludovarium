@@ -85,13 +85,20 @@ func valid_position(a,data):
 		return false
 	return true
 
+func content_matches(saved):
+	var expected=JSON.parse_string(JSON.stringify(content))
+	if saved==expected: return true
+	if not simulation or not simulation.inventory.old_location or not expected.has("location"): return false
+	expected.location=simulation.inventory.old_location
+	return saved==expected
+
 func compatible(entry):
 	if story and entry!=null and entry.get("schema")!=4: return false
 	if entry!=null and entry.has("blocked"):
 		reason=UNSAFE
 		return false
 	if entry==null or entry.get("schema",1)<3: return true
-	if (entry.schema==4 and not simulation) or content.is_empty() or entry.get("content")!=JSON.parse_string(JSON.stringify(content)):
+	if (entry.schema==4 and not simulation) or content.is_empty() or not content_matches(entry.get("content")):
 		reason="Content changed - restore original packs or use another slot"
 		return false
 	if entry.schema==4:

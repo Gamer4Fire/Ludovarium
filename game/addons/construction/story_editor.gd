@@ -607,7 +607,7 @@ func walk(design=null):
 	if encoded.length()>27000: return report("Draft exceeds process argument budget. Reset the test character.",true)
 	var args=["--path",ProjectSettings.globalize_path("res://"),"--resolution","1280x720","res://town.tscn","--","kit-preview="+encoded]
 	if "coordinated-test" in OS.get_cmdline_user_args(): args.append("kit-walk-test")
-	if design!=null and ("civic-studio" in OS.get_cmdline_user_args() or "growth-studio" in OS.get_cmdline_user_args()):
+	if design!=null and ("civic-studio" in OS.get_cmdline_user_args() or "growth-studio" in OS.get_cmdline_user_args() or "gear-studio" in OS.get_cmdline_user_args()):
 		args.append("location-test")
 		args=["--quit-after","1200","--log-file",OS.get_environment("LUDO_RECEIPTS")+"/"+design.id+"-child.log"]+args
 	if design!=null and ("location-studio" in OS.get_cmdline_user_args() or "asset-studio" in OS.get_cmdline_user_args() or "floor-studio" in OS.get_cmdline_user_args()):

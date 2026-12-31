@@ -1,4 +1,5 @@
 #pragma once
+#include "modifiers.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <set>
@@ -141,7 +142,7 @@ class Plan {
         for(auto r:rows) if(r.kind==Kind::perk && v.stats[r.a]){
             spent+=r.value;
             for(auto m:rows) if(m.kind==Kind::modifier&&m.a==r.a)
-                v.stats[m.b]=std::min(cap[m.b],v.stats[m.b]+m.value);
+                v.stats[m.b]=modifiers::apply(v.stats[m.b],m.value,cap[m.b]);
         }
         if(spent>v.points) return false;
         v.points-=static_cast<I>(spent);
@@ -158,13 +159,21 @@ public:
         if(!err) *this=std::move(p);
         return err;
     }
-    bool evaluate(const std::vector<I>& counts,I subject,View& out) const {
+    bool evaluate(const std::vector<I>& counts,I subject,View& out,const std::vector<I>& effective={}) const {
         if(types.empty()||counts.size()!=rows.size()) return false;
         View v;
         v.uses=counts;
         if(!calculate(v)) return false;
         if(subject!=-1){
-            if(!valid(subject)||!action(subject)||!permits(subject,v.stats)) return false;
+            auto observed=v.stats;
+            if(!effective.empty()){
+                if(effective.size()!=types.size()) return false;
+                for(I i=0;i<static_cast<I>(types.size());++i) if(stat(i)){
+                    if(effective[i]<v.stats[i] || effective[i]>cap[i]) return false;
+                    observed[i]=effective[i];
+                }
+            }
+            if(!valid(subject)||!action(subject)||!permits(subject,observed)) return false;
             for(std::size_t i=0;i<rows.size();++i){
                 const auto r=rows[i];
                 if(r.a!=subject) continue;

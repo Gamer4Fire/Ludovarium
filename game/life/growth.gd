@@ -18,6 +18,7 @@ var core=GrowthRules.new()
 var subjects={}
 var curve=""
 var offset=0
+var gear_bonus={}
 
 func add(key,tag,label):
 	keys.append(key)
@@ -114,18 +115,28 @@ func consistent(r,log):
 func _perform(inv,n,apply):
 	var r=inv.state.rpg
 	if not n.id in subjects or subjects[n.id]!=[n.who,n.kind] or not n.who in inv.bags: return false
-	var v=core.evaluate(r.progress.counts,keys.find(n.id))
+	var observed=[]
+	if inv.equipment:
+		for key in keys: observed.append(inv.effective("player").get(names.get(key,""),0))
+	var v=core.evaluate(r.progress.counts,keys.find(n.id),observed)
 	if not v: return false
 	var actor=r.actors.player
 	var pool=names[keys[v.pool]] if v.pool>=0 else ""
 	if pool and actor.current[pool]<v.drain: return false
 	if v.fee>r.wallet or (v.fee and inv.balance(n.who,"cash")>1000000-v.fee): return false
+	var view={}
+	if inv.equipment:
+		var candidate=r.duplicate(true)
+		for key in initial: candidate.actors.player.stats[names[key]]=v.values[keys.find(key)]
+		view=inv.equipment.project(candidate,"player")
+		if not view: return false
 	if not apply: return true
 	if v.fee and not inv._exchange([["player",n.who,"cash",v.fee]]): return false
 	if pool: actor.current[pool]-=v.drain
 	for key in initial: actor.stats[names[key]]=v.values[keys.find(key)]
 	for key in names:
-		if names[key] in actor.current: actor.current[names[key]]=mini(actor.current[names[key]],v.values[keys.find(key)])
+		if names[key] in actor.current: actor.current[names[key]]=mini(actor.current[names[key]],view.maxima[names[key]] if view else v.values[keys.find(key)])
+	if view: inv.equipment.views.player=view
 	r.progress.counts=v.counts
 	return true
 
@@ -160,6 +171,7 @@ func constraints(nodes,done,reasons):
 				if not r[1] in needs: needs[r[1]]=[]
 				needs[r[1]].append(r)
 			14: caps[r[1]]=r[3]
+	for key in gear_bonus: top[key]=mini(caps.get(key,1000),top[key]+gear_bonus[key])
 	var earned=mini(limit-1,int(xp/step)) if curve else 0
 	if curve: top[curve]=earned+1
 	var costs={}
@@ -202,4 +214,4 @@ func constraints(nodes,done,reasons):
 		for r in needs[key]:
 			if top.get(r[2],0)<r[3]: reasons[key]=reasons.get(key,"")+" needs "+r[2]+" ≥ "+str(r[3])+" before advancement"
 	for n in nodes:
-		if n.test in [1,2] and top.get("sheet:"+n.ref,1000)<n.threshold: reasons[n.id]="unreachable "+n.ref+" ≥ "+str(n.threshold)
+		if n.test in [1,2] and top.get(names.find_key(n.ref),1000)<n.threshold: reasons[n.id]="unreachable "+n.ref+" ≥ "+str(n.threshold)

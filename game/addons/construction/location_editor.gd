@@ -40,6 +40,7 @@ func say(msg,bad=false):
 func button(parent,title,method):
 	buttons[title]=kit.button(parent,title,method)
 
+var gear=preload("res://addons/construction/equipment_editor.gd").new()
 var growth=preload("res://addons/construction/growth_editor.gd").new()
 var civic=preload("res://addons/construction/civic_editor.gd").new()
 var storey=OptionButton.new()
@@ -68,6 +69,9 @@ func setup(host):
 	assets_panel.setup(self)
 	button(row,"Library",func(): commands.invoke("Asset library"))
 	button(row,"Stories",ui.show_editor)
+	add_child(gear)
+	gear.setup(self)
+	button(view,"Items and equipment",gear.open)
 	add_child(growth)
 	growth.setup(self)
 	button(view,"Character progression",growth.open)
@@ -277,6 +281,8 @@ func begin(id,graph):
 	guide=null
 	commands.pinned=false
 	lib=next
+	gear.rows=[]
+	gear.hide()
 	growth.rows=[]
 	growth.hide()
 	civic.rows=[]
@@ -322,6 +328,7 @@ func reopen():
 	if error: return say(error,true)
 	if not begin(slug.text,bundle.story): return false
 	allocation=check.allocation
+	gear.rows=Location.Sim.integers(bundle.design.get("equipment",{}).get("rows",[]))
 	growth.rows=Location.Sim.integers(bundle.design.get("growth",{}).get("rows",[]))
 	civic.rows=Location.Sim.integers(bundle.design.get("society",{}).get("rows",[]))
 	ui.begin(bundle.story.world,bundle.story.id.get_slice(":",0))
@@ -493,6 +500,7 @@ func document():
 		elif not n.has_meta("guide"):
 			return {}
 	var design={"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
+	if gear.rows: design.equipment={"version":1,"rows":gear.rows.duplicate(true)}
 	if growth.rows: design.growth={"version":1,"rows":growth.rows.duplicate(true)}
 	if civic.rows: design.society={"version":1,"rows":civic.rows.duplicate(true)}
 	return design
@@ -514,6 +522,9 @@ func validate():
 	if error: return say(error,true)
 	ui.sim=candidate.sim
 	ui.model.catalog(candidate.sim)
+	var growth_data=candidate.sim.inventory.growth
+	if growth_data:
+		for key in growth_data.initial: ui.labels[growth_data.names[key]]=growth_data.labels[key]
 	ui.labels.merge(candidate.resolved.config.get("names",{}),true)
 	say("Valid / "+str(last.rows.size())+" placements\n"+"\n".join(candidate.warnings.slice(0,4)))
 	return true

@@ -178,3 +178,16 @@ Open **Locations** and select **scribe** (Archive of Ash) or **signal** (Echo St
 In guildhall, adding **Reply requires rank** to **Sign the guild roll** for Weavers 1 would require an affiliation before the only grant. The panel identifies the reply, faction and threshold. Add an independent starting membership or a reachable sponsor first. An intentional failure should terminate at an Ending. Dynamic access, available funds, witnesses and time of day still need playtesting.
 
 The [reproducible authoring session](game/addons/construction/growth_test.gd) uses the same graph, selectors, validation, history, preview and publish paths. [Instant sheet preview](results/m09b/scribe-overview.png) · [Cycle diagnostic](results/m09b/rank-cycle.png).
+
+## 10A • Items and equipment
+
+Open the Godot Construction Kit, **Locations**, reopen `vellum` or `beacon`, then **Items and equipment**. Start on a valid layout. Use **New**, choose a record kind, fill the fields and **Apply**. Select a row to edit it. Keep permanent namespaced IDs distinct from item titles. Undo and redo share the location history. Remove dependent rules before changing their prerequisites. The editor protects definition IDs and instance archetypes.
+
+1. Create an **Anatomy profile** and select the supported rigs. Assign it to each participating actor. The selector shows the actor ID and scene rig. Profiles determine which slots work together.
+2. Create **Slot** records. Reuse a body zone with different layers for underclothes and outer protection. Exclusive prevents any other layer in that zone. Pick the bone for the first occupied slot. Vellum uses torso layers 0 and 1 plus a waist slot. Beacon uses a separate exclusive head zone.
+3. Add an **Archetype**. Set grams and coins per unit, stack cap, attachment style and tint. Set cap to one for worn pieces. Add an **Occupies slot** rule per required slot. Use the first for the visible anchor. Add optional **Minimum earned stat** and **Stat bonus** rules using the stat selector.
+4. Add an **Instance** with its own ID, owner, count and condition in hundredths of a percent. Set Equipped to test the whole combination. The readout shows player grams, effective stats and derived maxima. Try equipping both copies of the top piece at once to see the conflict. Undo to return to the starting configuration.
+5. Use Character progression to define a skill before selecting it in the ordinary story Skill condition. Change the displayed name independently. In these examples the permanent Reading skill starts at one. The second equipment piece adds two, enabling Lin's threshold-three response.
+6. Close the window and walk the unpublished layout. Use **I**, arrows and **E**. Move the piece to the locker with **R** and check Lin's responses again. Exit the disposable session before publishing.
+
+The automated Kit demonstration in `gear_test.gd` fills those same fields, submits each operation, tests undo and redo, walks the draft and publishes only after success. See [release procedure](RELEASE.md) for a clean reproduction.

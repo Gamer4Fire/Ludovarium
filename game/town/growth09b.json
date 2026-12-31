@@ -1,0 +1,12 @@
+{
+  "scribe": {
+    "ink:Focus": "Focus",
+    "ink:Insight": "Insight",
+    "ink:Script": "Script"
+  },
+  "signal": {
+    "relay:cipher": "Cipher analysis",
+    "relay:clearance": "Clearance",
+    "relay:receiver": "Receiver"
+  }
+}

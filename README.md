@@ -1,10 +1,10 @@
-# Ludovarium / Milestone 09B
+# Ludovarium / Milestone 10A
 
-[Play Archive of Ash](Play.cmd) or run `Play.cmd signal` for Echo Station. Approach Bea and press Q. Use I for the character sheet and J for the journal. Open **Locations → Character progression** in the Godot Construction Kit to edit the advancement rules.
+[Play The Herald's Office](Play.cmd) or run `Play.cmd beacon` for Signal Watch. Open **I**, use the arrows and **E** to wear the first two items, then approach Lin and press **Q**. Inspect both examples in **Locations → Items and equipment**.
 
-The private Windows package is `Releases/Ludovarium-09B.zip`. The installed executable is `Current/Ludovarium.exe`. The GitHub backup excludes licensed assets, binary releases and local test receipts.
+The private Windows package is `Releases/Ludovarium-10A.zip`. The installed executable is `Current/Ludovarium.exe`. The GitHub backup excludes licensed assets, binary releases and local test receipts.
 
-[Review](REVIEW09B.md) | [Controls](PLAY09B.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
+[Review](REVIEW10A.md) | [Controls](PLAY10A.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
 
 ## Historical Milestone 07C
 

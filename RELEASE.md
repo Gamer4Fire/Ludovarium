@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-09B.zip | Current private distribution archive |
+| Releases/Ludovarium-10A.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m09b | Review evidence, including inventory, measurements and receipt hashes |
+| results/m10a | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -21,7 +21,15 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
 
-## Milestone 09B procedure
+## Milestone 10A procedure
+
+Use the private 09B procedure below with LUDO_M10A also set to 1, an empty results/m10a and LUDO_RECEIPTS pointing there. Substitute check10a.cmd and pacing10a.py. Preserve pre-existing edits, pack inputs and all user saves. Use only one editor on the project at a time.
+
+After step 2 run `python -B tools/accept10a.py studio migration adversary`. A fresh checkout without vellum and beacon demonstrates first creation. Preserve equipment-kit.txt as creation10a.txt, then rerun the studio phase to test reopening. After packaging in step 3 include `python -B tools/accept10a.py exported audit`. See [10A evidence](REVIEW10A.md).
+
+Only for an initial install over verified 09B, run `python -B tools/release10a.py rotate`. Verify both Play.cmd launchers with --verify and compare all installed bytes and both archives with the receipts. Use measure only for size capture. Never repeat an old rotation. Back up filtered source alone on the separate code-backup lineage.
+
+## Historical Milestone 09B procedure
 
 Use a disposable private checkout with the pinned Godot 4.8 host, native dependencies and the original asset files. Record workspace sizes, protected hashes and existing edits before creating the evidence folder. Set LUDO_M09B, LUDO_M09A, LUDO_M08E, LUDO_M08D, LUDO_M08C and LUDO_M08B to 1. Set LUDO_RECEIPTS to the absolute results/m09b path. Redirect output away from all archived evidence. Run compile.cmd and tools/check09b.cmd. Retain native.txt. Run Python entry points from tools with -B. Use sequential editor sessions on a given project.
 

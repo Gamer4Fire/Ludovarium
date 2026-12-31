@@ -28,6 +28,9 @@ func catalog(source):
 	kinds=[]
 	var inv=sim.inventory
 	var groups=[sim.ids,sim.places,inv.schema.skills.keys(),inv.schema.attributes.keys(),inv.seed.stacks.keys(),sim.state.get("gates",{}).keys()]
+	for name in inv.custom:
+		var group=groups[2 if inv.custom[name][1]==1 else 3]
+		if name not in group: group.append(name)
 	for k in groups.size():
 		for key in groups[k]:
 			keys.append(key)
@@ -88,6 +91,10 @@ func build(source,data):
 		if n.kind>=KINDS.size() or n.test>=TESTS.size() or n.mark>=MARKS.size() or n.effect>=EFFECTS.size(): return "Invalid enum at "+n.id
 	for n in d.nodes:
 		if sim.rules.has("journey") and n.effect!=0: return "This legacy road supports progress only"
+		if n.test in [1,2] and n.ref.contains(":"):
+			var name=sim.inventory.stat_name(n.ref)
+			if not name: return "Missing ref at "+n.id
+			n.ref=name
 		var check=ids if n.test==6 else keys
 		for k in ["source","dest","who","ref","target"]:
 			var pool=check if k=="ref" else (ids if k in ["source","dest"] else keys)
@@ -145,7 +152,7 @@ func point(key):
 
 func value(n):
 	match n.test:
-		1,2: return sim.state.rpg.actors.player.stats[n.ref]
+		1,2: return sim.inventory.effective("player")[n.ref]
 		3: return int(sim.knows(n.who,n.ref))
 		4: return sim.state.people[n.who].trust.get(n.ref,0)
 		5:

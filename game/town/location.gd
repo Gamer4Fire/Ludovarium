@@ -72,6 +72,7 @@ func library(world):
 
 func compile_document(doc,story):
 	var fields=["schema","id","ground","rows"]
+	if doc is Dictionary and doc.has("equipment"): fields.append("equipment")
 	if doc is Dictionary and doc.has("growth"): fields.append("growth")
 	if doc is Dictionary and doc.has("society"): fields.append("society")
 	if doc is Dictionary and doc.get("schema")==2: fields.append("allocation")
@@ -197,6 +198,12 @@ func compile_document(doc,story):
 			if r.at[1]>0 and r.at[1]%300==0:
 				var plane=sim.nav.layers.offset(int(r.at[1]/300))
 				if not sim.nav.layers.grounded(Vector2i(roundi(r.at[0]/50.0),roundi(r.at[2]/50.0))+plane*2): warnings.append("Check unsupported placement "+key)
+	# Declare typed stat symbols before linking graph edges. The growth compiler
+	# still validates each definition and binds its actual starting value.
+	if doc.has("growth") and doc.growth is Dictionary and doc.growth.get("rows") is Array and doc.growth.rows.size()<=128:
+		for r in doc.growth.rows:
+			if r is Array and r.size()==4 and r[0] in [0,1] and Sim.Sheets.key(r[1]):
+				sim.inventory.custom[r[1].get_slice(":",1)]=[r[1],r[0]]
 	var graph=Story.new()
 	problem=graph.prepare(sim,story)
 	if problem: return problem
@@ -234,6 +241,11 @@ func compile_document(doc,story):
 		sim.inventory.growth=preload("res://life/growth.gd").new()
 		problem=sim.inventory.growth.setup(sim,graph.rows(),doc.growth)
 		if problem: return problem
+	if doc.has("equipment"):
+		sim.inventory.equipment=preload("res://life/equipment.gd").new()
+		problem=sim.inventory.equipment.setup(sim,resolved,doc.equipment)
+		if problem: return problem
+		if sim.inventory.growth: sim.inventory.growth.gear_bonus=sim.inventory.equipment.max_bonus
 	if sim.society or sim.inventory.growth:
 		problem=preload("res://life/dependencies.gd").new().validate(graph,sim)
 		if problem: return problem
@@ -243,9 +255,23 @@ func compile_document(doc,story):
 	if sim.society:
 		for r in content.society.rows:
 			if r[0]==0: r[2]=r[1]
+	if sim.inventory.equipment:
+		for r in content.equipment.rows:
+			if r[0] in [0,2]: r[2]=r[1]
+			if r[0]==2: r[6]=0; r[7]=""
 	content.schema=1
 	for row in content.rows:
 		if row.asset in assets.entries: row["revision_hash"]=assets.entries[row.asset].hash
+	if sim.inventory.growth:
+		var previous=content.duplicate(true)
+		var labels=Story.read("res://town/growth09b.json")
+		for i in content.growth.rows.size():
+			var rule=content.growth.rows[i]
+			if rule[0] in sim.inventory.growth.DEFS:
+				if labels and doc.id in labels:
+					previous.growth.rows[i][2]=labels[doc.id].get(rule[1],rule[2])
+				rule[2]=rule[1]
+		sim.inventory.old_location=JSON.stringify(previous,"",true).sha256_text()
 	resolved.signature["location"]=JSON.stringify(content,"",true).sha256_text()
 	return ""
 

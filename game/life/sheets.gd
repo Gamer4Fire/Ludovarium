@@ -116,7 +116,7 @@ func derive(stats):
 		values[k]=value
 	return values
 
-func valid(r):
+func valid(r,fresh={},clamp_current=false):
 	if not r is Dictionary or r.get("schema")!=1 or r.get("signature")!=signature or not number(r.get("serial"),0,9007199254740000) or not number(r.get("wallet")): return false
 	for field in ["actors","supplies","stacks"]:
 		if not r.get(field) is Dictionary: return false
@@ -125,6 +125,7 @@ func valid(r):
 	for id in r.supplies:
 		var b=r.supplies[id]
 		if not b is Dictionary or b.size()!=2 or not number(b.get("food")) or not number(b.get("cash")): return false
+		if equipment and id in [equipment.GROUND,equipment.RETIRED] and (b.food!=0 or b.cash!=0): return false
 	for id in r.actors:
 		var a=r.actors[id]
 		if not a is Dictionary or a.size()!=2 or not a.get("stats") is Dictionary or not a.get("current") is Dictionary or a.stats.size()!=seed.actors[id].stats.size() or not a.stats.has_all(seed.actors[id].stats.keys()) or a.current.size()!=schema.pools.size(): return false
@@ -132,7 +133,7 @@ func valid(r):
 			if not number(v,0,1000): return false
 		var values=derive(a.stats)
 		for name in schema.pools:
-			if not number(values[name],1) or not number(a.current.get(name),0,values[name]): return false
+			if not number(values[name],1) or not number(a.current.get(name),0,1000000 if equipment else values[name]): return false
 	if growth and not growth.evaluate(r): return false
 	var totals={}
 	var used={}
@@ -140,32 +141,38 @@ func valid(r):
 	for uid in r.stacks:
 		if not uid is String or uid in definitions: return false
 		var row=r.stacks[uid]
-		if not row is Dictionary or row.size()!=3 or not row.get("item") in definitions or not row.get("bag") in bags: return false
+		if not row is Dictionary or not row.get("item") in definitions or not row.get("bag") in bags: return false
+		if equipment and row.item in equipment.items:
+			if row.size()!=5 or not number(row.get("condition"),0,10000) or not number(row.get("worn"),0,1) or (row.worn and not row.bag in equipment.assigned): return false
+			if uid in seed.stacks and seed.stacks[uid].condition!=row.condition: return false
+		elif row.size()!=3 or (equipment and row.bag in [equipment.GROUND,equipment.RETIRED]): return false
 		var d=definitions[row.item]
 		if d.has("slot") or not number(row.get("count"),1,d.limit): return false
 		if uid in seed.stacks:
 			if row.item!=seed.stacks[uid].item: return false
 		elif d.limit==1 or not uid.begins_with("split:") or not uid.substr(6).is_valid_int() or uid!="split:"+str(int(uid.substr(6))) or int(uid.substr(6))>r.serial or int(uid.substr(6))<1: return false
-		totals[row.item]=totals.get(row.item,0)+int(row.count)
+		var category=row.item+"#"+str(int(row.get("condition",0)))
+		totals[category]=totals.get(category,0)+int(row.count)
 		used[row.bag]=used.get(row.bag,0)+1
 		if used[row.bag]>bags[row.bag].get("capacity",1024): return false
 	for uid in seed.stacks:
 		var row=seed.stacks[uid]
 		if definitions[row.item].limit==1 and uid not in r.stacks: return false
-		totals[row.item]=totals.get(row.item,0)-int(row.count)
+		var category=row.item+"#"+str(int(row.get("condition",0)))
+		totals[category]=totals.get(category,0)-int(row.count)
 	for n in totals.values():
 		if n!=0: return false
-	return true
+	return equipment.validate(r,fresh,clamp_current) if equipment else true
 
 func change(id,name,delta):
 	if not id in state.rpg.actors or not number(delta,-1000000) or delta==0: return false
 	var a=state.rpg.actors[id]
 	if name in a.current:
 		var v=a.current[name]+int(delta)
-		if not number(v,0,derive(a.stats)[name]): return false
+		if not number(v,0,(equipment.views[id].maxima if equipment else derive(a.stats))[name]): return false
 		a.current[name]=v
 	elif name in a.stats:
-		if growth and id==PLAYER: return false
+		if equipment or (growth and id==PLAYER): return false
 		var v=a.stats[name]+int(delta)
 		if not number(v,0,1000): return false
 		var candidate=a.stats.duplicate()
@@ -198,6 +205,11 @@ func inspect(bag):
 		var a=state.rpg.actors[bag]
 		result.stats=a.stats.duplicate()
 		result.derived=derive(a.stats)
+		if equipment:
+			result.earned=result.stats
+			result.stats=equipment.views[bag].stats.duplicate()
+			result.derived=equipment.views[bag].maxima.duplicate()
+			result.grams=equipment.views[bag].grams
 		result.current=a.current.duplicate()
 	for role in roles:
 		result.balances[role]={"definition":roles[role],"count":balance(bag,role)}
@@ -216,6 +228,7 @@ func _authorized(actor,src,dst,n):
 # Slot names and instance IDs have separate entry points. A definition
 # only describes an item and can never select a stack for transfer.
 func transfer_balance(actor,src,dst,role,n):
+	if equipment and (src in [equipment.RETIRED,equipment.GROUND] or dst in [equipment.RETIRED,equipment.GROUND]): return false
 	if not role is String or not role in roles or not _authorized(actor,src,dst,n): return false
 	if regional:
 		return storage.is_valid() and storage.call(state,actor,src,dst,role,int(n))
@@ -223,14 +236,21 @@ func transfer_balance(actor,src,dst,role,n):
 
 func transfer(actor,src,dst,uid,n):
 	if not uid is String or uid in reserved or uid in definitions or not _authorized(actor,src,dst,n): return false
+	if equipment:
+		if src==equipment.RETIRED or dst==equipment.RETIRED: return false
+		if equipment.GROUND in [src,dst] and state.rpg.stacks.get(uid,{}).get("item") not in equipment.items: return false
+	return _move(src,dst,uid,n)
+
+func _move(src,dst,uid,n,sale=0):
 	if regional and (src in managed_slots or dst in managed_slots): return false
 	var r=state.rpg.duplicate(true)
 	var row=r.stacks.get(uid)
 	if not row or row.bag!=src or n>row.count: return false
+	if row.has("worn"): row.worn=0
 	var left=int(n)
 	var limit=definitions[row.item].limit
 	for other in r.stacks.values():
-		if other.bag!=dst or other.item!=row.item: continue
+		if other.bag!=dst or other.item!=row.item or other.get("condition")!=row.get("condition"):  continue
 		var amount=mini(left,limit-other.count)
 		other.count+=amount
 		left-=amount
@@ -241,11 +261,51 @@ func transfer(actor,src,dst,uid,n):
 		if row.count:
 			r.serial+=1
 			uid="split:"+str(r.serial)
-		r.stacks[uid]={"item":row.item,"bag":dst,"count":left}
-	if not valid(r): return false
-	state.rpg=r
+		r.stacks[uid]=row.duplicate()
+		r.stacks[uid].bag=dst
+		r.stacks[uid].count=left
+	var funds=[]
+	if sale:
+		funds=postings.posting(balance(dst,"cash"),r.wallet,sale,false)
+		if not funds: return false
+		r.wallet=funds[1]
+	if not commit_items(r): return false
+	if sale: state.people[dst].cash=funds[0]
 	touch(src,dst)
 	return true
+
+func commit_items(r):
+	var fresh={}
+	if not valid(r,fresh,true): return false
+	state.rpg=r
+	if equipment: equipment.bind(fresh)
+	return true
+
+func wear(actor,uid,on,replace=""):
+	if not equipment or actor not in equipment.assigned or not on is bool or not uid is String or not replace is String: return false
+	var r=state.rpg.duplicate(true)
+	var row=r.stacks.get(uid)
+	if not row or row.bag!=actor or not row.has("worn") or row.worn==int(on): return false
+	if replace:
+		var old=r.stacks.get(replace)
+		if not on or not old or old.bag!=actor or not old.get("worn",0): return false
+		old.worn=0
+	row.worn=int(on)
+	return commit_items(r)
+
+func dispose(uid,mode,buyer=""):
+	if not equipment or not uid is String or uid in reserved: return false
+	var row=state.rpg.stacks.get(uid)
+	if not row or row.bag!=PLAYER or row.item not in equipment.items: return false
+	match mode:
+		"drop": return transfer(PLAYER,PLAYER,equipment.GROUND,uid,row.count)
+		"retire": return _move(PLAYER,equipment.RETIRED,uid,row.count)
+		"sell":
+			if buyer not in state.people or not _authorized(PLAYER,PLAYER,buyer,row.count): return false
+			var price=equipment.items[row.item].price*row.count
+			if price<1 or price>1000000 or balance(buyer,"cash")<price or state.rpg.wallet>1000000-price: return false
+			return _move(PLAYER,buyer,uid,row.count,price)
+	return false
 
 func touch(src,dst):
 	for id in [src,dst]:
@@ -254,6 +314,22 @@ func touch(src,dst):
 
 # Called by the simulation only after lease, access and interaction checks.
 var growth
+var equipment
+var old_location=""
+var custom={}
+
+func stat_key(name):
+	return custom.get(name,["sheet:"+name,0])[0]
+
+func stat_name(key):
+	if not key.contains(":"): return key
+	var name=key.get_slice(":",1)
+	return name if stat_key(name)==key else ""
+
+func effective(id):
+	var a=state.rpg.actors[id]
+	return equipment.views[id].stats if equipment else a.stats
+
 var policy
 func settle(actor,target,food,cash):
 	if policy and actor==PLAYER and (target in policy.properties or not policy.allowed(target)): return false
