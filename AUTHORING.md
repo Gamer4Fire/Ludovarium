@@ -158,3 +158,23 @@ Start with a valid Location and a dialogue graph. Place the residents, an owned 
 ### Position recovery
 
 F9 preserves valid saved heights. If a save is stranded, select its slot outside dialogue and press **Shift+F10** to try compatible generations newest first at the Location spawn. F10 alone tries original positions. Neither command writes a bank. Verify inventory and journal, select a different slot with 1, 2 or 3 and press F5. Retain the original files for investigation. Incompatible content, checksums and invalid simulation data still require the original packs or a valid generation.
+
+## 09B • Character progression
+
+Open **Locations** and select **scribe** (Archive of Ash) or **signal** (Echo Station). Click **Open**, then **Character progression**. The list pairs labels with permanent IDs. The footer shows the actual starting character with current and maximum resources. Use **New** or select a row, choose references, set the bounded integer and click **Apply**. The footer updates after validation. **Remove rule** removes a selected non-definition. **Undo** and **Redo** use the same history as the Location. Close the panel before playing the unpublished draft. The player uses I for the character sheet and J for the journal. See [controls](PLAY09B.txt).
+
+### Make a ruleset
+
+1. Start with a valid Location and story. Create repeatable Chat topics for player activities, paid training or perk purchases. Use a one-time Reply or Visit for XP. Link the reply to a real quest stage, and leave its base effect at Progress. Existing Pay coins replies can supply training funds. Each lesson pays the resident who offers it.
+2. Reuse sheet values such as **Lore [sheet:Lore]** or add an **Attribute** or **Skill** with a permanent key, display name and initial value. The suffix is the field on the existing sheet and must be unique. The sheet namespace is reserved. Plan the key before publishing. An existing definition cannot be renamed by changing its ID.
+3. Define a **Resource pool** or **Derived value** with a base, then add one **Derived term** per input. A term adds the input times a signed integer. For Archive of Ash, Focus starts at 4 plus twice Insight plus Script. Define **Stat cap** before training. **Practice** selects a chat and the number of uses for one skill point. **Training** selects a separate chat and the coins paid per skill point. **Resource cost** adds a pool debit to a chosen activity. A refused purchase spends nothing.
+4. For XP, add one **Level curve** with the XP per level, then **Level cap** and **Points per level**. Defaults are level 10 and one point per level. Add **XP reward** to a dedicated one-time progress action. Leave the curve out to disable XP. The absence of practice rows disables practice independently.
+5. Add **Perk** definitions with costs, **Perk bonus** entries for stat increases and **Learn perk** chats. Requirements on a perk apply to its purchase. For a perk prerequisite select the perk and set the threshold to 1. Link providers before adding dependent checks. Each click must leave a valid document. When a new gate would make a required step impossible, the previous document stays intact.
+6. **Requirement** can also select a quest action or chat. Multiple rows combine. For example, the dispatch requires both Cipher analysis and Lore 5. The base story graph's skill and attribute conditions still work. The progression selector also exposes Location-defined stats. No unrestricted script expressions are accepted.
+7. Use the walkable draft to verify both denied and newly available choices. Publish only after checking the journal and I sheet. Changes to the progression table require a separate save slot or an explicit migration. Ordinary games can leave the panel empty.
+
+### Diagnosing blocked quests
+
+In guildhall, adding **Reply requires rank** to **Sign the guild roll** for Weavers 1 would require an affiliation before the only grant. The panel identifies the reply, faction and threshold. Add an independent starting membership or a reachable sponsor first. An intentional failure should terminate at an Ending. Dynamic access, available funds, witnesses and time of day still need playtesting.
+
+The [reproducible authoring session](game/addons/construction/growth_test.gd) uses the same graph, selectors, validation, history, preview and publish paths. [Instant sheet preview](results/m09b/scribe-overview.png) · [Cycle diagnostic](results/m09b/rank-cycle.png).

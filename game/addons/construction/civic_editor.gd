@@ -19,6 +19,11 @@ func setup(host):
 	title="Factions  /  membership, access and evidence"
 	size=Vector2i(840,590)
 	close_requested.connect(hide)
+	var backdrop=ColorRect.new()
+	backdrop.color=Color("202833")
+	backdrop.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel=VBoxContainer.new()
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT,Control.PRESET_MODE_MINSIZE,14)
@@ -33,8 +38,8 @@ func setup(host):
 	title_edit.max_length=48
 	identity.text_changed.connect(func(text):
 		var clean=""
-		for c in text.to_lower():
-			if c in "abcdefghijklmnopqrstuvwxyz0123456789_:" and (c!=":" or not ":" in clean): clean+=c
+		for c in text:
+			if c.to_lower() in "abcdefghijklmnopqrstuvwxyz0123456789_:" and (c!=":" or not ":" in clean): clean+=c
 		if clean!=text: identity.text=clean; identity.caret_column=clean.length())
 	for control in [identity,title_edit,left,right]:
 		line.add_child(control)

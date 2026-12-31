@@ -1,0 +1,747 @@
+{
+  "design": {
+    "allocation": {
+      "high": 17,
+      "retired": {}
+    },
+    "ground": "495763",
+    "growth": {
+      "rows": [
+        [
+          4,
+          "relay:clearance",
+          "Clearance",
+          100
+        ],
+        [
+          5,
+          "relay:clearance",
+          "relay:clearance",
+          4
+        ],
+        [
+          6,
+          "relay:clearance",
+          "relay:clearance",
+          1
+        ],
+        [
+          7,
+          "signal:contract",
+          "relay:clearance",
+          300
+        ],
+        [
+          8,
+          "relay:receiver",
+          "Receiver",
+          1
+        ],
+        [
+          8,
+          "relay:cipher",
+          "Cipher analysis",
+          2
+        ],
+        [
+          10,
+          "relay:receiver",
+          "relay:clearance",
+          2
+        ],
+        [
+          10,
+          "relay:cipher",
+          "relay:receiver",
+          1
+        ],
+        [
+          9,
+          "relay:receiver",
+          "sheet:Lore",
+          1
+        ],
+        [
+          9,
+          "relay:cipher",
+          "sheet:Lore",
+          1
+        ],
+        [
+          15,
+          "signal:first",
+          "relay:receiver",
+          1
+        ],
+        [
+          15,
+          "signal:second",
+          "relay:cipher",
+          1
+        ],
+        [
+          10,
+          "signal:exam",
+          "relay:cipher",
+          1
+        ],
+        [
+          10,
+          "signal:exam",
+          "sheet:Lore",
+          5
+        ]
+      ],
+      "version": 1
+    },
+    "id": "signal",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          6000,
+          0,
+          800
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          1300,
+          0,
+          600
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          700,
+          0,
+          600
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          5400,
+          0,
+          1200
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          5900,
+          0,
+          1000
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          5200,
+          0,
+          1000
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          6300,
+          0,
+          1600
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          5400,
+          0,
+          1000
+        ],
+        "id": "harbor:signal_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5000,
+          0,
+          500
+        ],
+        "id": "harbor:signal_2",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4810,
+          0,
+          530
+        ],
+        "id": "harbor:signal_3",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5000,
+          325,
+          700
+        ],
+        "id": "harbor:signal_4",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5400,
+          0,
+          500
+        ],
+        "id": "harbor:signal_5",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          5210,
+          0,
+          530
+        ],
+        "id": "harbor:signal_6",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5400,
+          325,
+          700
+        ],
+        "id": "harbor:signal_7",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5800,
+          0,
+          500
+        ],
+        "id": "harbor:signal_8",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          5610,
+          0,
+          530
+        ],
+        "id": "harbor:signal_9",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5800,
+          325,
+          700
+        ],
+        "id": "harbor:signal_10",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          6200,
+          0,
+          500
+        ],
+        "id": "harbor:signal_11",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          6010,
+          0,
+          530
+        ],
+        "id": "harbor:signal_12",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          6200,
+          325,
+          700
+        ],
+        "id": "harbor:signal_13",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          5000,
+          0,
+          1300
+        ],
+        "id": "harbor:signal_14",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          5700,
+          0,
+          1300
+        ],
+        "id": "harbor:signal_15",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          6300,
+          0,
+          1300
+        ],
+        "id": "harbor:signal_16",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:taxi",
+        "at": [
+          4700,
+          0,
+          1200
+        ],
+        "id": "harbor:signal_17",
+        "label": "Taxi",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      }
+    ],
+    "schema": 2
+  },
+  "story": {
+    "id": "signal:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "signal:outside",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Outside",
+        "who": "",
+        "x": 20,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "signal:member",
+        "kind": 1,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Member",
+        "who": "",
+        "x": 560,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "signal:trusted",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Trusted",
+        "who": "",
+        "x": 1100,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "300 XP. Pick two specializations.",
+        "dest": "signal:member",
+        "effect": 0,
+        "id": "signal:contract",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "signal:outside",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Report the emergency frequency",
+        "who": "harbor:bea",
+        "x": 285,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "The relay is online. You have my clearance.",
+        "dest": "signal:trusted",
+        "effect": 0,
+        "id": "signal:exam",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "signal:member",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Decode the lost dispatch",
+        "who": "harbor:bea",
+        "x": 825,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "Your receiver picks up the weak signal.",
+        "dest": "",
+        "effect": 0,
+        "id": "signal:first",
+        "kind": 6,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Buy receiver training (1 point)",
+        "who": "harbor:bea",
+        "x": 285,
+        "y": 380
+      },
+      {
+        "amount": 0,
+        "body": "You can now decode the dispatch.",
+        "dest": "",
+        "effect": 0,
+        "id": "signal:second",
+        "kind": 6,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Buy cipher analysis (2 points)",
+        "who": "harbor:bea",
+        "x": 825,
+        "y": 380
+      }
+    ],
+    "schema": 1,
+    "title": "Echo Station",
+    "world": "harbor"
+  }
+}

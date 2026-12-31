@@ -1,0 +1,27 @@
+LUDOVARIUM 09B  |  PRIVATE WINDOWS REVIEW
+
+Extract the entire package and keep the notices. Play.cmd starts
+Archive of Ash. Play.cmd signal starts Echo Station. The bare
+Ludovarium.exe opens Alderwick. Older locations include Play.cmd
+guildhall, outpost, kettle and relay.
+
+Move with WASD and turn with the mouse. Hold Shift to run. Approach
+Bea beside the market about five metres east of spawn. Q starts a
+conversation. Use the number displayed next to a response. Numbers
+change when eligibility changes. Q closes the conversation.
+
+Archive of Ash
+Deliver the letter for two coins. Copy a glyph twice, spending one
+Focus per copy. Take a lesson for two coins. At Script 3 you can
+translate the sealed manuscript. I shows the same sheet used by
+dialogue. Current Focus stays spent as its maximum rises.
+
+Echo Station
+Report the emergency frequency for 300 XP. Buy receiver training for
+one point and cipher analysis for two. At Lore 5 with the cipher perk
+you can decode the lost dispatch. J opens the journal.
+
+F5 saves and F9 loads. Outside conversation, 1/2/3 select the slot.
+F10 attempts read-only recovery. Shift+F10 in a Location explicitly
+recovers at spawn. Save to another slot after recovery.
+Esc releases the mouse, then exits. Private review only.

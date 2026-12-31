@@ -166,16 +166,23 @@ func attempt(id,where,apply=false):
 	var n=rows()[i]
 	if n.kind<4: return WHY[1]
 	if sim.society and not sim.society.allowed(n.id): return "Faction requirement"
+	var inv=sim.inventory
+	var use=inv.growth and id in inv.growth.subjects
+	if use and not inv.growth._perform(inv,n,false): return "Advancement requirement or cost"
 	var observed=value(n)
 	var distance=ceili(minf(999999,where.distance_to(point(n.who))*100))
 	var funds=sim.state.people[n.who].cash if n.kind==4 else 0
 	var handler=post
 	if sim.society and id in sim.society.subjects:
 		handler=func(_effect,_target,_amount):return sim.society.reply(id)
+	if use and n.kind!=6 and n.effect==0 and not (sim.society and id in sim.society.subjects):
+		handler=func(_effect,_target,_amount):return inv.growth._perform(inv,n,true)
 	var result=core.attempt([i,observed,distance,funds,1],sim.state.tick,handler if apply else Callable())
 	if result==5:
 		return TESTS[n.test]+" "+n.ref+"   "+str(observed)+" / "+str(n.threshold)
-	if result==0 and apply: note=n.body
+	if result==0 and apply:
+		if use and n.kind==6 and not inv.growth._perform(inv,n,true): return WHY[8]
+		note=n.body
 	return WHY[result]
 
 func trigger(where):
@@ -184,7 +191,7 @@ func trigger(where):
 	return null
 
 func choices(speaker):
-	return rows().filter(func(n): return n.kind in [4,6] and active(n) and n.who==speaker and not done(n.id) and (not sim.society or sim.society.allowed(n.id)) and (draft.schema==1 or attempt(n.id,point(speaker))=="Ready"))
+	return rows().filter(func(n): return n.kind in [4,6] and active(n) and n.who==speaker and not done(n.id) and (not sim.society or sim.society.allowed(n.id)) and (draft.schema==1 and not sim.inventory.growth or attempt(n.id,point(speaker))=="Ready"))
 
 func journal(display=Callable()):
 	var text=""
@@ -201,6 +208,7 @@ func journal(display=Callable()):
 	for e in core.journal():
 		var n=rows()[e[0]]
 		text+="\n"+(display.call(n.who) if display.is_valid() else n.who)+"   /   "+n.title+"\n"+n.body
+	if sim.inventory.growth: text+="\n\n"+sim.inventory.growth.describe(sim.state.rpg)
 	return text+(sim.society.describe() if sim.society else "")
 
 func snapshot():

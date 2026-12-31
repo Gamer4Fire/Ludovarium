@@ -215,6 +215,7 @@ func restore(data,validate_only=false):
 	if not valid_region(data,data.tick): return false
 	if nav and not region and not nav.valid_state(data): return false
 	if data.player_food>1000000: return false
+	if inventory.growth and not data.has("rpg"): return false
 	if data.has("rpg") and not inventory.valid(data.rpg): return false
 	var replay={}
 	if society:

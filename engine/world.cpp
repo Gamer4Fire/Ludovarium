@@ -41,12 +41,14 @@ public:
 #include "network_bridge.hpp"
 #include "story_bridge.hpp"
 #include "civic_bridge.hpp"
+#include "growth_bridge.hpp"
 static void init(ModuleInitializationLevel level) {
     if(level==MODULE_INITIALIZATION_LEVEL_SCENE) {
         GDREGISTER_CLASS(JourneyWorld);
         GDREGISTER_CLASS(RoadNetwork);
         GDREGISTER_CLASS(StoryGraph);
         GDREGISTER_CLASS(CivicRules);
+        GDREGISTER_CLASS(GrowthRules);
         GDREGISTER_CLASS(WorldLedger);
         GDREGISTER_CLASS(WorldIndex);
         GDREGISTER_CLASS(LifePlanner);

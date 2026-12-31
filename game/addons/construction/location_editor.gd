@@ -40,6 +40,7 @@ func say(msg,bad=false):
 func button(parent,title,method):
 	buttons[title]=kit.button(parent,title,method)
 
+var growth=preload("res://addons/construction/growth_editor.gd").new()
 var civic=preload("res://addons/construction/civic_editor.gd").new()
 var storey=OptionButton.new()
 var cutaway=CheckButton.new()
@@ -67,6 +68,9 @@ func setup(host):
 	assets_panel.setup(self)
 	button(row,"Library",func(): commands.invoke("Asset library"))
 	button(row,"Stories",ui.show_editor)
+	add_child(growth)
+	growth.setup(self)
+	button(view,"Character progression",growth.open)
 	add_child(civic)
 	civic.setup(self)
 	button(view,"Factions and reputation",civic.open)
@@ -273,6 +277,8 @@ func begin(id,graph):
 	guide=null
 	commands.pinned=false
 	lib=next
+	growth.rows=[]
+	growth.hide()
 	civic.rows=[]
 	civic.hide()
 	storey.select(0)
@@ -316,6 +322,7 @@ func reopen():
 	if error: return say(error,true)
 	if not begin(slug.text,bundle.story): return false
 	allocation=check.allocation
+	growth.rows=Location.Sim.integers(bundle.design.get("growth",{}).get("rows",[]))
 	civic.rows=Location.Sim.integers(bundle.design.get("society",{}).get("rows",[]))
 	ui.begin(bundle.story.world,bundle.story.id.get_slice(":",0))
 	ui.draft=Location.Sim.integers(bundle.story)
@@ -486,6 +493,7 @@ func document():
 		elif not n.has_meta("guide"):
 			return {}
 	var design={"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
+	if growth.rows: design.growth={"version":1,"rows":growth.rows.duplicate(true)}
 	if civic.rows: design.society={"version":1,"rows":civic.rows.duplicate(true)}
 	return design
 

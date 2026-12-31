@@ -1,6 +1,14 @@
-# Ludovarium / Milestone 07C
+# Ludovarium / Milestone 09B
 
-[Play Bellford](Play.cmd) or extract the complete private archive, `Releases/Ludovarium-07C.zip`. The installed executable is `Current/Ludovarium.exe`. Try `Current\Ludovarium.exe -- world=uplands` for the second calendar. Use Tab for schedules and G beside a resident to buy a spare meal.
+[Play Archive of Ash](Play.cmd) or run `Play.cmd signal` for Echo Station. Approach Bea and press Q. Use I for the character sheet and J for the journal. Open **Locations → Character progression** in the Godot Construction Kit to edit the advancement rules.
+
+The private Windows package is `Releases/Ludovarium-09B.zip`. The installed executable is `Current/Ludovarium.exe`. The GitHub backup excludes licensed assets, binary releases and local test receipts.
+
+[Review](REVIEW09B.md) | [Controls](PLAY09B.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
+
+## Historical Milestone 07C
+
+For Bellford, extract the complete historical private archive, `Archive/Ludovarium-07C.zip`. The installed executable is `Current/Ludovarium.exe`. Try `Current\Ludovarium.exe -- world=uplands` for the second calendar. Use Tab for schedules and G beside a resident to buy a spare meal.
 
 In Godot choose **ConstructionKit → Network → + Work**. The [authoring guide](AUTHORING.md#07c-recurring-work) covers residential and workplace assignments, finite purses, shift windows and preview.
 

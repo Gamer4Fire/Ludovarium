@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-09A.zip | Current private distribution archive |
+| Releases/Ludovarium-09B.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m09a | Review evidence, including inventory, measurements and receipt hashes |
+| results/m09b | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -21,7 +21,16 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
 
-## Milestone 09A procedure
+## Milestone 09B procedure
+
+Use a disposable private checkout with the pinned Godot 4.8 host, native dependencies and the original asset files. Record workspace sizes, protected hashes and existing edits before creating the evidence folder. Set LUDO_M09B, LUDO_M09A, LUDO_M08E, LUDO_M08D, LUDO_M08C and LUDO_M08B to 1. Set LUDO_RECEIPTS to the absolute results/m09b path. Redirect output away from all archived evidence. Run compile.cmd and tools/check09b.cmd. Retain native.txt. Run Python entry points from tools with -B. Use sequential editor sessions on a given project.
+
+1. Run accept08d.py for the inherited suite, including the Kit apple revision exercise. Run import08e.py in its disposable fixture with output saved as import.txt. Run accept08e.py migration studio and accept09a.py migration studio adversary.
+2. Run accept09b.py migration studio adversary. A copy without scribe and signal exercises fresh generation and publication. Retain that initial growth-kit.txt as creation09b.txt. A second run opens the published examples, tests the rank diagnostic, captures temporary variants and undoes those edits before preview. Always run studio before adversary so the temporary Kit-authored variants are available.
+3. Run accept09a.py package once for the guarded candidate, then accept09b.py exported audit, accept09a.py exported audit and pacing09b.py. Inspect the diagnostics and raw timing windows. The progression audit compares the separate draft, exported and restored player outcomes.
+4. Only for the verified 09A to 09B transition run release09b.py rotate once. Confirm both Play.cmd --verify entry points outside the harness. Verify the retained 09A ZIP against its original manifest, and the installed files and 09B ZIP against the new manifest. Run release09b.py measure under the original permissions before staging. Keep both editor edits outside the commit. Publish only the filtered code-backup tree to GitHub. See [review](REVIEW09B.md).
+
+## Historical Milestone 09A procedure
 
 In an isolated private project record the pre-work boundary, edits and hashes. Use the pinned 4.8 editor and native build dependencies. Set LUDO_M09A=1, LUDO_M08E=1, LUDO_M08D=1, LUDO_M08C=1 and LUDO_M08B=1. Set LUDO_RECEIPTS to the absolute results/m09a path. Use a new evidence directory. Run compile.cmd and tools/check09a.cmd and retain the native transcript as native.txt. Run these Python entry points with -B, one editor at a time.
 

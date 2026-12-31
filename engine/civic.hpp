@@ -97,8 +97,8 @@ class Community {
             if(!is(a,Type::reply)||b!=0||!eligible(a)||!choices.insert(a).second) return false;
             for(const auto& r:rules) if(r.a==a){
                 if(r.rule==Rule::promote){
-                    if(conflict(0,r.b)||rank(0,r.b)>=r.value) return false;
-                    members[{0,r.b}]=r.value;
+                    if(conflict(0,r.b)) return false;
+                    members[{0,r.b}]=std::max(rank(0,r.b),r.value);
                 }
                 if(r.rule==Rule::credit){
                     auto& g=groups.at(r.b);

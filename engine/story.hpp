@@ -101,7 +101,11 @@ class Machine {
     }
 public:
     const auto& issues() const {return diagnostic;}
+    using State=std::array<bool,256>;
     Id configure(const World& w){
+        return validate(w,[](const State&,State&){return true;});
+    }
+    template<class Gate> Id validate(const World& w,Gate gate){
         diagnostic.clear();
         if(w.refs.size()>4096 || w.graph.empty() || w.graph.size()>128) return -1;
         for(auto r:w.refs) if(r<Resource::person || r>Resource::gate) return -1;
@@ -136,7 +140,6 @@ public:
         }
         // Every non-chat transition consumes a fresh bit. A trapped history therefore has a terminal witness.
         // Keep branch histories separate, including through reconvergence.
-        using State=std::array<bool,256>;
         State start{},reached{};
         for(auto root:roots) start[root]=true;
         std::vector<State> pending{start};
@@ -148,17 +151,18 @@ public:
             if(!expanded.insert(state).second) continue;
             if(expanded.size()>4096) return -5;
             bool exits=false;
-            State locked{};
+            State locked{},blocked{};
+            if(!gate(state,blocked)) return -5;
             for(Id i=0;i<size;++i){
                 if(state[i]) reached[i]=true;
                 const auto& n=w.graph[i];
                 if(n.mark==Mark::required && !state[128+i]) locked[n.from]=true;
-                if(n.kind==Kind::chat && (n.test!=Test::completed || state[128+n.ref])) reached[i]=true;
+                if(!blocked[i] && n.kind==Kind::chat && (n.test!=Test::completed || state[128+n.ref])) reached[i]=true;
             }
             for(Id i=0;i<size;++i){
                 if(++work>2000000) return -5;
                 const auto& n=w.graph[i];
-                if(!n.action() || !state[n.from] || (locked[n.from] && n.mark==Mark::step) ||
+                if(blocked[i] || !n.action() || !state[n.from] || (locked[n.from] && n.mark==Mark::step) ||
                    state[128+i] || (n.test==Test::completed && !state[128+n.ref])) continue;
                 reached[i]=true;
                 exits=true;
@@ -183,6 +187,12 @@ public:
         if(!trap.empty()){diagnostic=std::move(trap);return -6;}
         spec=w; current=std::move(roots); entries.clear();
         return 0;
+    }
+    template<class Gate> Id audit(Gate gate){
+        Machine probe;
+        auto code=probe.validate(spec,gate);
+        diagnostic=probe.issues();
+        return code;
     }
     Id stage() const {return current.empty()?none:current.front();}
     const auto& stages() const {return current;}

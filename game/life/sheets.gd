@@ -133,6 +133,7 @@ func valid(r):
 		var values=derive(a.stats)
 		for name in schema.pools:
 			if not number(values[name],1) or not number(a.current.get(name),0,values[name]): return false
+	if growth and not growth.evaluate(r): return false
 	var totals={}
 	var used={}
 	if r.stacks.size()>1024: return false
@@ -164,6 +165,7 @@ func change(id,name,delta):
 		if not number(v,0,derive(a.stats)[name]): return false
 		a.current[name]=v
 	elif name in a.stats:
+		if growth and id==PLAYER: return false
 		var v=a.stats[name]+int(delta)
 		if not number(v,0,1000): return false
 		var candidate=a.stats.duplicate()
@@ -251,6 +253,7 @@ func touch(src,dst):
 		elif id in state.sites: state.sites[id].rev+=1
 
 # Called by the simulation only after lease, access and interaction checks.
+var growth
 var policy
 func settle(actor,target,food,cash):
 	if policy and actor==PLAYER and (target in policy.properties or not policy.allowed(target)): return false

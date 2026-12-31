@@ -28,6 +28,7 @@ protected:
         ClassDB::bind_method(D_METHOD("journal"),&StoryGraph::journal);
         ClassDB::bind_method(D_METHOD("resume","entries","tick"),&StoryGraph::resume);
         ClassDB::bind_method(D_METHOD("stages"),&StoryGraph::stages);
+        ClassDB::bind_method(D_METHOD("audit","gate"),&StoryGraph::audit);
         ClassDB::bind_method(D_METHOD("issues"),&StoryGraph::issues);
         ClassDB::bind_method(D_METHOD("stage"),&StoryGraph::stage);
         ClassDB::bind_method(D_METHOD("preview","index"),&StoryGraph::preview);
@@ -49,6 +50,26 @@ public:
                 v[5],v[6],static_cast<story::Mark>(v[7]),static_cast<story::Effect>(v[8]),v[9],v[10],v[11],v.size()==13?v[12]:0});
         }
         return core.configure(spec);
+    }
+    int64_t audit(const Callable& gate){
+        if(busy || !gate.is_valid()) return -1;
+        busy=true;
+        const auto result=core.audit([&gate](const story::Machine::State& state,story::Machine::State& blocked){
+            Array consumed;
+            for(int i=0;i<128;++i) if(state[128+i]) consumed.append(i);
+            const Variant answer=gate.call(consumed);
+            if(answer.get_type()!=Variant::ARRAY) return false;
+            const Array rows=answer;
+            std::vector<story::Id> indices;
+            if(rows.size()>128 || !decode(rows,indices)) return false;
+            for(auto i:indices){
+                if(i<0 || i>=128) return false;
+                blocked[i]=true;
+            }
+            return true;
+        });
+        busy=false;
+        return result;
     }
     Array stages() const {Array out;for(auto i:core.stages()) out.push_back(i);return out;}
     Array issues() const {Array out;for(auto i:core.issues()) out.push_back(i);return out;}

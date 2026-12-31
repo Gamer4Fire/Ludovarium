@@ -72,6 +72,7 @@ func library(world):
 
 func compile_document(doc,story):
 	var fields=["schema","id","ground","rows"]
+	if doc is Dictionary and doc.has("growth"): fields.append("growth")
 	if doc is Dictionary and doc.has("society"): fields.append("society")
 	if doc is Dictionary and doc.get("schema")==2: fields.append("allocation")
 	if not Story.shape(doc,fields) or (doc.schema!=1 and doc.schema!=2) or not doc.id is String or not doc.id.is_valid_identifier() or doc.id.length()>32 or not doc.rows is Array or doc.rows.size()>256 or not Sim.discrete(doc): return "Invalid location header or too many objects"
@@ -229,6 +230,13 @@ func compile_document(doc,story):
 		var issue=sim.society.setup(sim,graph.rows(),doc.society)
 		sim.inventory.policy=sim.society
 		if issue: return issue
+	if doc.has("growth"):
+		sim.inventory.growth=preload("res://life/growth.gd").new()
+		problem=sim.inventory.growth.setup(sim,graph.rows(),doc.growth)
+		if problem: return problem
+	if sim.society or sim.inventory.growth:
+		problem=preload("res://life/dependencies.gd").new().validate(graph,sim)
+		if problem: return problem
 	resolved.config.save+="_"+doc.id
 	var content=doc.duplicate(true)
 	content.erase("allocation")

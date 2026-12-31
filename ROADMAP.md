@@ -1,6 +1,6 @@
 # Ludovarium capability roadmap
 
-## 09A review and next milestone
+## Historical 09A review and next milestone
 
 Locations now include optional factions, authored access and witness rules, directed relations, separate standings and story effects. See [09A review](REVIEW09A.md). Character progression is next after review, with reusable advancement rules, gated choices, transactional costs and migration across both RPG rulesets. Combat, crafting, terrain generation and the full Mod Manager stay separate.
 
@@ -140,3 +140,13 @@ These are future design and evaluation targets. Ordinary authored games must be 
 * **Terrain authoring.** Support bounded height tiles, seam-safe brushes, undoable changes, material painting, slope constraints, and collision rebuilds restricted to changed tiles. Measure 780M memory and streaming budgets independently.
 * **General navigation.** Compare tiled navigation meshes and deterministic sparse portal graphs against the existing grid. Require clearance for varied agent radii, dynamic obstacle invalidation, unloaded continuity, inspection and profiling. Keep the simpler grid available.
 * **Asset extensions.** Evaluate convex assemblies, multiple collision profiles, explicit attachment sockets, per-surface material overrides, animation retargeting, dependency-aware asset storage and revision branching. Treat richer materials and destruction as later optional tracks.
+
+## 09B review • character growth
+
+The prototype now covers training, repeated skill use, XP thresholds, point purchases, additive perks, resource costs and quest checks in authored Locations. The next implementation scope requires independent review. Keep equipment, combat, crafting, large terrain and the full Mod Manager as separate capabilities.
+
+**Social history follow-up.** Introduce a versioned native checkpoint per jurisdiction before the current 256-event limit. Store the covered sequence number, clock and content signature, directed standings, memberships and ranks, once-only grants, suppressed duplicates and a digest binding the associated quest and inventory checkpoints. Preserve each unresolved incident by permanent ID with source, actor, original observer, eligible recipients, disclosure state and knowledge. Preserve the facts required by live dialogue and protected objectives even when human-readable transcripts are archived. Use a monotonically increasing ID across checkpoints. Migrate existing offsets once and never reuse them.
+
+Compact on a private candidate, verify the reconstructed state against full replay, publish to the inactive bank and then reclaim covered entries. Pin unresolved facts in indexed pages with explicit storage budgets and backpressure. A page must remain recoverable as long as either bank references it. Test repeated checkpoints beyond 256 events, restart mid-write, interrupted page publication, late reports, duplicate suppression and content upgrades. This is future work. Progression already uses bounded counters independent of that log.
+
+**World coordinates.** Keep the offline World Builder's permanent world-space address (region, cell, layer, local offset) distinct from a translated Godot physics position. Resolve local collision and save clearance in the active frame. Rebase as the player moves between regions. A local scene's height envelope places no universal altitude ceiling on authored or generated worlds. Test equal physical offsets in different vertical regions and rebasing across both signs when the large-world format is implemented.

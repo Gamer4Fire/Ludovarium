@@ -193,6 +193,7 @@ func summary():
 			var prefix=str(actor.current[name])+"/" if name in actor.current else ""
 			fields.append(name+"  "+prefix+str(v))
 		lines.append(group.capitalize()+"     "+ "     ".join(fields))
+	if inv.growth: lines.append(inv.growth.describe(sim.state.rpg,true))
 	for bag in ["player",locker()]:
 		if not bag: continue
 		lines.append("")

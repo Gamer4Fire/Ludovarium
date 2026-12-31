@@ -22,7 +22,9 @@ func exercise(id):
 		if r[0]==2 and r[1]==group: r[3]=-100
 	conflict.society.rows.append([1,"player",rival,1])
 	var blocked=Location.new()
-	expect(not blocked.compile_document(conflict,doc.story),"rival member")
+	var issue=blocked.compile_document(conflict,doc.story)
+	expect("membership conflict" in issue,"rival member blocked at publication")
+	# Isolated invalid candidate retained only to exercise the native runtime backstop.
 	var check=Story.new()
 	expect(not check.prepare(blocked.sim,doc.story),"rival prepare")
 	var before=blocked.sim.digest()
