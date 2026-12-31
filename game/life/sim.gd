@@ -217,7 +217,7 @@ func restore(data,validate_only=false):
 	if data.player_food>1000000: return false
 	if (inventory.growth or inventory.equipment) and not data.has("rpg"): return false
 	var fresh={}
-	if data.has("rpg") and not inventory.valid(data.rpg,fresh): return false
+	if data.has("rpg") and not inventory.valid(data.rpg,fresh,false,data.tick): return false
 	var replay={}
 	if society:
 		replay=society.review(data.get("civic"),data.tick)
@@ -564,6 +564,10 @@ func reassess(id):
 			return
 
 func tick(step=1):
+	if inventory.effects and inventory.equipment.views.player.due==state.tick+step:
+		if not inventory.effects.transact(inventory,state.tick+step,[3,0,0,0,0]):
+			push_error("Invalid effect deadline")
+			return
 	state.tick+=step
 	var now=state.tick
 	var boundary=nav and now%Navigation.STEP==0
@@ -599,6 +603,7 @@ func advance(n,resident=true):
 	while n>0:
 		var period=30 if resident else 300
 		var step=period-state.tick%period
+		if inventory.effects: step=mini(step,inventory.equipment.views.player.due-state.tick)
 		if nav: step=mini(step,Navigation.STEP-state.tick%Navigation.STEP)
 		for interval in rules.needs: step=mini(step,interval-state.tick%interval)
 		for id in ids:

@@ -7,7 +7,7 @@
 namespace outfit {
 using I=modifiers::I;
 using Total=modifiers::Total;
-struct Stat {I earned,cap;};
+struct Stat {I earned,cap; I temporary{};};
 struct Slot {I profile,zone,layer,exclusive;};
 struct Bonus {I stat,points;};
 struct Item {
@@ -54,7 +54,8 @@ inline bool resolve(I actor,I profile,const std::vector<Stat>& stats,const std::
     for(std::size_t i=0;i<stats.size();++i){
         const auto s=stats[i];
         if(!between(s.cap,1,1000)||!between(s.earned,0,s.cap)) return false;
-        candidate.effective.push_back(modifiers::apply(s.earned,points[i],s.cap));
+        if(!between(s.temporary,-128000,128000))return false;
+        candidate.effective.push_back(modifiers::apply(modifiers::apply(s.earned,points[i],s.cap),s.temporary,s.cap));
     }
     for(const auto& f:formulas){
         if(!between(f.base,-100000,1000000)||!between(f.pool,0,1)||f.terms.size()>512) return false;

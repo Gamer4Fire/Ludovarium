@@ -128,7 +128,11 @@ func _perform(inv,n,apply):
 	if inv.equipment:
 		var candidate=r.duplicate(true)
 		for key in initial: candidate.actors.player.stats[names[key]]=v.values[keys.find(key)]
-		view=inv.equipment.project(candidate,"player")
+		var previous=inv.equipment.views.player
+		view=inv.equipment.project(candidate,"player",previous.get("temporary",[]))
+		if view and inv.effects:
+			view.temporary=previous.temporary
+			view.due=previous.due
 		if not view: return false
 	if not apply: return true
 	if v.fee and not inv._exchange([["player",n.who,"cash",v.fee]]): return false

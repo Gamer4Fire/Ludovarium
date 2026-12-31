@@ -1,0 +1,26 @@
+LUDOVARIUM 10B   |   PRIVATE WINDOWS REVIEW
+
+Extract the whole ZIP with its notices. Play.cmd opens Shrine of Thorns.
+Play.cmd quarantine opens Quarantine Pier. The bare executable starts
+Alderwick. Play.cmd vellum and Play.cmd beacon still open the 10A worlds.
+
+Move with WASD, turn with the mouse and hold Shift to run. I toggles the
+character sheet. Up / Down select items and E wears or removes them.
+R moves the selected item to or from your locker. G drops or recovers it.
+
+Use [ and ] in the sheet to select an action. Enter applies it.
+Backspace cancels the newest active application of that action by you.
+The inventory does not pause time. F5 saves and F9 restores.
+
+Try the third action by the cupboard. Face the stall and stand just
+in front of the cupboard, about two metres toward the back wall from
+its centre, within three metres of the interaction anchor. Use Enter
+to inspect the hazard. It pulses once per second for three seconds.
+Select the first action to restore points. The herbs or medical injector
+must be in your pack. They are reusable and draw on Grace or battery cells.
+
+Select the second action for a blessing or neural overclock. Compare
+earned and effective values. Higher capacity does not refill a pool.
+Close I and speak to Lin with Q while the bonus lasts. Devotion opens
+the shrine response for five seconds, Neural link for four seconds.
+Use J for the journal. Use a separate slot for review.

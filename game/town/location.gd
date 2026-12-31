@@ -72,6 +72,13 @@ func library(world):
 
 func compile_document(doc,story):
 	var fields=["schema","id","ground","rows"]
+	if doc is Dictionary and doc.has("original_labels"):
+		fields.append("original_labels")
+		if not doc.has("growth") or not doc.original_labels is Dictionary or doc.original_labels.size()>128: return "Invalid historical profile"
+		for key in doc.original_labels:
+			var label=doc.original_labels[key]
+			if not Sim.Sheets.key(key) or not label is String or not label.strip_edges() or label.length()>48: return "Invalid historical label"
+	if doc is Dictionary and doc.has("effects"): fields.append("effects")
 	if doc is Dictionary and doc.has("equipment"): fields.append("equipment")
 	if doc is Dictionary and doc.has("growth"): fields.append("growth")
 	if doc is Dictionary and doc.has("society"): fields.append("society")
@@ -204,6 +211,14 @@ func compile_document(doc,story):
 		for r in doc.growth.rows:
 			if r is Array and r.size()==4 and r[0] in [0,1] and Sim.Sheets.key(r[1]):
 				sim.inventory.custom[r[1].get_slice(":",1)]=[r[1],r[0]]
+	if doc.has("equipment"):
+		var eq=doc.equipment
+		if not Story.shape(eq,["version","rows"]) or eq.version!=1 or not eq.rows is Array or eq.rows.size()>192: return "Malformed equipment declarations"
+		for row in eq.rows:
+			if not row is Array or row.size()<3: return "Malformed equipment declaration"
+			if row[0]!=5: continue
+			if row.size()!=7 or not Sim.Sheets.key(row[1]) or row[1] in sim.inventory.declared_items or row[1] in sim.inventory.seed.stacks or row[1] in sim.inventory.definitions: return "Invalid equipment identity / "+str(row)
+			sim.inventory.declared_items.append(row[1])
 	var graph=Story.new()
 	problem=graph.prepare(sim,story)
 	if problem: return problem
@@ -245,17 +260,34 @@ func compile_document(doc,story):
 		sim.inventory.equipment=preload("res://life/equipment.gd").new()
 		problem=sim.inventory.equipment.setup(sim,resolved,doc.equipment)
 		if problem: return problem
+		sim.inventory.declared_items.clear()
+		problem=graph.prepare(sim,story)
+		if problem: return problem
 		if sim.inventory.growth: sim.inventory.growth.gear_bonus=sim.inventory.equipment.max_bonus
+	if doc.has("effects"):
+		var inv=sim.inventory
+		if not inv.equipment:
+			inv.equipment=preload("res://life/equipment.gd").new()
+			inv.equipment.collect(sim,resolved)
+		inv.effects=preload("res://life/effects.gd").new()
+		problem=inv.effects.setup(inv,doc.effects)
+		if problem: return problem
+		for id in inv.effects.ids+inv.effects.categories:
+			if id in graph.ids: return "Effect identity shadows story / "+id
 	if sim.society or sim.inventory.growth:
 		problem=preload("res://life/dependencies.gd").new().validate(graph,sim)
 		if problem: return problem
 	resolved.config.save+="_"+doc.id
 	var content=doc.duplicate(true)
 	content.erase("allocation")
+	content.erase("original_labels")
 	if sim.society:
 		for r in content.society.rows:
 			if r[0]==0: r[2]=r[1]
-	if sim.inventory.equipment:
+	if sim.inventory.effects:
+		for r in content.effects.rows:
+			if r[0]!=1: r[2]=r[1]
+	if content.has("equipment"):
 		for r in content.equipment.rows:
 			if r[0] in [0,2]: r[2]=r[1]
 			if r[0]==2: r[6]=0; r[7]=""
@@ -268,8 +300,8 @@ func compile_document(doc,story):
 		for i in content.growth.rows.size():
 			var rule=content.growth.rows[i]
 			if rule[0] in sim.inventory.growth.DEFS:
-				if labels and doc.id in labels:
-					previous.growth.rows[i][2]=labels[doc.id].get(rule[1],rule[2])
+				var original=doc.get("original_labels",labels.get(doc.id,{}) if labels else {})
+				previous.growth.rows[i][2]=original.get(rule[1],rule[2])
 				rule[2]=rule[1]
 		sim.inventory.old_location=JSON.stringify(previous,"",true).sha256_text()
 	resolved.signature["location"]=JSON.stringify(content,"",true).sha256_text()

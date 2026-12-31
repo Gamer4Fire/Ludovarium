@@ -30,6 +30,7 @@ func _initialize():
 			print("09B predicate ",error)
 			if not "Missing ref at scribe:exam" in error: printerr("failed line 31"); quit(1); return
 			var renamed=Story.read(folder+"label-only.json")
+			renamed.design.erase("original_labels")
 			var old=Location.new()
 			if old.compile_document(renamed.design,renamed.story) or old.resolved.signature==loc.resolved.signature: printerr("failed line 34"); quit(1); return
 			bank=Store.new(a[2],1,old.resolved.signature)

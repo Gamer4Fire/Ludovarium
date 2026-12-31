@@ -9,7 +9,7 @@ class OutfitRules: public RefCounted {
         if(a.size()!=count) return false;
         for(int i=0;i<count;++i){
             const Variant v=a[i];
-            if(v.get_type()!=Variant::INT||int64_t(v)<-100000||int64_t(v)>1000000) return false;
+            if(v.get_type()!=Variant::INT||int64_t(v)<-128000||int64_t(v)>1000000) return false;
             target[i]=int32_t(v);
         }
         return true;
@@ -37,8 +37,9 @@ public:
         std::vector<outfit::Formula> calculations;
         std::vector<outfit::Item> kit;
         for(int i=0;i<stats.size();++i){
-            if(!read(stats[i],2,r)) return {};
-            values.push_back({r[0],r[1]});
+            r[2]=0;
+            if(!read(stats[i],2,r)&&!read(stats[i],3,r))return {};
+            values.push_back({r[0],r[1],r[2]});
         }
         for(int i=0;i<formulas.size();++i){
             if(formulas[i].get_type()!=Variant::ARRAY) return {};

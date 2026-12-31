@@ -49,6 +49,19 @@ func run(host):
 	exam=id+":exam"
 	proof={"pid":OS.get_process_id(),"steps":[],"errors":errors,"rigs":sim.inventory.equipment.rig_types}
 	stand(h.story.point(who)+Vector3(.85,0,1.65))
+	if draft and h.story.rows().any(func(n):return n.id==exam and n.test==5):
+		key(KEY_I)
+		key(KEY_DOWN)
+		var states=[]
+		for code in [0,KEY_R,KEY_R,KEY_G,KEY_G]:
+			if code: key(code)
+			states.append(h.story.choices(who).any(func(n):return n.id==exam))
+		check(states==[true,false,true,false,true],"carrying controls")
+		var receipt=FileAccess.open(folder+"/carrying-ui.json",FileAccess.WRITE)
+		receipt.store_string(JSON.stringify({"pid":OS.get_process_id(),"states":states,"errors":errors}))
+		receipt.close()
+		tree.quit(int(not errors.is_empty()))
+		return
 	record("initial")
 	key(KEY_I)
 	key(KEY_E)

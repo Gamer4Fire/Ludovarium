@@ -154,3 +154,7 @@ Compact on a private candidate, verify the reconstructed state against full repl
 ### Following the 10A equipment foundation
 
 Later progression work includes authored nonlinear advancement curves, catch-up and migration rules, and NPC advancement through the same earned sheet. NPC equipment currently persists without an autonomous training policy. Rig retargeting, fitted garments, physical world drops, damage, crafting and comprehensive modification need separate acceptance gates. Preserve the World Builder world-space/local-physics distinction, bounded social-history compaction and Mod Manager plans. These remain separate from optional deep simulation.
+
+### Shared effects after 10B
+
+Use the same effect requests for future encounter damage, spell actions, item consumption and NPC policies. Each needs an independently reviewed trigger and authorization boundary. Passive hazard volumes, irreversible item consumption and crafting remain separate. Preserve the material response plan, world-space World Builder, optional simulation modules, social history compaction and Mod Manager roadmap. Tactical turns, party combat, fitted clothes and physical debris remain outside this checkpoint.

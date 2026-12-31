@@ -43,6 +43,7 @@ public:
 #include "civic_bridge.hpp"
 #include "growth_bridge.hpp"
 #include "outfit_bridge.hpp"
+#include "effects_bridge.hpp"
 static void init(ModuleInitializationLevel level) {
     if(level==MODULE_INITIALIZATION_LEVEL_SCENE) {
         GDREGISTER_CLASS(JourneyWorld);
@@ -51,6 +52,7 @@ static void init(ModuleInitializationLevel level) {
         GDREGISTER_CLASS(CivicRules);
         GDREGISTER_CLASS(GrowthRules);
         GDREGISTER_CLASS(OutfitRules);
+        GDREGISTER_CLASS(EffectRules);
         GDREGISTER_CLASS(WorldLedger);
         GDREGISTER_CLASS(WorldIndex);
         GDREGISTER_CLASS(LifePlanner);

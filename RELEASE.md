@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-10A.zip | Current private distribution archive |
+| Releases/Ludovarium-10B.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m10a | Review evidence, including inventory, measurements and receipt hashes |
+| results/m10b | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -21,7 +21,15 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
 
-## Milestone 10A procedure
+## Milestone 10B procedure
+
+Follow the private 10A process below with LUDO_M10B also set to 1, a new results/m10b and LUDO_RECEIPTS set to its absolute path. Use check10b.cmd and pacing10b.py. Start with the protected inventory, user edits, engine build and native suite. Run the inherited tests, including the 10A Kit session and archived migrations. Do not run Godot editors concurrently on the same project.
+
+Before packaging, run `python -B tools/accept10b.py studio migration cases`. For a fresh demonstration in a disposable copy start without thorns and quarantine. Preserve effects-kit.txt as creation10b.txt and run studio again on the published layouts. Run accept09a.py package, accept10b.py exported audit and the 10A, 09B and 09A exported audits. Recompute timings with pacing10b.py. See [review evidence](REVIEW10B.md).
+
+For the initial upgrade of a verified 10A installation only, run `python -B tools/release10b.py rotate`. Both launchers support --verify. Compare both archives and all installed hashes with the receipts. Recheck protected inputs. Retain a separate source-only branch for GitHub. Do not rerun rotation after installation.
+
+## Historical Milestone 10A procedure
 
 Use the private 09B procedure below with LUDO_M10A also set to 1, an empty results/m10a and LUDO_RECEIPTS pointing there. Substitute check10a.cmd and pacing10a.py. Preserve pre-existing edits, pack inputs and all user saves. Use only one editor on the project at a time.
 

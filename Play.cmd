@@ -8,7 +8,15 @@ if not exist "Ludovarium.exe" (
   exit /b 1
 )
 if /I "%~1"=="--verify" (
-  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=vellum location-test
+  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=thorns location-test
+  exit /b
+)
+if /I "%~1"=="quarantine" (
+  start "" "%CD%\Ludovarium.exe" -- location=quarantine
+  exit /b
+)
+if /I "%~1"=="vellum" (
+  start "" "%CD%\Ludovarium.exe" -- location=vellum
   exit /b
 )
 if /I "%~1"=="beacon" (
@@ -67,4 +75,4 @@ if /I "%~1"=="deadband" (
   start "" "%CD%\Ludovarium.exe" -- story=deadband
   exit /b
 )
-start "" "%CD%\Ludovarium.exe" -- location=vellum
+start "" "%CD%\Ludovarium.exe" -- location=thorns

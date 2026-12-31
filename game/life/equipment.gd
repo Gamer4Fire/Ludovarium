@@ -15,6 +15,7 @@ var items={}
 var assigned={}
 var labels={}
 var fields=[]
+var titles={}
 var caps={}
 var formulas=[]
 var outputs=[]
@@ -39,6 +40,7 @@ func collect(sim,world):
 			anchors[rig]=BONES.filter(func(b):return nodes.size()==1 and nodes[0].find_bone(b)>=0)
 			root.free()
 	for key in fields:
+		titles[key]=inv.display(key)
 		caps[key]=1000
 		labels[inv.stat_key(key)]=inv.growth.labels.get(inv.stat_key(key),key) if inv.growth else key
 	if inv.growth:
@@ -126,11 +128,11 @@ func setup(sim,world,data):
 	bind(fresh)
 	return ""
 
-func project(r,actor):
+func project(r,actor,temporary=[]):
 	var profile=profiles.keys().find(assigned.get(actor,""))+1
 	var a=r.actors[actor]
 	var stats=[]
-	for key in fields: stats.append([int(a.stats[key]),caps[key]])
+	for key in fields: stats.append([int(a.stats[key]),caps[key],temporary[stats.size()] if temporary else 0])
 	var kit=[]
 	for uid in r.stacks:
 		var row=r.stacks[uid]
@@ -158,10 +160,14 @@ func bind(fresh):
 	views=fresh
 	serial+=1
 
-func validate(r,fresh,clamp_current):
+func validate(r,fresh,clamp_current,projection={},effects=null):
 	for id in actors:
-		var v=project(r,id)
+		var temporary=projection.bonus[effects.people.find(id)] if effects else []
+		var v=project(r,id,temporary)
 		if not v: return false
+		if effects:
+			v.temporary=temporary
+			v.due=projection.due
 		for k in r.actors[id].current:
 			if not k in v.maxima: return false
 			if r.actors[id].current[k]>v.maxima[k]:
@@ -173,6 +179,6 @@ func validate(r,fresh,clamp_current):
 func summary(id):
 	var d=items[id]
 	var text="%d g   %d coins"%[d.grams,d.price]
-	for k in d.bonuses: text+="   +%d %s"%[d.bonuses[k],k]
-	for k in d.requires: text+="   requires %s %d"%[k,d.requires[k]]
+	for k in d.bonuses: text+="   +%d %s"%[d.bonuses[k],titles[k]]
+	for k in d.requires: text+="   requires %s %d"%[titles[k],d.requires[k]]
 	return text

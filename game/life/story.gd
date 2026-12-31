@@ -28,6 +28,8 @@ func catalog(source):
 	kinds=[]
 	var inv=sim.inventory
 	var groups=[sim.ids,sim.places,inv.schema.skills.keys(),inv.schema.attributes.keys(),inv.seed.stacks.keys(),sim.state.get("gates",{}).keys()]
+	for id in inv.declared_items:
+		if id not in groups[4]: groups[4].append(id)
 	for name in inv.custom:
 		var group=groups[2 if inv.custom[name][1]==1 else 3]
 		if name not in group: group.append(name)
@@ -186,7 +188,7 @@ func attempt(id,where,apply=false):
 		handler=func(_effect,_target,_amount):return inv.growth._perform(inv,n,true)
 	var result=core.attempt([i,observed,distance,funds,1],sim.state.tick,handler if apply else Callable())
 	if result==5:
-		return TESTS[n.test]+" "+n.ref+"   "+str(observed)+" / "+str(n.threshold)
+		return TESTS[n.test]+" "+inv.display(n.ref)+"   "+str(observed)+" / "+str(n.threshold)
 	if result==0 and apply:
 		if use and n.kind==6 and not inv.growth._perform(inv,n,true): return WHY[8]
 		note=n.body

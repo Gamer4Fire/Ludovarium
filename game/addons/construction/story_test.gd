@@ -143,7 +143,7 @@ func run(kit):
 		ui.graph.scroll_offset=Vector2(-10,-10)
 		for i in 12: await kit.get_tree().process_frame
 		RenderingServer.force_draw()
-		ui.get_texture().get_image().save_png(ProjectSettings.globalize_path(("res://../results/m10a/stories.png" if OS.has_environment("LUDO_M10A") else "res://../results/m09b/stories.png" if OS.has_environment("LUDO_M09B") else "res://../results/m09a/stories.png" if OS.has_environment("LUDO_M09A") else "res://../results/m08e/stories.png" if OS.has_environment("LUDO_M08E") else "res://../results/m08d/stories.png" if OS.has_environment("LUDO_M08D") else "res://../results/m08c/stories.png" if OS.has_environment("LUDO_M08C") else "res://../results/m08b/stories.png" if OS.has_environment("LUDO_M08B") else "res://../results/m08a/stories.png")))
+		ui.get_texture().get_image().save_png(ProjectSettings.globalize_path(("res://../results/m10b/stories.png" if OS.has_environment("LUDO_M10B") else "res://../results/m10a/stories.png" if OS.has_environment("LUDO_M10A") else "res://../results/m09b/stories.png" if OS.has_environment("LUDO_M09B") else "res://../results/m09a/stories.png" if OS.has_environment("LUDO_M09A") else "res://../results/m08e/stories.png" if OS.has_environment("LUDO_M08E") else "res://../results/m08d/stories.png" if OS.has_environment("LUDO_M08D") else "res://../results/m08c/stories.png" if OS.has_environment("LUDO_M08C") else "res://../results/m08b/stories.png" if OS.has_environment("LUDO_M08B") else "res://../results/m08a/stories.png")))
 	ui.hide()
 	print("STORY KIT ok=",ok)
 	kit.get_tree().quit(int(not ok))

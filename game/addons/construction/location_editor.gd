@@ -40,6 +40,8 @@ func say(msg,bad=false):
 func button(parent,title,method):
 	buttons[title]=kit.button(parent,title,method)
 
+var fx=preload("res://addons/construction/effect_editor.gd").new()
+var original_labels={}
 var gear=preload("res://addons/construction/equipment_editor.gd").new()
 var growth=preload("res://addons/construction/growth_editor.gd").new()
 var civic=preload("res://addons/construction/civic_editor.gd").new()
@@ -69,9 +71,12 @@ func setup(host):
 	assets_panel.setup(self)
 	button(row,"Library",func(): commands.invoke("Asset library"))
 	button(row,"Stories",ui.show_editor)
+	add_child(fx)
+	fx.setup(self)
 	add_child(gear)
 	gear.setup(self)
 	button(view,"Items and equipment",gear.open)
+	button(view,"Gameplay effects",fx.open)
 	add_child(growth)
 	growth.setup(self)
 	button(view,"Character progression",growth.open)
@@ -80,6 +85,7 @@ func setup(host):
 	button(view,"Factions and reputation",civic.open)
 	slug.placeholder_text="Location ID"
 	view.add_child(slug)
+	button(view,"Copy layout",func(): copy_layout(slug.text))
 	view.add_child(recent)
 	recent.item_selected.connect(func(i): slug.text=recent.get_item_text(i))
 	refresh_files()
@@ -281,6 +287,9 @@ func begin(id,graph):
 	guide=null
 	commands.pinned=false
 	lib=next
+	original_labels={}
+	fx.rows=[]
+	fx.hide()
 	gear.rows=[]
 	gear.hide()
 	growth.rows=[]
@@ -322,12 +331,34 @@ func reopen():
 	if not slug.text.is_valid_identifier(): return false
 	var path=Location.path(slug.text)
 	var bundle=Location.Story.read(path)
+	return load_document(bundle,path)
+
+func copy_layout(new_id):
+	if not new_id.is_valid_identifier() or new_id.length()>32 or FileAccess.file_exists(Location.path(new_id)) or not validate(): return false
+	var design=last.duplicate(true)
+	var old=lib.pack.id+":"+design.id+"_"
+	var prefix=lib.pack.id+":"+new_id+"_"
+	design.id=new_id
+	for row in design.rows:
+		if row.id.begins_with(old): row.id=prefix+row.id.trim_prefix(old)
+	for id in design.allocation.retired.keys():
+		design.allocation.retired[prefix+id.trim_prefix(old)]=design.allocation.retired[id]
+		design.allocation.retired.erase(id)
+	slug.text=new_id
+	return load_document({"design":design,"story":ui.draft.duplicate(true)},"")
+
+func load_document(bundle,path):
 	if not Location.Story.shape(bundle,["design","story"]): return say("Could not open "+path,true)
 	var check=Location.new()
 	var error=check.compile_document(bundle.design,bundle.story)
 	if error: return say(error,true)
 	if not begin(slug.text,bundle.story): return false
 	allocation=check.allocation
+	original_labels=bundle.design.get("original_labels",{}).duplicate()
+	if not original_labels and check.sim.inventory.growth:
+		for row in check.sim.inventory.growth.source.rows:
+			if row[0] in check.sim.inventory.growth.DEFS: original_labels[row[1]]=row[2]
+	fx.rows=Location.Sim.integers(bundle.design.get("effects",{}).get("rows",[]))
 	gear.rows=Location.Sim.integers(bundle.design.get("equipment",{}).get("rows",[]))
 	growth.rows=Location.Sim.integers(bundle.design.get("growth",{}).get("rows",[]))
 	civic.rows=Location.Sim.integers(bundle.design.get("society",{}).get("rows",[]))
@@ -346,7 +377,7 @@ func reopen():
 		else: n.rotation.y=r.turn*PI*.5
 		n.prerequisite=r.link
 		n.display_name=r.label
-	saved[path]=FileAccess.get_file_as_string(path)
+	if path: saved[path]=FileAccess.get_file_as_string(path)
 	return validate()
 
 func select_node(n):
@@ -500,6 +531,8 @@ func document():
 		elif not n.has_meta("guide"):
 			return {}
 	var design={"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
+	if original_labels and growth.rows.any(func(r):return r[0] in [0,1,2,4,8,16] and original_labels.get(r[1],r[2])!=r[2]): design.original_labels=original_labels.duplicate()
+	if fx.rows: design.effects={"version":1,"rows":fx.rows.duplicate(true)}
 	if gear.rows: design.equipment={"version":1,"rows":gear.rows.duplicate(true)}
 	if growth.rows: design.growth={"version":1,"rows":growth.rows.duplicate(true)}
 	if civic.rows: design.society={"version":1,"rows":civic.rows.duplicate(true)}
@@ -522,6 +555,7 @@ func validate():
 	if error: return say(error,true)
 	ui.sim=candidate.sim
 	ui.model.catalog(candidate.sim)
+	for uid in candidate.sim.inventory.seed.stacks: ui.labels[uid]=candidate.sim.inventory.display(uid)
 	var growth_data=candidate.sim.inventory.growth
 	if growth_data:
 		for key in growth_data.initial: ui.labels[growth_data.names[key]]=growth_data.labels[key]

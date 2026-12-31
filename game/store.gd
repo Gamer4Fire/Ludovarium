@@ -108,7 +108,7 @@ func compatible(entry):
 				return false
 		var saved=entry.get("simulation")
 		if not valid_position(entry.position,saved): return false
-		if simulation.inventory.growth and (not story or not saved is Dictionary or not saved.get("rpg") is Dictionary or not simulation.inventory.valid(saved.rpg) or not simulation.inventory.growth.consistent(saved.rpg,entry.story.log)):
+		if simulation.inventory.growth and (not story or not saved is Dictionary or not saved.get("rpg") is Dictionary or not simulation.valid_int(saved.get("tick"),0,9007199254740000) or not simulation.inventory.valid(saved.rpg,{},false,saved.tick) or not simulation.inventory.growth.consistent(saved.rpg,entry.story.log)):
 			reason=UNSAFE
 			return false
 		if not saved is Dictionary or (simulation.region and saved.get("tick")!=entry.ticks) or not simulation.restore(saved,true) or (simulation.society and (not story or not simulation.society.consistent(saved.civic,entry.story.log))):

@@ -191,3 +191,18 @@ Open the Godot Construction Kit, **Locations**, reopen `vellum` or `beacon`, the
 6. Close the window and walk the unpublished layout. Use **I**, arrows and **E**. Move the piece to the locker with **R** and check Lin's responses again. Exit the disposable session before publishing.
 
 The automated Kit demonstration in `gear_test.gd` fills those same fields, submits each operation, tests undo and redo, walks the draft and publishes only after success. See [release procedure](RELEASE.md) for a clean reproduction.
+
+## 10B • Shared effects
+
+Open **Locations** and reopen **thorns** or **quarantine**. To work on a separate layout, enter a fresh location ID and choose **Copy layout**. This operation reissues the layout's placement namespace, preserves the adventure and referenced RPG record IDs, and validates the copy. It does not clone an entire game pack. Avoid publishing over existing locations.
+
+**Character progression** defines attributes, skills and resources. Use **Items and equipment** for sources that require a carried instance. **Gameplay effects** uses those definitions and the selected location's actors and sites. Click a row to edit it. Use **New** for another rule and **Apply** to validate. Undo and redo share the location history.
+
+1. Create a **Category**, with a permanent namespaced ID and title. Add a **Resistance** row for a category and actor. Enter 2500 for 25% resistance or 10000 for immunity. Unassigned actors receive no resistance.
+2. Pick **Resource** for restoration or harm. Select the pool and signed amount. Use zero ticks and zero pulse interval for an immediate change. For three pulses at one-second intervals use duration 180, pulse 60. The first pulse occurs after 60 ticks. Choose a damage category for resistible harm.
+3. Pick **Stat** to modify an attribute or skill immediately. Choose signed whole points, duration and pulse zero. Duration zero means the modifier stays until cancelled. A positive duration expires automatically. Earned points stay intact. The preview shows duration, points, pulses, stack policy and cost.
+4. Choose **Stack** and a limit from 1 to 16, **Refresh per source** with limit 1, or **Exclusive** with limit 1. An exclusive rule rejects a second active copy on the target. Refresh replaces only that source's prior application. Costs apply on successful activation, including refresh.
+5. For a free action leave the cost pool blank and cost at zero. Otherwise select a pool and positive price. Choose **Action** with a blank origin, **Carried item** with a specific instance, or **Exposure at site** with a service anchor. Exposure requires timed harm with no charge. Clicking Enter at the site is an explicit interaction.
+6. Use **Walk** before publishing. Press I and cycle actions with the bracket keys. Enter activates and Backspace cancels the selected self-effect. Use a normal Skill predicate on a reply to check the effective value. The response should disappear after expiration. To test possession, choose **Carrying**, select the named instance and set minimum units to one. R and G test storage and recovery.
+
+For a legacy 09B game, open the verified, unedited original location in the Kit before renaming progression labels. Keep its IDs and numerical rules intact. The Kit retains the original labels for comparison against a bank. A renamed copy alone cannot recover unknown original labels. Reopen the original if that profile was lost. Test migration on a disposable copy before publishing. Profile and gameplay compatibility checks still apply.

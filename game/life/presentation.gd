@@ -195,7 +195,7 @@ func summary():
 		for name in inv.schema[group]:
 			var v=actor.derived[name] if group=="derived" else actor.stats[name]
 			var prefix=str(actor.current[name])+"/" if name in actor.current else ""
-			fields.append(name+"  "+prefix+str(v))
+			fields.append(inv.display(name)+"  "+prefix+str(v))
 		lines.append(group.capitalize()+"     "+ "     ".join(fields))
 	if inv.growth: lines.append(inv.growth.describe(sim.state.rpg,true))
 	for bag in ["player",locker()]:
@@ -226,7 +226,27 @@ func selection():
 	if not chosen in rows: chosen=rows[0] if rows else ""
 	return rows
 
+var selected_effect=0
+
 func inventory_input(host,code):
+	var service=sim.inventory.effects
+	if service and service.ids and code in [KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_ENTER,KEY_BACKSPACE]:
+		var r=sim.state.rpg
+		if code in [KEY_BRACKETLEFT,KEY_BRACKETRIGHT]:
+			selected_effect=posmod(selected_effect+(1 if code==KEY_BRACKETRIGHT else -1),service.ids.size())
+			result_text=""
+		else:
+			var cancel=code==KEY_BACKSPACE
+			var serial=r.fx.sequence+1
+			if cancel:
+				serial=-1
+				for e in r.fx.entries:
+					if e[1]==selected_effect and service.people[e[2]]=="player" and service.people[e[3]]=="player": serial=e[0]
+			var applied=service.request(sim.inventory,service.ids[selected_effect],"player","player",serial,cancel,host.player.position)
+			result_text=("Cancelled" if cancel else "Applied") if applied else "Check range, supply, cost, immunity or stack limit"
+		next_refresh=0
+		panel.text=summary()
+		return true
 	if code not in [KEY_UP,KEY_DOWN,KEY_E,KEY_R,KEY_G,KEY_X]: return false
 	var rows=selection()
 	if not rows: return true
@@ -255,9 +275,9 @@ func gear_summary(inv,actor):
 	var fields=[]
 	for name in actor.stats:
 		var v=actor.stats[name]
-		fields.append("%s  %d"%[name,v]+(" (%d earned)"%actor.earned[name] if v!=actor.earned[name] else ""))
+		fields.append("%s  %d"%[inv.display(name),v]+(" (%d earned)"%actor.earned[name] if v!=actor.earned[name] else ""))
 	var pools=[]
-	for name in actor.current: pools.append("%s  %d / %d"%[name,actor.current[name],actor.derived[name]])
+	for name in actor.current: pools.append("%s  %d / %d"%[inv.display(name),actor.current[name],actor.derived[name]])
 	var text=PackedStringArray(["INVENTORY      Equipment weight %d g     Coins %d     Food %d"%[actor.grams,sim.state.rpg.wallet,sim.state.player_food],"     ".join(fields),"     ".join(pools),""])
 	var start=maxi(0,rows.find(chosen)-4)
 	for uid in rows.slice(start,start+9):
@@ -275,5 +295,15 @@ func gear_summary(inv,actor):
 		if not r.item in gear.items: text.append(inv.definitions[r.item].name+" ×"+str(r.count))
 	if inv.growth: text.append(inv.growth.describe(sim.state.rpg,true))
 	text.append("\n↑ ↓  Select    E  Wear / remove    R  Locker    G  Drop / recover    X  Sell to nearby resident    I  Close")
+	if inv.effects and inv.effects.ids:
+		var fx=inv.effects
+		var i=selected_effect
+		var rule=fx.rules[i]
+		var target=fx.names[(fx.stat_names if rule[0] else fx.pool_names)[rule[1]]]
+		var cost="   cost %d %s"%[rule[8],fx.names[fx.pool_names[rule[7]]]] if rule[8] else ""
+		var origin=fx.origins[i]
+		var hint=[""," • carry "," • within 3 m of "][fx.sources[i]]+fx.names.get(origin,names.get(origin,origin))
+		text.append("[ ]  Select    Enter  Use    Backspace  Cancel    "+fx.names[fx.ids[i]]+"   %+d %s"%[rule[2],target]+cost+hint)
+		text.append("Active   "+", ".join(fx.describe(sim.state.rpg,sim.state.tick).slice(0,3)))
 	text.append(result_text)
 	return "\n".join(text)

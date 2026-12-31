@@ -116,7 +116,7 @@ func derive(stats):
 		values[k]=value
 	return values
 
-func valid(r,fresh={},clamp_current=false):
+func valid(r,fresh={},clamp_current=false,at=-1):
 	if not r is Dictionary or r.get("schema")!=1 or r.get("signature")!=signature or not number(r.get("serial"),0,9007199254740000) or not number(r.get("wallet")): return false
 	for field in ["actors","supplies","stacks"]:
 		if not r.get(field) is Dictionary: return false
@@ -162,7 +162,12 @@ func valid(r,fresh={},clamp_current=false):
 		totals[category]=totals.get(category,0)-int(row.count)
 	for n in totals.values():
 		if n!=0: return false
-	return equipment.validate(r,fresh,clamp_current) if equipment else true
+	var projection={}
+	if effects:
+		var t=state.tick if at==-1 else at
+		projection=effects.evaluate(r,t,t,[0,0,0,0,0])
+		if not projection: return false
+	return equipment.validate(r,fresh,clamp_current,projection,effects) if equipment else true
 
 func change(id,name,delta):
 	if not id in state.rpg.actors or not number(delta,-1000000) or delta==0: return false
@@ -317,6 +322,17 @@ var growth
 var equipment
 var old_location=""
 var custom={}
+var declared_items=[]
+var effects
+
+func display(key):
+	var row=seed.stacks.get(key)
+	if row: return definitions[row.item].name
+	if growth:
+		var id=growth.names.find_key(key)
+		if id: return growth.labels[id]
+		if growth.labels.has(key): return growth.labels[key]
+	return key
 
 func stat_key(name):
 	return custom.get(name,["sheet:"+name,0])[0]

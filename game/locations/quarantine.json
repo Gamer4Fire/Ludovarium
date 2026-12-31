@@ -1,0 +1,797 @@
+{
+  "design": {
+    "allocation": {
+      "high": 11,
+      "retired": {}
+    },
+    "effects": {
+      "rows": [
+        [
+          0,
+          "quarantine:radiation",
+          "Ionizing radiation"
+        ],
+        [
+          1,
+          "quarantine:radiation",
+          "player",
+          5000
+        ],
+        [
+          1,
+          "quarantine:radiation",
+          "harbor:bea",
+          10000
+        ],
+        [
+          2,
+          "quarantine:restore",
+          "Inject sealant",
+          "quarantine:Shield",
+          8,
+          0,
+          0,
+          0,
+          1,
+          "quarantine:Cells",
+          2,
+          "",
+          1,
+          "beacon:d"
+        ],
+        [
+          3,
+          "quarantine:boost",
+          "Neural overclock",
+          "quarantine:Interface",
+          4,
+          240,
+          0,
+          1,
+          1,
+          "quarantine:Cells",
+          4,
+          "",
+          0,
+          ""
+        ],
+        [
+          2,
+          "quarantine:expose",
+          "Inspect leaking reactor",
+          "quarantine:Shield",
+          -12,
+          180,
+          60,
+          1,
+          1,
+          "",
+          0,
+          "quarantine:radiation",
+          2,
+          "harbor:cupboard"
+        ]
+      ],
+      "version": 1
+    },
+    "equipment": {
+      "rows": [
+        [
+          0,
+          "beacon:anatomy",
+          "Field crew",
+          3
+        ],
+        [
+          1,
+          "beacon:coat",
+          "beacon:anatomy",
+          0,
+          0,
+          0,
+          "B-chest"
+        ],
+        [
+          1,
+          "beacon:outer",
+          "beacon:anatomy",
+          0,
+          1,
+          0,
+          "B-chest"
+        ],
+        [
+          1,
+          "beacon:head",
+          "beacon:anatomy",
+          1,
+          0,
+          1,
+          "B-head"
+        ],
+        [
+          1,
+          "beacon:seal",
+          "beacon:anatomy",
+          2,
+          0,
+          0,
+          "B-hips"
+        ],
+        [
+          6,
+          "player",
+          "beacon:anatomy"
+        ],
+        [
+          6,
+          "harbor:lin",
+          "beacon:anatomy"
+        ],
+        [
+          2,
+          "beacon:cloth",
+          "Sealed undersuit",
+          650,
+          3,
+          1,
+          1,
+          "df652d"
+        ],
+        [
+          2,
+          "beacon:shell",
+          "Decoder visor",
+          1250,
+          6,
+          1,
+          5,
+          "40c4d9"
+        ],
+        [
+          2,
+          "beacon:other",
+          "Air supply",
+          400,
+          2,
+          1,
+          4,
+          "d1aa24"
+        ],
+        [
+          2,
+          "beacon:bundle",
+          "Medical injector",
+          25,
+          1,
+          1000000,
+          0,
+          "787878"
+        ],
+        [
+          3,
+          "beacon:cloth",
+          "beacon:coat"
+        ],
+        [
+          3,
+          "beacon:shell",
+          "beacon:head"
+        ],
+        [
+          3,
+          "beacon:other",
+          "beacon:outer"
+        ],
+        [
+          4,
+          "beacon:cloth",
+          "sheet:Might",
+          2
+        ],
+        [
+          4,
+          "beacon:shell",
+          "beacon:Reading",
+          2
+        ],
+        [
+          7,
+          "beacon:shell",
+          "sheet:Will",
+          4
+        ],
+        [
+          5,
+          "beacon:a",
+          "beacon:cloth",
+          "player",
+          1,
+          9135,
+          0
+        ],
+        [
+          5,
+          "beacon:b",
+          "beacon:shell",
+          "player",
+          1,
+          8050,
+          0
+        ],
+        [
+          5,
+          "beacon:c",
+          "beacon:shell",
+          "player",
+          1,
+          6150,
+          0
+        ],
+        [
+          5,
+          "beacon:d",
+          "beacon:bundle",
+          "player",
+          6,
+          10000,
+          0
+        ],
+        [
+          5,
+          "beacon:e",
+          "beacon:other",
+          "harbor:lin",
+          1,
+          9500,
+          1
+        ],
+        [
+          5,
+          "beacon:f",
+          "beacon:cloth",
+          "harbor:lin",
+          1,
+          8750,
+          1
+        ],
+        [
+          4,
+          "beacon:cloth",
+          "quarantine:Interface",
+          1
+        ]
+      ],
+      "version": 1
+    },
+    "ground": "506070",
+    "growth": {
+      "rows": [
+        [
+          1,
+          "beacon:Reading",
+          "Signal analysis",
+          1
+        ],
+        [
+          1,
+          "quarantine:Interface",
+          "Neural link",
+          4
+        ],
+        [
+          2,
+          "quarantine:Shield",
+          "Suit integrity",
+          50
+        ],
+        [
+          3,
+          "quarantine:Shield",
+          "quarantine:Interface",
+          3
+        ],
+        [
+          2,
+          "quarantine:Cells",
+          "Battery cells",
+          12
+        ]
+      ],
+      "version": 1
+    },
+    "id": "quarantine",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          5600,
+          0,
+          600
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          1300,
+          0,
+          600
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          700,
+          0,
+          600
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          5000,
+          0,
+          1000
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          5100,
+          0,
+          900
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          5500,
+          0,
+          800
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          4200,
+          0,
+          1700
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          5400,
+          0,
+          1000
+        ],
+        "id": "harbor:quarantine_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5000,
+          0,
+          400
+        ],
+        "id": "harbor:quarantine_2",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4810,
+          0,
+          430
+        ],
+        "id": "harbor:quarantine_3",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5000,
+          325,
+          600
+        ],
+        "id": "harbor:quarantine_4",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5400,
+          0,
+          400
+        ],
+        "id": "harbor:quarantine_5",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          5210,
+          0,
+          430
+        ],
+        "id": "harbor:quarantine_6",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5400,
+          325,
+          600
+        ],
+        "id": "harbor:quarantine_7",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5800,
+          0,
+          400
+        ],
+        "id": "harbor:quarantine_8",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          5610,
+          0,
+          430
+        ],
+        "id": "harbor:quarantine_9",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5800,
+          325,
+          600
+        ],
+        "id": "harbor:quarantine_10",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:taxi",
+        "at": [
+          4700,
+          0,
+          1100
+        ],
+        "id": "harbor:quarantine_11",
+        "label": "Taxi",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      }
+    ],
+    "schema": 2
+  },
+  "story": {
+    "id": "beacon:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "Inspect the leaking reactor beside the cupboard. Use the medical injector after exposure.",
+        "dest": "",
+        "effect": 0,
+        "id": "beacon:start",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Contain the breach",
+        "who": "",
+        "x": 20,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "beacon:finish",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Clearance granted",
+        "who": "",
+        "x": 620,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "Dispatch received.",
+        "dest": "beacon:finish",
+        "effect": 0,
+        "id": "beacon:exam",
+        "kind": 4,
+        "mark": 0,
+        "ref": "Interface",
+        "source": "beacon:start",
+        "target": "",
+        "test": 1,
+        "threshold": 8,
+        "title": "Resolve the distress signal",
+        "who": "harbor:lin",
+        "x": 320,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "Activate Neural overclock before asking me to decode the signal.",
+        "dest": "",
+        "effect": 0,
+        "id": "beacon:advice",
+        "kind": 6,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "What do I need?",
+        "who": "harbor:lin",
+        "x": 320,
+        "y": 380
+      }
+    ],
+    "schema": 1,
+    "title": "Quarantine Pier",
+    "world": "harbor"
+  }
+}
