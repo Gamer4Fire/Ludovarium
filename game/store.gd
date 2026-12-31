@@ -77,6 +77,14 @@ func latest():
 			best.source=suffix
 	return best
 
+func valid_position(a,data):
+	if not simulation or not simulation.placement or a.is_empty(): return true
+	if not data is Dictionary or not data.get("gates") is Dictionary: return false
+	if not simulation.placement.allowed(Vector3(a[0],a[1],a[2]),data.gates):
+		reason="Unsafe position. Shift+F10 rescues at spawn. Save to another slot."
+		return false
+	return true
+
 func compatible(entry):
 	if story and entry!=null and entry.get("schema")!=4: return false
 	if entry!=null and entry.has("blocked"):
@@ -92,7 +100,8 @@ func compatible(entry):
 				reason=UNSAFE
 				return false
 		var saved=entry.get("simulation")
-		if not saved is Dictionary or (simulation.region and saved.get("tick")!=entry.ticks) or not simulation.restore(saved,true):
+		if not valid_position(entry.position,saved): return false
+		if not saved is Dictionary or (simulation.region and saved.get("tick")!=entry.ticks) or not simulation.restore(saved,true) or (simulation.society and (not story or not simulation.society.consistent(saved.civic,entry.story.log))):
 			reason=UNSAFE
 			return false
 	return true
@@ -109,9 +118,11 @@ func save_state(ledger,ticks=0,position=null):
 	var bank=".b" if current!=null and current.source.begins_with(".a") else ".a"
 	var target=path+bank
 	var stage=target+".stage"
+	if position!=null and not position is Vector3: return false
 	var pos=[] if position==null else [position.x,position.y,position.z]
 	for n in pos:
 		if not is_finite(n) or absf(n)>1000000: return false
+	if simulation and not valid_position(pos,simulation.state): return false
 	var data={"schema":2,"generation":gen,"flags":ledger.snapshot(),"ticks":ticks,"position":pos}
 	if not content.is_empty():
 		data.schema=3
@@ -141,7 +152,7 @@ func save_state(ledger,ticks=0,position=null):
 	if not ok or check==null or check.has("blocked") or not compatible(check) or check.generation!=gen or fault=="before_publish": return false
 	return SaveCommit.new().publish(stage,target)
 
-func recover(ledger):
+func recover(ledger,rescue=false):
 	# Explicit read-only salvage. Never rename, truncate or republish a bank.
 	var candidates=[]
 	for suffix in SUFFIXES:
@@ -151,6 +162,9 @@ func recover(ledger):
 			candidates.append(entry)
 	candidates.sort_custom(func(a,b): return a.generation>b.generation)
 	for candidate in candidates:
+		if rescue and simulation and simulation.placement:
+			var p=simulation.placement.spawn
+			candidate.position=[p.x,p.y,p.z]
 		if activate(ledger,candidate): return true
 	reason="No compatible generation"
 	return false

@@ -40,6 +40,7 @@ func say(msg,bad=false):
 func button(parent,title,method):
 	buttons[title]=kit.button(parent,title,method)
 
+var civic=preload("res://addons/construction/civic_editor.gd").new()
 var storey=OptionButton.new()
 var cutaway=CheckButton.new()
 var surface=CheckButton.new()
@@ -66,6 +67,9 @@ func setup(host):
 	assets_panel.setup(self)
 	button(row,"Library",func(): commands.invoke("Asset library"))
 	button(row,"Stories",ui.show_editor)
+	add_child(civic)
+	civic.setup(self)
+	button(view,"Factions and reputation",civic.open)
 	slug.placeholder_text="Location ID"
 	view.add_child(slug)
 	view.add_child(recent)
@@ -269,6 +273,8 @@ func begin(id,graph):
 	guide=null
 	commands.pinned=false
 	lib=next
+	civic.rows=[]
+	civic.hide()
 	storey.select(0)
 	cutaway.button_pressed=false
 	surface.button_pressed=false
@@ -310,6 +316,7 @@ func reopen():
 	if error: return say(error,true)
 	if not begin(slug.text,bundle.story): return false
 	allocation=check.allocation
+	civic.rows=Location.Sim.integers(bundle.design.get("society",{}).get("rows",[]))
 	ui.begin(bundle.story.world,bundle.story.id.get_slice(":",0))
 	ui.draft=Location.Sim.integers(bundle.story)
 	ui.draw_graph()
@@ -478,7 +485,9 @@ func document():
 			records.append(row)
 		elif not n.has_meta("guide"):
 			return {}
-	return {"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
+	var design={"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
+	if civic.rows: design.society={"version":1,"rows":civic.rows.duplicate(true)}
+	return design
 
 func validate():
 	if not active_canvas(): return say("Open the location first",true)

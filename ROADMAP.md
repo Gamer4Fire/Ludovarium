@@ -1,6 +1,23 @@
 # Ludovarium capability roadmap
 
-## After 08B
+## 09A review and next milestone
+
+Locations now include optional factions, authored access and witness rules, directed relations, separate standings and story effects. See [09A review](REVIEW09A.md). Character progression is next after review, with reusable advancement rules, gated choices, transactional costs and migration across both RPG rulesets. Combat, crafting, terrain generation and the full Mod Manager stay separate.
+
+## Permanent track — Ludovarium World Builder
+
+World Builder will be a separate offline application. An author chooses a seed, world extent, resolution, enabled history modules and a historical date. No generator or prehistory workload is required for a hand-built RPG.
+
+1. Generate geography first. Establish a coordinate system, terrain elevations, watersheds, rivers, standing water, climate, biomes and finite natural resource deposits. Reserve valid surface and traversal data for settlements, roads, ports and interiors.
+2. Seed populations according to carrying capacity and access. Advance region-scale settlements, migration, trade, cultures, borders and political transitions at coarse intervals. Resolve significant people, journeys, property, affiliations and witnessed events individually. Conserve population and possessions on promotion. Allocate a permanent identity before interaction. Derive stable seeds from world, module version, identity and logical event order.
+3. Let authors inspect history and choose a date. Materialize a playable snapshot with active schedules, routes, ownership, knowledge, faction relationships, quest references and provenance as of that date. Exclude future knowledge. Test replay from the nearest earlier checkpoint against generation to the same date. Pin module versions and content dependencies.
+4. Design the shared format and validators before generation. Builder, Kit and runtime consume one versioned world manifest, pack order, units, namespaced records, placement ledger and typed C++ rule interfaces. Producers write identical definitions, instances, spatial layers and event data. The Kit must be able to open, edit and play a generated district directly. A handcrafted district can replace a generated one while preserving external references.
+5. Store generated base data, stable allocation keys, retired identities and author overrides separately. Regeneration performs a three-way merge against the previous base. Preserve author additions, deletes and edits. Expose conflicting changes and dangling references for explicit resolution before atomic publication. Keep the previous snapshot recoverable. Never silently regenerate an encountered character or reassign property.
+6. Apply identical schema, resource, navigation, reference, quest, save and export checks to all producers. Retain every rejection as a replayable regression fixture with seed, versions, date, input packs, smallest failing world and diagnostics. Reproduce through the hand-authoring path, classify generator failure versus a Kit/runtime defect, fix the responsible side and require both paths to pass. Include mixed-origin reload, regeneration, ownership and date-selection cases. Keep deep simulation opt-in after export.
+
+This track is planned. Population-scale work and the century benchmark remain deferred.
+
+## Historical status after 08B
 
 Coordinated quests, reusable conversation and walkable draft testing are at prototype review. Reserve full 3D location editing for a dedicated milestone. Factions, combat, crafting, aggregate populations and the full Mod Manager remain deferred.
 

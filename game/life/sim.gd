@@ -6,6 +6,8 @@ const Navigation=preload("res://life/navigation.gd")
 const Sheets=preload("res://life/sheets.gd")
 var inventory=Sheets.new()
 var nav
+var placement
+var society
 var region
 var stations={}
 var planner=LifePlanner.new()
@@ -94,7 +96,7 @@ func setup(pack,catalog=false):
 	var candidate=get_script().new()
 	var problem=candidate._build(pack,catalog)
 	if problem: return problem
-	for field in ["state","inventory","region","nav","stations","rules","ids","places","traces","commits","counters"]:
+	for field in ["society","placement","state","inventory","region","nav","stations","rules","ids","places","traces","commits","counters"]:
 		set(field,candidate.get(field))
 	return ""
 
@@ -214,11 +216,16 @@ func restore(data,validate_only=false):
 	if nav and not region and not nav.valid_state(data): return false
 	if data.player_food>1000000: return false
 	if data.has("rpg") and not inventory.valid(data.rpg): return false
+	var replay={}
+	if society:
+		replay=society.review(data.get("civic"),data.tick)
+		if not replay: return false
 	if validate_only: return true
 	if rules.has("network") and not region.recover(integers(data.duplicate(true))): return false
 	state=integers(data.duplicate(true))
 	if not state.has("rpg"): state.rpg=inventory.seed.duplicate(true)
 	inventory.state=state
+	if society: society.bind(state,replay)
 	if nav: nav.sync(state.gates)
 	for id in ids: traces[id].clear()
 	commits.clear()
@@ -515,6 +522,7 @@ func intervene(op,target="",value=true):
 	if s.protected or s.owner!="": return false
 	match op:
 		"take":
+			if society and (target in society.properties or not society.allowed(target)): return false
 			if s.stock<=0 or not s.open or (s.kind=="shop" and (not staffed(target) or not inside(s.hours))): return false
 			if not inventory.settle("player",target,1,0): return false
 		"open","silent": s.open=value
@@ -528,6 +536,14 @@ func intervene(op,target="",value=true):
 			a.cool.clear()
 			if a.task.is_empty() or a.task.target==target: interrupt(id,"facility changed")
 	return true
+
+# Permanent contact keys and numbered incidents share the resident identity.
+# Evidence is derived from the event journal, never copied to contact memory.
+func knows(person,fact):
+	if person not in state.people: return false
+	if fact is String: return fact in state.people[person].known
+	if not society or not fact is int or fact<1: return false
+	return [society.keys.find(person),fact] in society.view.known
 
 func reassess(id):
 	var a=state.people[id]

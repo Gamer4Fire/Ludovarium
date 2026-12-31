@@ -17,6 +17,10 @@ const Location=preload("res://town/location.gd")
 var startup={"physics":[],"stream":[],"assets":[],"frames":[]}
 var startup_last=0
 func location_probe():
+	if living.sim.society:
+		story_probe=preload("res://town/civic_probe.gd").new()
+		story_probe.run.call_deferred(self)
+		return
 	if living.sim.nav.layers:
 		story_probe=preload("res://town/floor_probe.gd").new()
 		story_probe.run.call_deferred(self)
@@ -274,7 +278,7 @@ func _ready():
 		world_id=adventure.world
 	var overrides={}
 	if OS.has_feature("editor") and "ninth-check" in args:
-		overrides["vale"]=Records.read_json((((((("res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
+		overrides["vale"]=Records.read_json((((((("res://../results/m09a/ninth.json" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
 	var error=""
 	if design!=null:
 		location=Location.new()
@@ -478,6 +482,9 @@ func _unhandled_key_input(event):
 				living.sheet=show_sheet
 				living.next_refresh=0
 		KEY_R:
+			if living and living.sim.society and not (living.panel.visible and living.sheet):
+				say("Report delivered" if living.sim.society.report(nearest()) else "No new evidence")
+				return
 			if living and living.panel.visible and living.sheet:
 				say("Transferred" if living.exchange() else "No eligible transfer")
 		KEY_F8:
@@ -500,13 +507,13 @@ func _unhandled_key_input(event):
 			say("Saved" if target.save_state(ledger,db.clock_ticks(),player.position) else target.reason)
 		KEY_F10:
 			var file=save_slot()
-			say("Recovered "+file.recovered_from+"   /   Save to a different slot" if restore(file,true) else file.reason)
+			say("Recovered "+file.recovered_from+"   /   Save to a different slot" if restore(file,true,event.shift_pressed) else file.reason)
 		KEY_F9:
 			var file=save_slot()
 			say("Restored" if restore(file) else file.reason)
 
-func restore(file,recover=false):
-	if not (file.recover(ledger) if recover else file.read_state(ledger)): return false
+func restore(file,recover=false,rescue=false):
+	if not (file.recover(ledger,rescue) if recover else file.read_state(ledger)): return false
 	if story: conversation.close_panel()
 	db.set_ticks(file.restored_ticks)
 	elapsed=0.0
@@ -520,7 +527,7 @@ func restore(file,recover=false):
 		ledger.restore(flags)
 	if file.has_position:
 		var p=file.restored_position
-		player.position=Vector3(clampf(p.x,.5,world.size.x*24-.5),p.y if location and living.sim.nav.layers else .15,clampf(p.z,.5,world.size.y*24-.5))
+		player.position=Vector3(clampf(p.x,.5,world.size.x*24-.5),p.y if location else .15,clampf(p.z,.5,world.size.y*24-.5))
 		player.velocity=Vector3.ZERO
 		grid.request(player.position)
 		loading=not grid.settled()
@@ -731,7 +738,7 @@ func advance_world(delta):
 		living.sim.advance(int(elapsed),not actors.is_empty())
 		if OS.has_feature("editor") and "ninth-check" in args and living.sim.state.tick==300:
 			var hash_value=living.sim.digest()
-			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
+			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m09a/editor.txt" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
 			print("NINTH hash=",hash_value," match=",ok)
 			get_tree().quit(0 if ok else 1)
 	elapsed-=int(elapsed)

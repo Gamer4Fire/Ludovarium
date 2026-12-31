@@ -1,0 +1,786 @@
+{
+  "design": {
+    "allocation": {
+      "high": 17,
+      "retired": {}
+    },
+    "ground": "b39a69",
+    "id": "guildhall",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          2300,
+          0,
+          800
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          1300,
+          0,
+          600
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          700,
+          0,
+          600
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          1700,
+          0,
+          1200
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          2200,
+          0,
+          1000
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          1500,
+          0,
+          1000
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          2600,
+          0,
+          1600
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          1700,
+          0,
+          1000
+        ],
+        "id": "harbor:guildhall_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1300,
+          0,
+          500
+        ],
+        "id": "harbor:guildhall_2",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          1110,
+          0,
+          530
+        ],
+        "id": "harbor:guildhall_3",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          1300,
+          325,
+          700
+        ],
+        "id": "harbor:guildhall_4",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1700,
+          0,
+          500
+        ],
+        "id": "harbor:guildhall_5",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          1510,
+          0,
+          530
+        ],
+        "id": "harbor:guildhall_6",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          1700,
+          325,
+          700
+        ],
+        "id": "harbor:guildhall_7",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2100,
+          0,
+          500
+        ],
+        "id": "harbor:guildhall_8",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          1910,
+          0,
+          530
+        ],
+        "id": "harbor:guildhall_9",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2100,
+          325,
+          700
+        ],
+        "id": "harbor:guildhall_10",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2500,
+          0,
+          500
+        ],
+        "id": "harbor:guildhall_11",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2310,
+          0,
+          530
+        ],
+        "id": "harbor:guildhall_12",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2500,
+          325,
+          700
+        ],
+        "id": "harbor:guildhall_13",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:bale",
+        "at": [
+          1300,
+          0,
+          1300
+        ],
+        "id": "harbor:guildhall_14",
+        "label": "Bale",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "library:bale",
+        "at": [
+          2000,
+          0,
+          1300
+        ],
+        "id": "harbor:guildhall_15",
+        "label": "Bale",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "library:bale",
+        "at": [
+          2600,
+          0,
+          1300
+        ],
+        "id": "harbor:guildhall_16",
+        "label": "Bale",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "library:orchard",
+        "at": [
+          1000,
+          0,
+          1200
+        ],
+        "id": "harbor:guildhall_17",
+        "label": "Orchard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      }
+    ],
+    "schema": 2,
+    "society": {
+      "rows": [
+        [
+          0,
+          "guild:weavers",
+          "Weavers",
+          3
+        ],
+        [
+          0,
+          "guild:dyers",
+          "Dyers",
+          2
+        ],
+        [
+          1,
+          "harbor:bea",
+          "guild:weavers",
+          3
+        ],
+        [
+          1,
+          "harbor:lin",
+          "guild:weavers",
+          1
+        ],
+        [
+          2,
+          "guild:weavers",
+          "guild:dyers",
+          -45
+        ],
+        [
+          2,
+          "guild:dyers",
+          "guild:weavers",
+          15
+        ],
+        [
+          3,
+          "guild:weavers",
+          "guild:weavers",
+          0
+        ],
+        [
+          4,
+          "guild:weavers",
+          "guild:weavers",
+          10
+        ],
+        [
+          5,
+          "harbor:cupboard",
+          "guild:weavers",
+          2
+        ],
+        [
+          5,
+          "harbor:market",
+          "guild:weavers",
+          1
+        ],
+        [
+          6,
+          "harbor:cupboard",
+          "harbor:lin",
+          4
+        ],
+        [
+          7,
+          "harbor:lin",
+          "harbor:bea",
+          -7
+        ],
+        [
+          8,
+          "guildhall:advance",
+          "guild:weavers",
+          1
+        ],
+        [
+          9,
+          "guildhall:join",
+          "guild:weavers",
+          -30
+        ],
+        [
+          10,
+          "guildhall:advance",
+          "guild:weavers",
+          -20
+        ],
+        [
+          11,
+          "guildhall:gossip",
+          "harbor:bea",
+          1
+        ],
+        [
+          12,
+          "guildhall:join",
+          "guild:weavers",
+          1
+        ],
+        [
+          12,
+          "guildhall:advance",
+          "guild:weavers",
+          2
+        ],
+        [
+          13,
+          "guildhall:advance",
+          "guild:weavers",
+          5
+        ],
+        [
+          14,
+          "harbor:market",
+          "guild:weavers",
+          -12
+        ]
+      ],
+      "version": 1
+    }
+  },
+  "story": {
+    "id": "guildhall:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "guildhall:outside",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Outside",
+        "who": "",
+        "x": 20,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "guildhall:member",
+        "kind": 1,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Member",
+        "who": "",
+        "x": 560,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "guildhall:trusted",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Trusted",
+        "who": "",
+        "x": 1100,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "Welcome. Your first rank grants limited access.",
+        "dest": "guildhall:member",
+        "effect": 0,
+        "id": "guildhall:join",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "guildhall:outside",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Sign the guild roll",
+        "who": "harbor:bea",
+        "x": 285,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "The stores are now open to you.",
+        "dest": "guildhall:trusted",
+        "effect": 0,
+        "id": "guildhall:advance",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "guildhall:member",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Take the journeyman oath",
+        "who": "harbor:bea",
+        "x": 825,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "A witness identified you at the stores.",
+        "dest": "",
+        "effect": 0,
+        "id": "guildhall:gossip",
+        "kind": 6,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Any incident reports?",
+        "who": "harbor:bea",
+        "x": 285,
+        "y": 380
+      },
+      {
+        "amount": 0,
+        "body": "We supply the river towns with cloth.",
+        "dest": "",
+        "effect": 0,
+        "id": "guildhall:welcome",
+        "kind": 6,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "What is this place?",
+        "who": "harbor:bea",
+        "x": 825,
+        "y": 380
+      }
+    ],
+    "schema": 1,
+    "title": "Hall of Weavers",
+    "world": "harbor"
+  }
+}

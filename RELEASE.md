@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-08E.zip | Current private distribution archive |
+| Releases/Ludovarium-09A.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m08e | Review evidence, including inventory, measurements and receipt hashes |
+| results/m09a | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -21,7 +21,15 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
 
-## Milestone 08E procedure
+## Milestone 09A procedure
+
+In an isolated private project record the pre-work boundary, edits and hashes. Use the pinned 4.8 editor and native build dependencies. Set LUDO_M09A=1, LUDO_M08E=1, LUDO_M08D=1, LUDO_M08C=1 and LUDO_M08B=1. Set LUDO_RECEIPTS to the absolute results/m09a path. Use a new evidence directory. Run compile.cmd and tools/check09a.cmd and retain the native transcript as native.txt. Run these Python entry points with -B, one editor at a time.
+
+1. tools/accept08d.py runs inherited suites and the Kit asset revision cycle. This advances the revision counter. Use a disposable checkout. Run tools/import08e.py with stdout saved as import.txt for isolated reimport challenges.
+2. tools/accept08e.py migration studio runs archived 08D bank and multi-level Kit checks. tools/accept09a.py runs archived 08E position tests, both Kit drafts, social and layer adversaries, guarded export, rendered runs and outcome audits. To repeat initial generation start from a copy without guildhall and outpost. Keep that initial Kit transcript as creation.txt. Run tools/pacing09a.py for the startup breakdown.
+3. Only on the original verified 08E installation use tools/release09a.py rotate once. Compare both archive manifests and Current, verify Play.cmd --verify at root and in Current independently, then run tools/release09a.py measure under the original permissions. Never rotate an installed 09A with this utility. See [review](REVIEW09A.md).
+
+## Historical Milestone 08E procedure
 
 Use an isolated private working project with the pinned Godot 4.8 editor, original private 08D dependencies, 08D Current, archive receipts and no author changes. Capture sizes using the release05 boundary before creating results/m08e. Capture base commit, protected hashes and original edits. Run compile.cmd and tools/check08a.cmd. Set LUDO_M08E=1 and LUDO_RECEIPTS to the absolute results/m08e directory. All editors must finish sequentially.
 

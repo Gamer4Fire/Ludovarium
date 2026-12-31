@@ -17,7 +17,20 @@ func build(id,lab):
 	if FileAccess.file_exists(studio.Location.path(id)):
 		expect(studio.reopen(),"open")
 		await wait_frames(3)
-		if ok: await finish(id,lab)
+		if ok:
+			var target=studio.root.get_children().filter(func(n):return n.get_script()==studio.Brush and n.asset=="Deck")[0]
+			studio.select_node(target)
+			expect(studio.duplicate_piece(),"duplicate deck")
+			var copy=studio.selected()[0]
+			var mgr=studio.kit.get_undo_redo()
+			var history=mgr.get_history_undo_redo(mgr.get_object_history_id(studio.root))
+			history.undo()
+			expect(not copy.is_inside_tree(),"undo")
+			history.redo()
+			expect(copy.is_inside_tree() and copy.position.y==3,"redo")
+			history.undo()
+			print("UPPER DUPLICATE UNDO REDO ",ok)
+			await finish(id,lab)
 		return
 	expect(graph.begin("harbor",id),"story")
 	graph.controls.title.text_changed.emit("Ion Relay" if lab else "The Copper Kettle")
@@ -140,7 +153,7 @@ func finish(id,lab):
 	var proof=folder+"/"+id+"-draft.json"
 	var receipt=JSON.parse_string(FileAccess.get_file_as_string(proof)) if FileAccess.file_exists(proof) else {}
 	expect(receipt.get("pid")==graph.child_pid and receipt.get("errors")==[],"walk "+id)
-	if ok: expect(studio.publish(),"publish")
+	if ok and not FileAccess.file_exists(studio.Location.path(id)): expect(studio.publish(),"publish")
 
 func run(dock):
 	studio=dock

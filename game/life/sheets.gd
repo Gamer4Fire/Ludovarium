@@ -251,7 +251,9 @@ func touch(src,dst):
 		elif id in state.sites: state.sites[id].rev+=1
 
 # Called by the simulation only after lease, access and interaction checks.
+var policy
 func settle(actor,target,food,cash):
+	if policy and actor==PLAYER and (target in policy.properties or not policy.allowed(target)): return false
 	if not actor in state.rpg.actors or not target in bags: return false
 	if target in state.sites and bags[target].owner not in ["",actor]: return false
 	if target not in state.sites and (cash or target not in state.people): return false

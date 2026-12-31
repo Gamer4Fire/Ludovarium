@@ -146,7 +146,7 @@ func point(key):
 func value(n):
 	match n.test:
 		1,2: return sim.state.rpg.actors.player.stats[n.ref]
-		3: return int(n.ref in sim.state.people[n.who].known)
+		3: return int(sim.knows(n.who,n.ref))
 		4: return sim.state.people[n.who].trust.get(n.ref,0)
 		5:
 			var stack=sim.state.rpg.stacks.get(n.ref,{})
@@ -165,10 +165,14 @@ func attempt(id,where,apply=false):
 	if i<0 or not where is Vector3 or not where.is_finite(): return WHY[1]
 	var n=rows()[i]
 	if n.kind<4: return WHY[1]
+	if sim.society and not sim.society.allowed(n.id): return "Faction requirement"
 	var observed=value(n)
 	var distance=ceili(minf(999999,where.distance_to(point(n.who))*100))
 	var funds=sim.state.people[n.who].cash if n.kind==4 else 0
-	var result=core.attempt([i,observed,distance,funds,1],sim.state.tick,post if apply else Callable())
+	var handler=post
+	if sim.society and id in sim.society.subjects:
+		handler=func(_effect,_target,_amount):return sim.society.reply(id)
+	var result=core.attempt([i,observed,distance,funds,1],sim.state.tick,handler if apply else Callable())
 	if result==5:
 		return TESTS[n.test]+" "+n.ref+"   "+str(observed)+" / "+str(n.threshold)
 	if result==0 and apply: note=n.body
@@ -180,7 +184,7 @@ func trigger(where):
 	return null
 
 func choices(speaker):
-	return rows().filter(func(n): return n.kind in [4,6] and active(n) and n.who==speaker and not done(n.id) and (draft.schema==1 or attempt(n.id,point(speaker))=="Ready"))
+	return rows().filter(func(n): return n.kind in [4,6] and active(n) and n.who==speaker and not done(n.id) and (not sim.society or sim.society.allowed(n.id)) and (draft.schema==1 or attempt(n.id,point(speaker))=="Ready"))
 
 func journal(display=Callable()):
 	var text=""
@@ -197,7 +201,7 @@ func journal(display=Callable()):
 	for e in core.journal():
 		var n=rows()[e[0]]
 		text+="\n"+(display.call(n.who) if display.is_valid() else n.who)+"   /   "+n.title+"\n"+n.body
-	return text
+	return text+(sim.society.describe() if sim.society else "")
 
 func snapshot():
 	var log=[]

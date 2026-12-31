@@ -72,6 +72,7 @@ func library(world):
 
 func compile_document(doc,story):
 	var fields=["schema","id","ground","rows"]
+	if doc is Dictionary and doc.has("society"): fields.append("society")
 	if doc is Dictionary and doc.get("schema")==2: fields.append("allocation")
 	if not Story.shape(doc,fields) or (doc.schema!=1 and doc.schema!=2) or not doc.id is String or not doc.id.is_valid_identifier() or doc.id.length()>32 or not doc.rows is Array or doc.rows.size()>256 or not Sim.discrete(doc): return "Invalid location header or too many objects"
 	doc=Sim.integers(doc.duplicate(true))
@@ -221,9 +222,19 @@ func compile_document(doc,story):
 	resolved.config.names=names
 	resolved.config.spawn=[spawn.x,spawn.y]
 	resolved.config.title=story.title
+	sim.placement=preload("res://town/position_policy.gd").new()
+	sim.placement.configure(self)
+	if doc.has("society"):
+		sim.society=preload("res://life/society.gd").new()
+		var issue=sim.society.setup(sim,graph.rows(),doc.society)
+		sim.inventory.policy=sim.society
+		if issue: return issue
 	resolved.config.save+="_"+doc.id
 	var content=doc.duplicate(true)
 	content.erase("allocation")
+	if sim.society:
+		for r in content.society.rows:
+			if r[0]==0: r[2]=r[1]
 	content.schema=1
 	for row in content.rows:
 		if row.asset in assets.entries: row["revision_hash"]=assets.entries[row.asset].hash

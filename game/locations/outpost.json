@@ -1,0 +1,795 @@
+{
+  "design": {
+    "allocation": {
+      "high": 17,
+      "retired": {}
+    },
+    "ground": "495763",
+    "id": "outpost",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          6000,
+          0,
+          800
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          1300,
+          0,
+          600
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          700,
+          0,
+          600
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          5400,
+          0,
+          1200
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          5900,
+          0,
+          1000
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          5200,
+          0,
+          1000
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          6300,
+          0,
+          1600
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          5400,
+          0,
+          1000
+        ],
+        "id": "harbor:outpost_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5000,
+          0,
+          500
+        ],
+        "id": "harbor:outpost_2",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          4810,
+          0,
+          530
+        ],
+        "id": "harbor:outpost_3",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5000,
+          325,
+          700
+        ],
+        "id": "harbor:outpost_4",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5400,
+          0,
+          500
+        ],
+        "id": "harbor:outpost_5",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          5210,
+          0,
+          530
+        ],
+        "id": "harbor:outpost_6",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5400,
+          325,
+          700
+        ],
+        "id": "harbor:outpost_7",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          5800,
+          0,
+          500
+        ],
+        "id": "harbor:outpost_8",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          5610,
+          0,
+          530
+        ],
+        "id": "harbor:outpost_9",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          5800,
+          325,
+          700
+        ],
+        "id": "harbor:outpost_10",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Alloy",
+        "at": [
+          6200,
+          0,
+          500
+        ],
+        "id": "harbor:outpost_11",
+        "label": "Alloy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Strut",
+        "at": [
+          6010,
+          0,
+          530
+        ],
+        "id": "harbor:outpost_12",
+        "label": "Strut",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Canopy",
+        "at": [
+          6200,
+          325,
+          700
+        ],
+        "id": "harbor:outpost_13",
+        "label": "Canopy",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          5000,
+          0,
+          1300
+        ],
+        "id": "harbor:outpost_14",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          5700,
+          0,
+          1300
+        ],
+        "id": "harbor:outpost_15",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Cargo",
+        "at": [
+          6300,
+          0,
+          1300
+        ],
+        "id": "harbor:outpost_16",
+        "label": "Cargo",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:taxi",
+        "at": [
+          4700,
+          0,
+          1200
+        ],
+        "id": "harbor:outpost_17",
+        "label": "Taxi",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      }
+    ],
+    "schema": 2,
+    "society": {
+      "rows": [
+        [
+          0,
+          "exchange:wardens",
+          "Wardens",
+          4
+        ],
+        [
+          0,
+          "exchange:salvage",
+          "Salvagers",
+          2
+        ],
+        [
+          0,
+          "exchange:medics",
+          "Medics",
+          3
+        ],
+        [
+          1,
+          "harbor:gia",
+          "exchange:medics",
+          2
+        ],
+        [
+          1,
+          "harbor:bea",
+          "exchange:wardens",
+          3
+        ],
+        [
+          1,
+          "harbor:lin",
+          "exchange:wardens",
+          1
+        ],
+        [
+          2,
+          "exchange:wardens",
+          "exchange:salvage",
+          -100
+        ],
+        [
+          2,
+          "exchange:salvage",
+          "exchange:wardens",
+          15
+        ],
+        [
+          3,
+          "exchange:wardens",
+          "exchange:wardens",
+          15
+        ],
+        [
+          4,
+          "exchange:wardens",
+          "exchange:wardens",
+          10
+        ],
+        [
+          5,
+          "harbor:cupboard",
+          "exchange:wardens",
+          2
+        ],
+        [
+          5,
+          "harbor:market",
+          "exchange:wardens",
+          2
+        ],
+        [
+          6,
+          "harbor:cupboard",
+          "harbor:lin",
+          7
+        ],
+        [
+          7,
+          "harbor:lin",
+          "harbor:bea",
+          -20
+        ],
+        [
+          8,
+          "outpost:advance",
+          "exchange:wardens",
+          1
+        ],
+        [
+          9,
+          "outpost:join",
+          "exchange:wardens",
+          -30
+        ],
+        [
+          10,
+          "outpost:advance",
+          "exchange:wardens",
+          -20
+        ],
+        [
+          11,
+          "outpost:gossip",
+          "harbor:bea",
+          1
+        ],
+        [
+          12,
+          "outpost:join",
+          "exchange:wardens",
+          1
+        ],
+        [
+          12,
+          "outpost:advance",
+          "exchange:wardens",
+          2
+        ],
+        [
+          13,
+          "outpost:advance",
+          "exchange:wardens",
+          5
+        ],
+        [
+          14,
+          "harbor:market",
+          "exchange:wardens",
+          -12
+        ]
+      ],
+      "version": 1
+    }
+  },
+  "story": {
+    "id": "outpost:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "outpost:outside",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Outside",
+        "who": "",
+        "x": 20,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "outpost:member",
+        "kind": 1,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Member",
+        "who": "",
+        "x": 560,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "",
+        "dest": "",
+        "effect": 0,
+        "id": "outpost:trusted",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Trusted",
+        "who": "",
+        "x": 1100,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "Welcome. Your first rank grants limited access.",
+        "dest": "outpost:member",
+        "effect": 0,
+        "id": "outpost:join",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "outpost:outside",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Request station clearance",
+        "who": "harbor:bea",
+        "x": 285,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "The stores are now open to you.",
+        "dest": "outpost:trusted",
+        "effect": 0,
+        "id": "outpost:advance",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "outpost:member",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Request a field badge",
+        "who": "harbor:bea",
+        "x": 825,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "A witness identified you at the stores.",
+        "dest": "",
+        "effect": 0,
+        "id": "outpost:gossip",
+        "kind": 6,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Any incident reports?",
+        "who": "harbor:bea",
+        "x": 285,
+        "y": 380
+      },
+      {
+        "amount": 0,
+        "body": "We keep the pumps working.",
+        "dest": "",
+        "effect": 0,
+        "id": "outpost:welcome",
+        "kind": 6,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "What is this place?",
+        "who": "harbor:bea",
+        "x": 825,
+        "y": 380
+      }
+    ],
+    "schema": 1,
+    "title": "Cinder Exchange",
+    "world": "harbor"
+  }
+}

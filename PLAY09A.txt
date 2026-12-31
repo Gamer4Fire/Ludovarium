@@ -1,0 +1,20 @@
+LUDOVARIUM 09A  |  PRIVATE WINDOWS REVIEW
+
+Extract the whole package. Play.cmd opens Hall of Weavers.
+Play.cmd outpost opens Cinder Exchange. The bare EXE opens Alderwick.
+Play.cmd kettle and Play.cmd relay open the multi-level tests.
+
+WASD move, mouse look, Shift run. Aim at the nearby stores and approach
+until the property prompt is visible. G requests access. T deliberately
+takes one meal without permission. A named witness must be close and
+have a clear view. J shows standings and evidence. R near the witness
+sends a report. There is no automatic broadcast. Find Bea near the
+market, press Q and choose the first reply twice to join and advance.
+Return to the stores and use G for lawful access. Stocks are finite.
+Use a fresh slot for each route through the story.
+
+1/2/3 outside dialogue select a slot. F5 saves and F9 loads.
+F10 reads a compatible generation. Shift+F10 in a Location explicitly
+rescues at spawn, discarding only the saved position in memory. Both
+recovery options leave the banks alone. Save to a different slot.
+Esc releases the mouse, then exits. Private review only. Keep notices.

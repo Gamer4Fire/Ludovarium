@@ -57,6 +57,10 @@ func description(id):
 	return name+"   /   "+str(s.stock)+" meals"
 
 func action(id):
+	if sim.society:
+		if id in sim.society.properties: return "G  Request property    T  Take without permission    /    "+description(id)
+		if id in sim.society.recipients: return "R  Send witness report    /    "+description(id)
+		if not sim.society.allowed(id): return "Service restricted    /    "+description(id)
 	if sim.region:
 		if id in sim.ids: return "E  Inspect    "+("G  Meal 1 coin    " if sim.rules.has("network") and sim.region.daily else "")+("T  Ask to wait    " if not sim.rules.has("network") and id==sim.region.spec.traveler else "")+description(id)
 		return "E  Inspect    "+description(id)
@@ -66,6 +70,11 @@ func action(id):
 	return hint[kind]+"     /     "+description(id)
 
 func interact(id,key,where=null):
+	if sim.society and id in sim.society.properties:
+		if key in [KEY_G,KEY_T]:
+			return "Collected" if sim.society.take(sim,id,where,key==KEY_T) else "Unavailable or wrong access"
+		return description(id)
+	if sim.society and not sim.society.allowed(id): return "Faction access refused"
 	if sim.region:
 		if key==KEY_G and sim.rules.has("network") and sim.region.daily and id in sim.ids:
 			return "Bought a meal for 1 coin" if sim.buy_meal(id,where) else "No spare meal, too far away or out of coins"
