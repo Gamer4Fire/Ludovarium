@@ -472,7 +472,7 @@ func details():
 	if n.kind!=6: option(n,"mark","Objective",Story.MARKS,true)
 	option(n,"test","Condition",Story.TESTS,true)
 	if n.test:
-		var refs=draft.nodes.filter(func(v): return v.kind in [4,5] and v!=n).map(func(v): return v.id) if n.test==6 else model.options([[],[2],[3],[0,1],[0],[4]][n.test])
+		var refs=draft.nodes.filter(func(v): return v.kind in [4,5] and v!=n).map(func(v): return v.id) if n.test==6 else (sim.ids.filter(func(id):return sim.melee and id in sim.melee.roles and sim.melee.roles[id][3]) if n.test==7 else model.options([[],[2],[3],[0,1],[0],[4]][n.test]))
 		option(n,"ref","Reference",refs)
 		if n.test in [1,2,4,5]: number(inspector,"Minimum units",n.threshold,1,100 if n.test==4 else 1000,func(v): remember(); n.threshold=v; validate())
 	for i in [3,4]: controls.test.set_item_disabled(i,n.kind==5)
@@ -607,7 +607,7 @@ func walk(design=null):
 	if encoded.length()>27000: return report("Draft exceeds process argument budget. Reset the test character.",true)
 	var args=["--path",ProjectSettings.globalize_path("res://"),"--resolution","1280x720","res://town.tscn","--","kit-preview="+encoded]
 	if "coordinated-test" in OS.get_cmdline_user_args(): args.append("kit-walk-test")
-	if design!=null and ("civic-studio" in OS.get_cmdline_user_args() or "growth-studio" in OS.get_cmdline_user_args() or "gear-studio" in OS.get_cmdline_user_args() or "effects-studio" in OS.get_cmdline_user_args() or "duel-studio" in OS.get_cmdline_user_args() or "encounter-studio" in OS.get_cmdline_user_args()):
+	if design!=null and ("civic-studio" in OS.get_cmdline_user_args() or "growth-studio" in OS.get_cmdline_user_args() or "gear-studio" in OS.get_cmdline_user_args() or "effects-studio" in OS.get_cmdline_user_args() or "roster-studio" in OS.get_cmdline_user_args() or "duel-studio" in OS.get_cmdline_user_args() or "encounter-studio" in OS.get_cmdline_user_args()):
 		args.append("location-test")
 		args=["--quit-after","1200","--log-file",OS.get_environment("LUDO_RECEIPTS")+"/"+design.id+"-child.log"]+args
 	if design!=null and ("location-studio" in OS.get_cmdline_user_args() or "asset-studio" in OS.get_cmdline_user_args() or "floor-studio" in OS.get_cmdline_user_args()):

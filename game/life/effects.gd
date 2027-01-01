@@ -27,6 +27,8 @@ var commodities=[]
 var costs=[]
 var consumables=[]
 var selectable=[]
+var protection={}
+var health_index=-1
 
 func collect(inv):
 	people=inv.seed.actors.keys()
@@ -119,7 +121,7 @@ func evaluate(r,t,until,cmd,views={}):
 		for key in pools:
 			current.append(int(a.current[key]))
 			maxima.append(views[id].maxima[key] if views else 1000000)
-		actors.append([current,maxima,guards[i]])
+		actors.append([current,maxima,guards[i],health_index if id in protection else -1,protection.get(id,0)])
 	return core.evaluate([int(t),int(until),int(fx.sequence),stats.size(),pools.size(),categories.size()],rules,actors,Sim.integers(fx.entries.duplicate(true)),cmd)
 
 func request(inv,id,source,target,serial,cancel=false,position=null):
@@ -146,6 +148,9 @@ func transact(inv,until,cmd):
 	if not inv.valid(r,fresh,true,until): return false
 	inv.state.rpg=r
 	inv.equipment.bind(fresh)
+	if protection:
+		var sim=spatial.get_ref()
+		sim.melee.reconcile(sim,v.fell)
 	return true
 
 func describe(r,t):

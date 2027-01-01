@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-11A.zip | Current private distribution archive |
+| Releases/Ludovarium-11B.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m11a | Review evidence, including inventory, measurements and receipt hashes |
+| results/m11b | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -20,6 +20,10 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 11B procedure
+
+Use the 11A private environment, LUDO_M11B set to 1 and LUDO_RECEIPTS pointing to a fresh results/m11b. Use check11b.cmd and pacing11b.py. Keep editor runs serial. Run inherited acceptance through 11A. Use `python -B tools/accept11b.py banks migration studio groups`. Retain the first roster-kit.txt as creation11b.txt when creating glade and depot in a disposable copy. Run studio again to reopen the locations. Package using accept09a.py package, run accept11b.py exported audit and prior exported audits through 09A. Review [the evidence](REVIEW11B.md) before using tools/release11b.py rotate for the one-time transition from 11A.
 
 ## Milestone 11A procedure
 

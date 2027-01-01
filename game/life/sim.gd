@@ -234,6 +234,7 @@ func restore(data,validate_only=false):
 		for actor in exposure.people: state.trails[actor]=[]
 	if not state.has("rpg"): state.rpg=inventory.seed.duplicate(true)
 	inventory.state=state
+	if melee:melee.bind(state.duel)
 	if inventory.equipment: inventory.equipment.bind(fresh)
 	if society: society.bind(state,replay)
 	if nav: nav.sync(state.gates)
@@ -308,6 +309,7 @@ func distance(from,to):
 	return 0 if from==to else absi(from[1]-1200)+absi(from[0]-to[0])+absi(to[1]-1200)
 
 func reason(id,op,target,actual=false):
+	if melee and (melee.down(self,id) or melee.down(self,target)):return "incapacitated"
 	var a=state.people[id]
 	var s=stamp(target)
 	if state.alarm and op!="escape": return "emergency"
@@ -512,6 +514,7 @@ func execute(id):
 	a.wake=state.tick+1
 
 func intervene(op,target="",value=true):
+	if melee and melee.down(self,target):return false
 	if region: return false
 	if op=="alarm":
 		state.alarm=value

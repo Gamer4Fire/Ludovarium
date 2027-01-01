@@ -1,0 +1,20 @@
+LUDOVARIUM 11B   |   PRIVATE WINDOWS REVIEW
+
+Extract the whole ZIP. Play.cmd opens The Glade. Play.cmd depot opens
+Depot Watch. The bare executable starts Alderwick. The earlier 11A
+trials are still available with Play.cmd briar and Play.cmd lockdown.
+
+Your objective is to subdue the hostile residents and report the sentry's
+defeat to Lin. In the Glade both residents attack. At the depot Sol is
+neutral. The HUD shows your selected resident and current action.
+
+WASD moves, Shift runs, mouse turns. N cycles residents, including
+neutrals. B switches between the equipped strike and a heavier unarmed
+strike. Face the selected resident and use F when in reach. C interrupts
+before contact. You keep the cost of a cancelled action. Selection is
+locked during a strike. The heavy strike is intentionally powerful.
+
+Once the sentry falls, approach Lin, press Q and choose the report.
+J opens the journal. I opens equipment. F5 saves, F9 restores.
+Use a separate slot and save before engaging. If incapacitated without
+a save or an available healing source, exit and relaunch to retry.

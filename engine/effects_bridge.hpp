@@ -89,7 +89,10 @@ public:
         }
         for(int i=0;i<actors.size();++i){
             effects::Actor a;
-            if(!row(actors[i],r,3)||!values(r[0],a.current)||!values(r[1],a.maxima)||!values(r[2],a.resistance))return {};
+            if(!row(actors[i],r,5)||!values(r[0],a.current)||!values(r[1],a.maxima)||!values(r[2],a.resistance))return {};
+            I policy{};
+            if(!read_field(r[3],a.health)||!read_field(r[4],policy))return {};
+            a.policy=effects::Life(policy);
             state.actors.push_back(std::move(a));
         }
         for(int i=0;i<entries.size();++i){
@@ -105,6 +108,9 @@ public:
         for(auto& e:result.state.active)list.append(Array::make(e.serial,e.rule,e.source,e.target,e.start));
         for(auto& a:result.state.actors){Array v;for(auto n:a.current)v.append(n);current.append(v);}
         for(auto& a:result.bonus){Array v;for(auto n:a)v.append(n);bonus.append(v);}
+        Array fell;
+        for(auto& actor:result.state.actors)fell.append(actor.fell);
+        output["fell"]=fell;
         output["sequence"]=result.state.sequence;output["entries"]=list;output["current"]=current;
         output["bonus"]=bonus;output["due"]=result.due;return output;
     }

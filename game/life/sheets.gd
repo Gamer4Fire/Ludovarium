@@ -181,7 +181,12 @@ func change(id,name,delta):
 	if name in a.current:
 		var v=a.current[name]+int(delta)
 		if not number(v,0,(equipment.views[id].maxima if equipment else derive(a.stats))[name]): return false
-		a.current[name]=v
+		if effects and id in effects.protection and effects.pools[effects.health_index]==name:
+			if (effects.protection[id]==1 and not a.current[name]) or (effects.protection[id]==3 and not v):return false
+			a.current[name]=v
+			var sim=effects.spatial.get_ref()
+			sim.melee.reconcile(sim)
+		else:a.current[name]=v
 	elif name in a.stats:
 		if equipment or (growth and id==PLAYER): return false
 		var v=a.stats[name]+int(delta)
@@ -230,6 +235,10 @@ func inspect(bag):
 	return result
 
 func _authorized(actor,src,dst,n):
+	if effects and effects.protection:
+		var sim=effects.spatial.get_ref()
+		for id in [actor,src,dst]:
+			if sim.melee.down(sim,id):return false
 	if not actor in state.rpg.actors or not src in bags or not dst in bags or src==dst or not number(n,1): return false
 	if bags[src].owner!=actor or bags[src].protected or bags[dst].protected: return false
 	for id in [src,dst]:

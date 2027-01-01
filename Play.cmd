@@ -8,7 +8,15 @@ if not exist "Ludovarium.exe" (
   exit /b 1
 )
 if /I "%~1"=="--verify" (
-  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=briar location-test
+  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=glade location-test
+  exit /b
+)
+if /I "%~1"=="depot" (
+  start "" "%CD%\Ludovarium.exe" -- location=depot
+  exit /b
+)
+if /I "%~1"=="briar" (
+  start "" "%CD%\Ludovarium.exe" -- location=briar
   exit /b
 )
 if /I "%~1"=="lockdown" (
@@ -91,4 +99,4 @@ if /I "%~1"=="deadband" (
   start "" "%CD%\Ludovarium.exe" -- story=deadband
   exit /b
 )
-start "" "%CD%\Ludovarium.exe" -- location=briar
+start "" "%CD%\Ludovarium.exe" -- location=glade

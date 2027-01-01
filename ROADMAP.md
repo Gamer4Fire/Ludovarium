@@ -1,5 +1,10 @@
 # Ludovarium capability roadmap
 
+## After 11B
+
+Use playtest feedback on switching targets, defeat and recovery before expanding combat. Ranged play, advanced custom spells, large battles, tactical turns, parties, crafting, destruction, terrain generation and the Mod Manager remain separate. Preserve the existing World Builder and optional simulation tracks.
+
+
 ## After 11A
 
 Review the two small encounters for feel before extending combat. Ranged play, advanced spell creation, tactical turns, parties, crafting, destruction, terrain generation and the Mod Manager remain separate. Retain the existing material, World Builder, simulation and social-history tracks.

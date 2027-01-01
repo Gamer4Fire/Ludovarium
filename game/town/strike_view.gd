@@ -2,7 +2,8 @@ extends Node3D
 # A short arc shows the active interval. This visual never queries or applies hits.
 var arcs=[]
 func _ready():
-	for color in [Color("79e5ff"),Color("ff944d")]:
+	for i in get_parent().living.sim.melee.actors.size():
+		var color=Color("ff944d") if i else Color("79e5ff")
 		var arc=MeshInstance3D.new()
 		var mesh=ImmediateMesh.new()
 		var mat=StandardMaterial3D.new()
@@ -23,8 +24,8 @@ func _ready():
 func update(host):
 	var s=host.living.sim
 	var duel=s.melee
-	for i in 2:
-		var node=host.actors.get(duel.foe) if i else host.avatar
+	for i in duel.actors.size():
+		var node=host.actors.get(duel.actors[i]) if i else host.avatar
 		var arc=arcs[i]
 		arc.visible=false
 		if not is_instance_valid(node):continue
@@ -37,7 +38,7 @@ func update(host):
 			pose=lerpf(-.12,.18,swing)*minf(1.0,float(age)/a[5])*clampf(float(a[5]+a[6]+a[7]-age)/a[7],0,1)
 		node.rotation.x=pose
 		var face=host.player.position-node.global_position if i else Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(s.state.duel.aim*.01))
-		if i and duel.holds(s,duel.foe) and not t[3]:node.rotation.y=atan2(face.x,face.z)
+		if i and duel.holds(s,duel.actors[i]) and not t[3]:node.rotation.y=atan2(face.x,face.z)
 		if t[0]<0 or age<a[5] or age>=a[5]+a[6]:continue
 		arc.visible=true
 		arc.global_position=node.global_position+Vector3.UP*1.03

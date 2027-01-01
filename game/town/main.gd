@@ -232,6 +232,7 @@ func nearest():
 	var best=""
 	var distance=INF
 	for id in objects.keys()+actors.keys():
+		if living and living.sim.melee and (living.sim.melee.down(living.sim,id) or living.sim.melee.down(living.sim,"player")):continue
 		if db.lookup(id).kind=="prop" and (not living or id not in living.sim.places): continue
 		var offset=(actors[id].global_position if actors.has(id) else (objects[id].global_position if location else db.position_at(id)))-player.position
 		if offset.length()>2.7: continue
@@ -299,7 +300,7 @@ func _ready():
 		world_id=adventure.world
 	var overrides={}
 	if OS.has_feature("editor") and "ninth-check" in args:
-		overrides["vale"]=Records.read_json((((((("res://../results/m11a/ninth.json" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/ninth.json" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/ninth.json" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/ninth.json" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/ninth.json" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/ninth.json" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
+		overrides["vale"]=Records.read_json((((((("res://../results/m11b/ninth.json" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/ninth.json" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/ninth.json" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/ninth.json" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/ninth.json" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/ninth.json" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/ninth.json" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
 	var error=""
 	if design!=null:
 		location=Location.new()
@@ -490,12 +491,18 @@ func _unhandled_key_input(event):
 		var sim=living.sim
 		if sim.state.duel.turns[0][3] and event.keycode not in [KEY_ESCAPE,KEY_F9] and not preview:return
 		if sim.state.duel.turns[0][3] and preview and event.keycode not in [KEY_ESCAPE,KEY_F4,KEY_F6,KEY_P,KEY_PERIOD]:return
+		if sim.melee.extended and event.keycode in [KEY_N,KEY_B] and not living.panel.visible:
+			if preview and preview.frozen:return
+			if not sim.melee.select(sim,event.keycode==KEY_B):say(sim.melee.feedback)
+			return
 		if event.keycode in [KEY_F,KEY_C] and not living.panel.visible:
-			if sim.melee.ended(sim):return
+			if sim.melee.ended(sim):
+				say("No active opponent")
+				return
 			if preview and preview.frozen:return
 			sim.melee.player_at=player.position
 			sim.melee.facing=Vector3.FORWARD.rotated(Vector3.UP,controls.yaw)
-			if not sim.melee.action(sim,0,1 if event.keycode==KEY_F else 2):say("Check recovery, gear and energy")
+			if not sim.melee.action(sim,0,1 if event.keycode==KEY_F else 2):say(sim.melee.feedback if sim.melee.feedback else "Cannot strike here")
 			return
 	if location and event.keycode==KEY_F3:
 		show_grid()
@@ -667,6 +674,7 @@ func _process(delta):
 			var lead=conversation.approach()
 			if lead: prompt.text="Q   Speak to "+world.config.get("names",{}).get(lead,lead.get_slice(":",1).capitalize())+"     /     "+story.stage().title
 	if living and living.sim.melee:
+		living.sim.melee.names=living.names
 		living.sim.melee.title=living.names.get(living.sim.melee.foe,living.sim.melee.title)
 		hud.text+="\n"+living.sim.melee.hud(living.sim)
 	if preview: hud.text+="\nDRAFT   "+("Paused" if preview.frozen else "Live")+"   /   Tick "+str(living.sim.state.tick)+"    P   pause    .   step    F4   reset    F6   exit"
@@ -786,7 +794,7 @@ func advance_world(delta):
 		living.sim.advance(int(elapsed),not actors.is_empty())
 		if OS.has_feature("editor") and "ninth-check" in args and living.sim.state.tick==300:
 			var hash_value=living.sim.digest()
-			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m11a/editor.txt" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/editor.txt" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/editor.txt" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/editor.txt" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/editor.txt" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/editor.txt" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
+			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m11b/editor.txt" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/editor.txt" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/editor.txt" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/editor.txt" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/editor.txt" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/editor.txt" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/editor.txt" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
 			print("NINTH hash=",hash_value," match=",ok)
 			get_tree().quit(0 if ok else 1)
 	elapsed-=int(elapsed)
@@ -801,8 +809,8 @@ func present_world(delta):
 		var motion=pos-npc.global_position
 		if motion.length_squared()>.000001: npc.rotation.y=atan2(motion.x,motion.z)
 		npc.global_position=pos
-		if autonomous and living.sim.melee and id==living.sim.melee.foe:
-			npc.rotation.z=PI*.5 if living.sim.state.duel.turns[1][3] else 0.0
+		if autonomous and living.sim.melee and id in living.sim.melee.roles:
+			npc.rotation.z=PI*.5 if living.sim.melee.down(living.sim,id) else 0.0
 		var dist2=pos.distance_squared_to(player.position)
 		var state=motions[id]
 		var clip=db.activity(id).clip

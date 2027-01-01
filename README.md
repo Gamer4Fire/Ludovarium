@@ -1,10 +1,8 @@
-# Ludovarium / Milestone 11A
+# Ludovarium / Milestone 11B
 
-## Milestone 11A · Basic melee
+## Milestone 11B · Reusable encounters
 
-Launch **Play.cmd** for The Briar Trial or **Play.cmd lockdown** for Dockside Lockdown. Face the approaching opponent and use **F** to strike. [Controls](PLAY11A.txt) · [Kit](AUTHORING.md) · [Review](REVIEW11A.md). The private Windows ZIP is Releases/Ludovarium-11A.zip. Current/Ludovarium.exe starts Alderwick. The source backup excludes private assets and test receipts.
-
-[Review](REVIEW11A.md) | [Controls](PLAY11A.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
+[Play.cmd](Play.cmd) opens The Glade. Use **Play.cmd depot** for Depot Watch. N selects a resident, B switches actions and F strikes. [Controls](PLAY11B.txt) · [Kit](AUTHORING.md) · [Review](REVIEW11B.md). Private release files are Current/Ludovarium.exe and Releases/Ludovarium-11B.zip. The source backup excludes licensed assets, builds and local receipts.
 
 ## Historical Milestone 07C
 

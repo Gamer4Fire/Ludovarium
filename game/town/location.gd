@@ -279,6 +279,7 @@ func compile_document(doc,story):
 		if problem: return problem
 		for id in inv.effects.ids+inv.effects.categories:
 			if id in graph.ids: return "Effect identity shadows story / "+id
+	if not doc.has("melee") and graph.rows().any(func(n):return n.test==7):return "Assign hostile residents before using Incapacitated"
 	if doc.has("melee"):
 		var fights=preload("res://life/melee.gd").new()
 		problem=fights.setup(sim,doc.melee,graph)

@@ -1,5 +1,16 @@
 # Milestone 03 · Data-driven world authoring
 
+## 11B · Resident groups, defeat and reporting
+
+Open Locations and reopen **glade** or **depot**. Duplicate a layout before experimenting. The older strike editor still defines the underlying effects, gear and timings.
+
+1. In Melee encounters define the strikes. All damage must use one defeat pool. Each strike uses a separate cost pool. Zero cost and a lethal single strike are legal.
+2. Create a Resident role for each distinct NPC, up to eight. Select a relationship with the player, sight, contact memory, the player's primary strike against this resident, and their counter. Neutral roles cannot attack or be attacked. Staff, essential actors and quest speakers cannot be made hostile. Place the residents and Spawn using the 3D move controls.
+3. Select Permanent or Heal to recover. Permanent means zero remains zero even inside a healing field. Recoverable actors return when healing raises their pool above zero. This setting supplies no free healing. Neutral and protected actors retain at least one point in the encounter pool. Add one Player policy for the player's recovery rule and optional second strike. Without it, permanent defeat is the default.
+4. In Stories, choose a quest reply, select Incapacitated and select a hostile resident. Use a different, protected speaker for the report. This checks current status. Recovery before reporting closes the response, while a completed report stays in the journal. The Glade and Depot Watch use Lin. Existing conversation is still available.
+5. Apply validates the location. To remove a linked resident or strike, change dependent conditions and roles first. Undo and redo use editor history. Launch an unpublished walk, press P to resume and use N, B, F and C. Use F4 to reset before publishing. The roster_test.gd session exercises the same controls for creation and reopening.
+
+
 ## 11A · Resident encounters
 
 Open Locations and reopen **briar** or **lockdown**. Duplicate a layout for experimentation. Keep the encounter in a local location with navigation and an existing actor sheet.

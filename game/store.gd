@@ -160,7 +160,9 @@ func save_state(ledger,ticks=0,position=null):
 	file.close()
 	var check=decode(stage)
 	if not ok or check==null or check.has("blocked") or not compatible(check) or check.generation!=gen or fault=="before_publish": return false
-	return SaveCommit.new().publish(stage,target)
+	if not SaveCommit.new().publish(stage,target):return false
+	reason=""
+	return true
 
 func recover(ledger,rescue=false):
 	# Explicit read-only salvage. Never rename, truncate or republish a bank.

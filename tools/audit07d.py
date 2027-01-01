@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, statistics, os
 root=Path(__file__).resolve().parents[1]
-out=root/('results/m11a' if os.getenv('LUDO_M11A')=='1' else 'results/m10c' if os.getenv('LUDO_M10C')=='1' else 'results/m10b' if os.getenv('LUDO_M10B')=='1' else 'results/m10a' if os.getenv('LUDO_M10A')=='1' else 'results/m09b' if os.getenv('LUDO_M09B')=='1' else 'results/m09a' if os.getenv('LUDO_M09A')=='1' else 'results/m08e' if os.getenv('LUDO_M08E')=='1' else 'results/m08d' if os.getenv('LUDO_M08D')=='1' else 'results/m08c' if os.getenv('LUDO_M08C')=='1' else 'results/m08b' if os.getenv('LUDO_M08B')=='1' else 'results/m08a' if os.getenv('LUDO_M08A')=='1' else 'results/m07d')
+out=root/('results/m11b' if os.getenv('LUDO_M11B')=='1' else 'results/m11a' if os.getenv('LUDO_M11A')=='1' else 'results/m10c' if os.getenv('LUDO_M10C')=='1' else 'results/m10b' if os.getenv('LUDO_M10B')=='1' else 'results/m10a' if os.getenv('LUDO_M10A')=='1' else 'results/m09b' if os.getenv('LUDO_M09B')=='1' else 'results/m09a' if os.getenv('LUDO_M09A')=='1' else 'results/m08e' if os.getenv('LUDO_M08E')=='1' else 'results/m08d' if os.getenv('LUDO_M08D')=='1' else 'results/m08c' if os.getenv('LUDO_M08C')=='1' else 'results/m08b' if os.getenv('LUDO_M08B')=='1' else 'results/m08a' if os.getenv('LUDO_M08A')=='1' else 'results/m07d')
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)

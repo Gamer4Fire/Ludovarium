@@ -3,7 +3,7 @@ extends RefCounted
 const Sim=preload("res://life/sim.gd")
 const Records=preload("res://town/records.gd")
 const KINDS=["Start","Stage","Setback","Ending","Reply","Visit","Chat"]
-const TESTS=["Always","Skill","Attribute","Knows","Trust","Carrying","Completed"]
+const TESTS=["Always","Skill","Attribute","Knows","Trust","Carrying","Completed","Incapacitated"]
 const MARKS=["Advance","Required","Optional"]
 const EFFECTS=["Progress","Pay coins","Open road"]
 const WHY=["Ready","Invalid input","Another stage","Already resolved","Out of reach","Condition unmet","Finish required objectives","Speaker lacks funds","World refused action"]
@@ -162,6 +162,7 @@ func value(n):
 		1,2: return sim.inventory.effective("player")[n.ref]
 		3: return int(sim.knows(n.who,n.ref))
 		4: return sim.state.people[n.who].trust.get(n.ref,0)
+		7:return int(sim.melee!=null and sim.melee.down(sim,n.ref))
 		5:
 			return sim.inventory.quantity("player",possession[n.id])
 	return 0

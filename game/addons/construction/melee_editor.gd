@@ -6,6 +6,7 @@ func setup(host):
 	kind.clear()
 	kind.add_item("Strike")
 	kind.add_item("Resident role")
+	kind.add_item("Player policy")
 
 func populate():
 	var s=dock.candidate.sim
@@ -20,6 +21,7 @@ func populate():
 		if r[0]==0:
 			model.labels[r[1]]=r[2]
 			list.add_item("%s / %s   %d cm   %d ticks   %s"%[r[2],r[1],r[4],r[5]+r[6]+r[7],model.labels[r[3]]])
+		elif r[0]==2:list.add_item(r[1]+" / Player   "+("Recoverable" if r[2]==2 else "Permanent"))
 		else:list.add_item(r[1]+" / "+r[2]+"   "+("Hostile" if r[3] else "Neutral"))
 	fields(kind.selected)
 
@@ -45,6 +47,10 @@ func fields(k,index=-1):
 		var inv=dock.candidate.sim.inventory
 		menu("Must wear",[""]+model.items.filter(func(uid):return inv.item_reference(uid)==uid and inv.seed.stacks[uid].has("worn")))
 		note.text="60 ticks per second. Set damage in Gameplay effects using Automatic volume, zero cost and zero duration. Blank gear allows unarmed use."
+	elif k==2:
+		menu("Defeat",[1,2],["Permanent","Heal to recover"])
+		menu("Second strike",[""]+rows.filter(func(r):return r[0]==0).map(func(r):return r[1]))
+		note.text="Player policy applies across all relationships. B changes action while idle."
 	else:
 		menu("Resident",dock.candidate.sim.ids)
 		menu("Relationship",[0,1],["Neutral","Hostile"])
@@ -53,8 +59,12 @@ func fields(k,index=-1):
 		var ids=rows.filter(func(r):return r[0]==0).map(func(r):return r[1])
 		menu("Player action",ids)
 		menu("NPC action",ids)
-		note.text="One opponent. Essential residents, staff and dialogue speakers are protected. Disengagement follows lost sight and memory expiry."
+		menu("Defeat",[1,2],["Permanent","Heal to recover"])
+		note.text="Up to eight residents. Neutral actors cannot be defeated. Essential residents, staff and dialogue speakers are protected. Disengagement follows lost sight and memory expiry."
 	if index>=0:fill(rows[index])
+
+func fill(row):
+	return super.fill(row+[1] if row[0]==1 and row.size()==8 else row)
 
 func erase():
 	if current<0:return reject("Choose a rule")

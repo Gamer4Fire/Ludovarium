@@ -1,5 +1,16 @@
 # Milestone 07A implementation
 
+## 11B · Shared life and encounter state
+
+The shared native resource application handles ordinary, permanently incapacitated, recoverable and protected actors. Immediate effects and existing timed entries use the same clamp. Timed pulses resolve in serial order before expiry. A lethal pulse records a fall even if a later pulse in that batch revives the recipient. Permanent zero suppresses later pulses on that pool, and a new targeted change at permanent zero fails before charging. Protection has a floor of one. A cost may not exhaust a protected pool. No healing is inferred from a capacity change.
+
+After the existing candidate passes inventory and effect validation, the location reconciles each changed participant, including a transient fall. Defeat releases tasks, steps and pending actions involving that actor. Unrelated residents keep their own actions. Recovery starts from idle. Resolving an encounter never deletes a resident, transfers their inventory or rewrites quest history. Simultaneous actions use player first, then sorted resident IDs. NPC routes include earlier same-boundary step destinations in their occupied set. Exposure follows ordinary navigation dispatch. A paid interrupted action has no refund.
+
+A single legacy role uses its original v1 save shape. The extended v2 record binds the sorted roster, selected resident and action slot, individual last sightings, native turn tuples and a pending target and action ID for each open turn. Selection changes only at idle. Validation rejects an inconsistent pairing before binding. The exact-token reader precedes the integer-domain and safe-range checks. The encounter decoder normalizes a private copy only after confirming discrete values, so JSON number representation cannot affect idle-state equality. No truncation of fractional fields is permitted.
+
+One local player and at most eight residents share up to sixteen strike definitions. Relationships are player-to-resident, with two player action choices and one resident response per relationship. State and turn validation are linear in roster size. Planning runs at most once per engaged NPC per grid boundary and uses the existing bounded local navigation graph. Inactive locations have no roster processing. Incapacitated is a typed boolean observation on a resident in the existing quest graph. A completed response retains its original observation on replay.
+
+
 ## 11A · Encounter timing and swept exposure
 
 The optional local encounter binds one named opponent and the player. Up to 16 reusable actions reference existing immediate effect rules and optional unique equipped instances. A native melee::State holds the swing start, memory deadline, hit latch and incapacitation state per actor. Rule durations are signed 32-bit ticks from 1 through 3,600 and absolute times are signed 64-bit within the existing safe codec. Godot resolves IDs, body positions, line of sight and equipment predicates and publishes the native transition through the shared inventory and effect interfaces. No separate health, damage ledger, currency or combat clock exists.

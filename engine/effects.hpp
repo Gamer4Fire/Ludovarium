@@ -16,7 +16,13 @@ struct Rule {
     I limit,cost_pool,cost,category;
 };
 struct Entry { T serial; I rule,source,target; T start; };
-struct Actor { std::vector<I> current,maxima,resistance; };
+enum class Life:I {ordinary,permanent,recoverable,protected_actor};
+struct Actor {
+    std::vector<I> current,maxima,resistance;
+    I health=-1;
+    Life policy=Life::ordinary;
+    bool fell=false;
+};
 struct State { T sequence{}; std::vector<Entry> active; std::vector<Actor> actors; };
 struct Request { I op,rule,source,target; T serial; };
 inline bool index(I n,std::size_t count){return n>=0&&static_cast<std::size_t>(n)<count;}
@@ -41,7 +47,12 @@ inline T next(const Rule& r,const Entry& e,T now){
 }
 inline void apply(const Rule& r,Actor& a){
     auto& v=a.current[r.field];
-    v=std::clamp(v+adjusted(r,a),0,a.maxima[r.field]);
+    const bool health=r.field==a.health;
+    if(health&&v==0&&a.policy==Life::permanent)return;
+    const I floor=health&&a.policy==Life::protected_actor?1:0;
+    const auto next_value=std::clamp(v+adjusted(r,a),floor,a.maxima[r.field]);
+    if(health&&v>0&&!next_value)a.fell=true;
+    v=next_value;
 }
 struct Result {State state; std::vector<std::vector<I>> bonus; T due=end+1;};
 // op 0 restore/project, 1 apply, 2 cancel by original source, 3 process next deadline.
@@ -54,6 +65,9 @@ inline bool run(const std::vector<Rule>& rules,I stats,I pools,I categories,T no
     for(auto& a:original.actors){
         if(a.current.size()!=std::size_t(pools)||a.maxima.size()!=a.current.size()||a.resistance.size()!=std::size_t(categories))return false;
         for(I i=0;i<pools;++i)if(a.current[i]<0||a.current[i]>1000000||a.maxima[i]<1||a.maxima[i]>1000000)return false;
+        if(a.policy<Life::ordinary||a.policy>Life::protected_actor||
+           (a.policy==Life::ordinary?a.health!=-1:!index(a.health,a.current.size())))return false;
+        if(a.policy==Life::protected_actor&&!a.current[a.health])return false;
         for(auto n:a.resistance)if(n<0||n>10000)return false;
     }
     Result candidate;
@@ -92,9 +106,16 @@ inline bool run(const std::vector<Rule>& rules,I stats,I pools,I categories,T no
             live.erase(it);
         }else{
             if(q.serial!=state.sequence+1||q.serial>end||!adjusted(r,people[q.target])||r.duration>end-now)return false;
+            auto& target=people[q.target];
+            if(r.kind==Kind::resource&&r.field==target.health&&target.policy==Life::permanent&&!target.current[r.field])return false;
             if(r.cost){
                 auto& v=people[q.source].current[r.cost_pool];
                 if(v<r.cost)return false;
+                auto& source=people[q.source];
+                if(r.cost_pool==source.health&&v==r.cost){
+                    if(source.policy==Life::protected_actor)return false;
+                    source.fell=true;
+                }
                 v-=r.cost;
             }
             if(r.kind==Kind::resource&&!r.duration)apply(r,people[q.target]);

@@ -12,7 +12,7 @@ using Tick=std::int64_t;
 constexpr Id none=-1;
 enum class Resource:Id { person,place,skill,attribute,item,gate };
 enum class Kind:Id { start,stage,setback,ending,reply,visit,chat };
-enum class Test:Id { always,skill,attribute,knows,trust,carries,completed };
+enum class Test:Id { always,skill,attribute,knows,trust,carries,completed,incapacitated };
 enum class Mark:Id { step,required,optional };
 enum class Effect:Id { progress,pay,open };
 enum class Reason:Id { ready,invalid,stage,spent,distant,condition,pending,funds,blocked };
@@ -49,7 +49,7 @@ class Machine {
     }
     static bool valid(const World& w,const Node& n){
         using R=Resource;
-        if(n.kind<Kind::start || n.kind>Kind::chat || n.quest<0 || n.quest>=8 || n.test<Test::always || n.test>Test::completed ||
+        if(n.kind<Kind::start || n.kind>Kind::chat || n.quest<0 || n.quest>=8 || n.test<Test::always || n.test>Test::incapacitated ||
            n.effect<Effect::progress || n.effect>Effect::open || n.mark<Mark::step || n.mark>Mark::optional) return false;
         if(!n.action() && n.kind!=Kind::chat) return n.from==none && n.to==none && n.subject==none && n.test==Test::always &&
             n.ref==none && !n.minimum && n.mark==Mark::step && n.effect==Effect::progress && n.target==none && !n.amount && n.topic==none;
@@ -68,6 +68,7 @@ class Machine {
         case Test::knows: if(!talk || n.minimum!=1 || !(reference(w,n.ref,R::person)||reference(w,n.ref,R::place))) return false; break;
         case Test::trust: if(!talk || !reference(w,n.ref,R::person) || n.minimum<1 || n.minimum>100) return false; break;
         case Test::carries: if(!reference(w,n.ref,R::item) || !n.minimum) return false; break;
+        case Test::incapacitated: if(!reference(w,n.ref,R::person)||n.minimum!=1)return false; break;
         case Test::completed: if(!index(n.ref,g.size()) || !g[n.ref].action() || n.minimum!=1) return false; break;
         }
         if(n.effect==Effect::pay) return !w.network && talk && n.target==n.subject && n.amount>=1 && n.amount<=1000;
@@ -85,7 +86,7 @@ class Machine {
         if(seen(e.action)) return Reason::spent;
         if(n.test==Test::completed ? !seen(n.ref) : e.observation<n.minimum) return Reason::condition;
         if((n.test==Test::always || n.test==Test::completed) && e.observation!=0) return Reason::invalid;
-        if((n.test==Test::knows && e.observation>1) || (n.test==Test::trust && e.observation>100) ||
+        if(((n.test==Test::knows||n.test==Test::incapacitated) && e.observation>1) || (n.test==Test::trust && e.observation>100) ||
            ((n.test==Test::skill || n.test==Test::attribute) && e.observation>1000)) return Reason::invalid;
         if(n.mark==Mark::step)
             for(Id k=0;k<static_cast<Id>(spec.graph.size());++k){

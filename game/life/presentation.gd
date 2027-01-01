@@ -141,8 +141,8 @@ func update(host):
 			if sim.region:
 				var c=sim.state.region.queue[id]
 				activity="paused" if c.get("resume",0)>sim.state.tick else c.activity
-			if sim.melee and sim.melee.foe==id and sim.melee.role[3]:
-				activity=sim.melee.phase(sim,1)
+			if sim.melee and id in sim.melee.roles and sim.melee.roles[id][3]:
+				activity=sim.melee.phase(sim,sim.melee.actors.find(id))
 				labels[id].modulate=Color("ffad73") if activity=="Wind-up" else Color.WHITE
 				labels[id].visible=activity!="Down"
 			labels[id].text=names.get(id,id.get_slice(":",1).capitalize())+"  /  "+activity
