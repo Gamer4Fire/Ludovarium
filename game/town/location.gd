@@ -195,6 +195,7 @@ func compile_document(doc,story):
 	problem=resolved.open(story.world,{pack.id:pack})
 	if problem: return problem
 	sim=Sim.new()
+	sim.publication=doc.id
 	problem=sim.setup(pack)
 	if problem: return problem
 	if not sim.nav.walkable(spawn) or (sim.nav.layers and spawn in sim.nav.layers.heights): return "Blocked player spawn"

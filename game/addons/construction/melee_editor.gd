@@ -7,6 +7,8 @@ func setup(host):
 	kind.add_item("Strike")
 	kind.add_item("Resident role")
 	kind.add_item("Player policy")
+	kind.add_item("Personal stance")
+	kind.add_item("Reaction policy")
 
 func populate():
 	var s=dock.candidate.sim
@@ -21,8 +23,10 @@ func populate():
 		if r[0]==0:
 			model.labels[r[1]]=r[2]
 			list.add_item("%s / %s   %d cm   %d ticks   %s"%[r[2],r[1],r[4],r[5]+r[6]+r[7],model.labels[r[3]]])
+		elif r[0]==3:list.add_item("%s → %s / %s"%[r[2],r[3],"Enemy" if r[4]==1 else "Ally"])
+		elif r[0]==4:list.add_item(r[2]+" / Reactions   "+r[1])
 		elif r[0]==2:list.add_item(r[1]+" / Player   "+("Recoverable" if r[2]==2 else "Permanent"))
-		else:list.add_item(r[1]+" / "+r[2]+"   "+("Hostile" if r[3] else "Neutral"))
+		else:list.add_item(r[1]+" / "+r[2]+"   "+["Neutral","Enemy of player","Participant"][r[3]])
 	fields(kind.selected)
 
 func fields(k,index=-1):
@@ -47,13 +51,23 @@ func fields(k,index=-1):
 		var inv=dock.candidate.sim.inventory
 		menu("Must wear",[""]+model.items.filter(func(uid):return inv.item_reference(uid)==uid and inv.seed.stacks[uid].has("worn")))
 		note.text="60 ticks per second. Set damage in Gameplay effects using Automatic volume, zero cost and zero duration. Blank gear allows unarmed use."
+	elif k>=3:
+		var active=rows.filter(func(r):return r[0]==1 and r[3]!=0).map(func(r):return r[2])
+		menu("Observer",active)
+		if k==3:
+			menu("Other",["player"]+active)
+			menu("Stance",[1,2],["Enemy","Ally"])
+			note.text="Directed. Personal stance takes precedence over faction relations. Allies can defend one another if they witness a strike."
+		else:
+			for label in ["Defend self","Aid allies","Use factions"]:menu(label,[0,1],["Off","On"])
+			note.text="Use Membership and Relation in Factions. Witnesses need sight of both actors. Memory uses the observer’s role duration."
 	elif k==2:
 		menu("Defeat",[1,2],["Permanent","Heal to recover"])
 		menu("Second strike",[""]+rows.filter(func(r):return r[0]==0).map(func(r):return r[1]))
 		note.text="Player policy applies across all relationships. B changes action while idle."
 	else:
 		menu("Resident",dock.candidate.sim.ids)
-		menu("Relationship",[0,1],["Neutral","Hostile"])
+		menu("Relationship",[0,1,2],["Neutral","Enemy of player","Participant"])
 		integer("Sight cm",10,3000)
 		integer("Memory ticks",1,3600)
 		var ids=rows.filter(func(r):return r[0]==0).map(func(r):return r[1])
@@ -65,6 +79,10 @@ func fields(k,index=-1):
 
 func fill(row):
 	return super.fill(row+[1] if row[0]==1 and row.size()==8 else row)
+
+func commit():
+	if current>=0 and controls[0].text!=rows[current][1]:return reject("Permanent ID")
+	return super.commit()
 
 func erase():
 	if current<0:return reject("Choose a rule")

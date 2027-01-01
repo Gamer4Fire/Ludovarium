@@ -15,6 +15,7 @@ var kinds=[]
 var matrix=[]
 var core=StoryGraph.new()
 var signature=""
+var exact_legacy=""
 var note=""
 var problems=[]
 var scopes=[]
@@ -60,7 +61,7 @@ func prepare(source,data):
 	var problem=next.build(source,data)
 	problems=next.problems
 	if problem: return problem
-	for field in ["sim","draft","keys","ids","kinds","matrix","core","signature","scopes","possession"]:
+	for field in ["sim","draft","keys","ids","kinds","matrix","core","signature","exact_legacy","scopes","possession"]:
 		set(field,next.get(field))
 	note=""
 	return ""
@@ -136,7 +137,10 @@ func build(source,data):
 	for item in logical.nodes:
 		item.erase("x")
 		item.erase("y")
-	signature=JSON.stringify([logical,keys]).sha256_text()
+	exact_legacy=JSON.stringify([logical,keys]).sha256_text()
+	var rules=preload("res://life/graph_identity.gd").digest(d,keys)
+	# Keep the original wire ID for verified equivalent publications only.
+	signature=preload("res://life/compat11c.gd").GRAPHS.get(sim.publication+"/"+rules,rules)
 	return ""
 
 func rows():
@@ -231,7 +235,7 @@ func snapshot():
 	return {"version":draft.schema,"graph":signature,"log":log,"stage":stage().id if draft.schema==1 else stages()}
 
 func candidate(data,tick):
-	if not shape(data,["version","graph","log","stage"]) or data.version!=draft.schema or data.graph!=signature or not data.log is Array or data.log.size()>128 or not Sim.discrete(data): return null
+	if not shape(data,["version","graph","log","stage"]) or data.version!=draft.schema or data.graph not in [signature,exact_legacy] or not data.log is Array or data.log.size()>128 or not Sim.discrete(data): return null
 	var entries=[]
 	for row in data.log:
 		if not row is Array or row.size()!=3 or not row[0] in ids: return null

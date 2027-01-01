@@ -1,5 +1,24 @@
 # Milestone 07A implementation
 
+## 11D · Local contact and quest compatibility
+
+### Combat
+
+An encounter has up to 16 actions, eight residents, one player policy, 64 directed personal stances and eight response policies. All rule IDs are checked in one namespace. The same resident or directed pair cannot be declared twice. An actor is a reference to the existing sheet and inventory. Position comes from navigation or the player input sample. The target adapter builds at most nine candidates per actor, never a scene query over rendered bodies. Protected and down actors are unavailable.
+
+The native selector in engine/targeting.hpp preserves a locked target. A player supplies an explicit selection. Autonomous selection considers visible provocations first, then visible enemies, with nearest distance rounded to centimetres and sorted permanent ID as tie breakers. Personal stance takes precedence over ordinary faction relations. Shared membership or a positive tie wins over a negative tie when there is no explicit stance. A witnessed aggression can prompt defense independently of peacetime stance. An observer must see both source and victim at charge time. The victim must see the source. There is no global alarm, retroactive discovery or automatic report propagation. Aborting after charge does not undo the observed aggression. Each observer remembers an aggressor through a bounded expiry tick, exclusive. No new reputation or crime mechanics are implied.
+
+At 60 logical ticks per game second, existing effect deadlines and navigation arrivals precede encounter decisions. Explicit player input is sampled separately. The player turn resolves first, then residents in stable ID order. Earlier actors can provoke or incapacitate later actors on the same tick. Charges cost once through the inventory service. Equipment and cost availability are sampled before the shared native strike transition. Candidate selection is independent of player aim for residents. Contact checks sight and reach again. Hit posting uses the same effect serial and source/target IDs. A defeat clears the actor's own action, incoming targets and associated pursuit steps. Unrelated exchanges continue. Recovery returns to idle, without refund or reroll. Ordinary scheduling follows the encounter phase. A lost target can be pursued to the last seen tile until memory expires. A new charge needs current sight. Blocked paths use existing navigation.
+
+The v3 duel adds per-resident tracking and per-observer aggression expiries to the v2 stable roster, action IDs, turn tuples and position memories. Normal save binding, independent generations and candidate validation remain in force. A pending strike must match its owner, target and configured action. The adapter reuses the civic read model and rebuilds the affiliation index on view replacement. No encounter means no contact table or per-tick actor loop. No v3 policies or participants means v1/v2 retain their prior format. Each enabled tick has at most 81 candidate pairs plus bounded witness checks, sight tests, faction membership comparisons and existing path searches. The civic input limit is 256 rows. No global simulation scan is introduced.
+
+### Story wire identity
+
+The graph digest retains ordered IDs, all logical fields, references, world, quest structure and ordered key catalog. Body text, layout and display names are excluded. Action titles are represented by first-use ordinal within the normalized topic partition. This retains equality relationships, including cases with the same words in different capitalizations. At most 128 nodes are processed. The exact legacy hash of unchanged content is still accepted.
+
+The profiles procedure verifies the SHA-256 of the prior ZIP and packed project and extension against the 11C release receipt. It compiles the shipped graphs using that archive, binding publication and semantic digest to the original wire digest. The generated 25-entry map retains the prior identifier only on that exact match. World checks, saved bindings and native journal replay remain mandatory. The map is fixed during gameplay. Unpublished legacy variants with changed text require their own verified original release before migration. New publications use the semantic digest directly.
+
+
 ## 11C · Eligibility correction
 
 Slot zero is the player's attack. Only that slot consults stored aim at impact. Resident indices 1 through 8 use their own relationship, line of sight, sight radius, memory, 3D reach, equipment, resource and phase checks. This changes one predicate in the existing Godot spatial adapter. Native timing and event order remain player first, then residents by permanent ID, on world ticks. Cost remains once per start. No changed save fields, new modules or additional per-tick loops. The quest uses existing graph transitions and transactions. The input replay runs only with explicit test arguments.

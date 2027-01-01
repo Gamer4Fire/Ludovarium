@@ -38,6 +38,9 @@ func update(host):
 			pose=lerpf(-.12,.18,swing)*minf(1.0,float(age)/a[5])*clampf(float(a[5]+a[6]+a[7]-age)/a[7],0,1)
 		node.rotation.x=pose
 		var face=host.player.position-node.global_position if i else Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(s.state.duel.aim*.01))
+		if i and duel.contacts and duel.actors[i] in s.state.duel.tracking:
+			var victim=s.state.duel.tracking[duel.actors[i]]
+			if victim!="player":face=s.position(victim)-node.global_position
 		if i and duel.holds(s,duel.actors[i]) and not t[3]:node.rotation.y=atan2(face.x,face.z)
 		if t[0]<0 or age<a[5] or age>=a[5]+a[6]:continue
 		arc.visible=true

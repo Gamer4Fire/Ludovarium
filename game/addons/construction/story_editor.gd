@@ -613,6 +613,9 @@ func walk(design=null):
 	if design!=null and ("location-studio" in OS.get_cmdline_user_args() or "asset-studio" in OS.get_cmdline_user_args() or "floor-studio" in OS.get_cmdline_user_args()):
 		args.append("location-test")
 		args=["--quit-after","1600","--log-file",OS.get_environment("LUDO_RECEIPTS")+"/"+design.id+"-child.log"]+args
+	if design!=null and "contacts-studio" in OS.get_cmdline_user_args():
+		args.append_array(["location-test","contacts-input"])
+		args=["--quit-after","1650","--log-file",OS.get_environment("LUDO_RECEIPTS")+"/"+design.id+"-child.log"]+args
 	if design!=null and "quest-studio" in OS.get_cmdline_user_args():
 		args.append_array(["location-test","quest-input"])
 		args=["--quit-after","1900","--log-file",OS.get_environment("LUDO_RECEIPTS")+"/"+design.id+"-child.log"]+args

@@ -11,6 +11,14 @@ if /I "%~1"=="--verify" (
   "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=nightbook location-test quest-input
   exit /b
 )
+if /I "%~1"=="copse" (
+  start "" "%CD%\Ludovarium.exe" -- location=copse
+  exit /b
+)
+if /I "%~1"=="yard" (
+  start "" "%CD%\Ludovarium.exe" -- location=yard
+  exit /b
+)
 if /I "%~1"=="glade" (
   start "" "%CD%\Ludovarium.exe" -- location=glade
   exit /b

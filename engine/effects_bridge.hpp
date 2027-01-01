@@ -1,6 +1,6 @@
 #pragma once
 #include "effects.hpp"
-#include "melee.hpp"
+#include "targeting.hpp"
 class EffectRules:public RefCounted {
     GDCLASS(EffectRules,RefCounted)
     using T=effects::T;
@@ -28,12 +28,39 @@ class EffectRules:public RefCounted {
     }
 protected:
     static void _bind_methods(){
+        ClassDB::bind_method(D_METHOD("pick_target","candidates","actor","locked","requested"),&EffectRules::pick_target);
+        ClassDB::bind_method(D_METHOD("respond","facts"),&EffectRules::respond);
+        ClassDB::bind_method(D_METHOD("stance","facts"),&EffectRules::stance);
         ClassDB::bind_method(D_METHOD("fight","rule","state","tick","input"),&EffectRules::fight);
         ClassDB::bind_method(D_METHOD("debit","stock","quantity"),&EffectRules::debit);
         ClassDB::bind_method(D_METHOD("contact","event"),&EffectRules::contact);
         ClassDB::bind_method(D_METHOD("evaluate","config","rules","actors","entries","command"),&EffectRules::evaluate);
     }
 public:
+    I pick_target(const Array& rows,const Variant& actor,const Variant& locked,const Variant& requested) const {
+        I a{},l{},q{};
+        if(rows.size()>9||!read_field(actor,a)||!read_field(locked,l)||!read_field(requested,q))return -2;
+        std::vector<melee::Candidate> options;
+        for(int i=0;i<rows.size();++i){
+            std::vector<I> v;
+            if(!values(rows[i],v)||v.size()!=5)return -2;
+            for(size_t j=0;j<3;++j)if(v[j]<0||v[j]>1)return -2;
+            options.push_back({v[0]!=0,v[1]!=0,v[2]!=0,melee::Stance(v[3]),v[4]});
+        }
+        return melee::select_target(options,a,l,q);
+    }
+    bool respond(const Array& facts) const {
+        std::vector<I> v;
+        if(!values(facts,v)||v.size()!=6)return false;
+        for(auto n:v)if(n<0||n>1)return false;
+        return melee::response(v[0]!=0,v[1]!=0,v[2]!=0,v[3]!=0,v[4]!=0,v[5]!=0);
+    }
+    I stance(const Array& facts) const {
+        std::vector<I> v;
+        if(!values(facts,v)||v.size()!=4||v[0]<0||v[0]>2||v[1]<0||v[1]>1||
+           v[2]<0||v[2]>100||v[3]>0||v[3]<-100)return -1;
+        return I(melee::disposition(v[0],v[1]!=0,v[2],v[3]));
+    }
     Array fight(const Array& spec,const Array& data,const Variant& tick,const Array& command) const {
         std::vector<I> r,v;
         T t{},start{},until{};

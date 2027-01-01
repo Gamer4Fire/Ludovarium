@@ -17,6 +17,10 @@ const Location=preload("res://town/location.gd")
 var startup={"physics":[],"stream":[],"assets":[],"frames":[]}
 var startup_last=0
 func location_probe():
+	if "contacts-input" in args:
+		story_probe=preload("res://town/contacts_probe.gd").new()
+		story_probe.run.call_deferred(self)
+		return
 	if "quest-input" in args:
 		story_probe=preload("res://town/quest_probe.gd").new()
 		story_probe.run.call_deferred(self)
@@ -263,6 +267,8 @@ func _ready():
 		if DisplayServer.get_name()!="headless": RenderingServer.frame_post_draw.connect(mark_draw)
 	if not get_tree().has_meta('world_started'):
 		get_tree().set_meta('world_started',true)
+		if args.is_empty() and OS.has_feature("alderwick"):
+			args.append("location=nightbook")
 		for arg in args:
 			if arg.begins_with("story="): scenario=arg.trim_prefix("story=")
 			if arg.begins_with("world="): world_id=arg.trim_prefix("world=")
@@ -304,7 +310,7 @@ func _ready():
 		world_id=adventure.world
 	var overrides={}
 	if OS.has_feature("editor") and "ninth-check" in args:
-		overrides["vale"]=Records.read_json((((((("res://../results/m11c/ninth.json" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/ninth.json" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/ninth.json" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/ninth.json" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/ninth.json" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/ninth.json" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/ninth.json" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/ninth.json" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
+		overrides["vale"]=Records.read_json((((((("res://../results/m11d/ninth.json" if OS.get_environment("LUDO_M11D")=="1" else "res://../results/m11c/ninth.json" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/ninth.json" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/ninth.json" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/ninth.json" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/ninth.json" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/ninth.json" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/ninth.json" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/ninth.json" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
 	var error=""
 	if design!=null:
 		location=Location.new()
@@ -356,6 +362,7 @@ func _ready():
 			printerr("PACK ERROR ",error)
 			get_tree().quit(1)
 			return
+	if location and not preview:print("Published location ",scenario," / ",story.draft.title)
 	add_child(player)
 	player.position=Vector3(world.config.spawn[0],.06,world.config.spawn[1])
 	player.floor_snap_length=.28
@@ -798,7 +805,7 @@ func advance_world(delta):
 		living.sim.advance(int(elapsed),not actors.is_empty())
 		if OS.has_feature("editor") and "ninth-check" in args and living.sim.state.tick==300:
 			var hash_value=living.sim.digest()
-			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m11c/editor.txt" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/editor.txt" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/editor.txt" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/editor.txt" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/editor.txt" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/editor.txt" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/editor.txt" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/editor.txt" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
+			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m11d/editor.txt" if OS.get_environment("LUDO_M11D")=="1" else "res://../results/m11c/editor.txt" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/editor.txt" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/editor.txt" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/editor.txt" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/editor.txt" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/editor.txt" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/editor.txt" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/editor.txt" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
 			print("NINTH hash=",hash_value," match=",ok)
 			get_tree().quit(0 if ok else 1)
 	elapsed-=int(elapsed)

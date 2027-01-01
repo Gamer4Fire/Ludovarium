@@ -1,5 +1,19 @@
 # Milestone 03 · Data-driven world authoring
 
+## 11D · Local actor relationships
+
+Reopen copse or yard under Locations. Copy a layout to a new slug before experimenting. Use the existing effect and strike controls. Add one Resident role per participant in Melee encounters. The roles share the same strike list, action phases, held equipment checks, cost pools and defeat policies. Use Neutral for protected bystanders, Enemy of player for the traditional player opponent or Participant to let the rules below decide. The player can deliberately select and attack an active participant. An essential resident, staff member or dialogue speaker must remain protected.
+
+* In Factions define ranks first, then Membership for each resident, then directed Relation scores. A negative score lets one side initiate against another. Positive relations and shared membership establish allies. Add a Reaction policy per observer and enable Use factions. A resident without that switch does not evaluate group relations.
+* In Melee encounters add a Personal stance from a specific resident to another participant or the player. This takes precedence over ordinary faction hostility. Set the reverse direction separately when needed.
+* Enable Defend self for a resident who should respond to an attack. Enable Aid allies to intervene when the resident sees an ally attacked. Each observer uses its own sight and memory settings. Without an initiating relation or intervention an otherwise peaceful settlement remains peaceful. The legacy role targeting the player takes precedence over faction settings unless overridden by a personal stance.
+* Use Undo and Redo, validate the location, then walk the draft. Check who can see the first action, which tasks are interrupted and what happens after losing sight. Tab shows current activity. F8 exports decision traces. Publish from Locations to keep the graph and placements together.
+
+A quest text edit preserves compatibility when its topic groups remain identical. Titles are compared after trimming and lowercasing. Merging or separating dialogue topics changes the rules. Keep permanent keys and the rest of the gameplay records unchanged for a cosmetic revision. Verify a disposable restored slot before distributing any update.
+
+The Kit has no readable-prop event yet. A Visit uses proximity. A container's link requires a previously completed action. Neither lets an author attach readable text to a visible model and commit a quest event on deliberate reading.
+
+
 ## 11C · One-location quest workflow
 
 Use **Locations** to reopen a published location. **Copy layout** with a new slug creates an independent placement namespace. Keep the inherited named people and choose a clear meeting point in the 3D canvas. In **Stories**, follow the graph from Start. Add a Stage and redirect the existing Reply's output to it before extending a short template. An Ending cannot have an outgoing link. Retain an existing door-linked Reply ID to preserve the lock. The text fields on the right change what the player reads.

@@ -15,6 +15,7 @@ var event_tick=-100
 var title=""
 var chase=false
 var roles={}
+var contacts
 var policy=[]
 var extended=false
 var feedback=""
@@ -26,21 +27,27 @@ const IDLE=[-1,0,0,0]
 func setup(sim,rows,graph):
 	var inv=sim.inventory
 	var fx=inv.effects
-	if not fx or not sim.nav or sim.region or not rows is Array or not rows or rows.size()>25:return "Use local navigation, up to 16 strikes, 8 residents and one player policy"
+	if not fx or not sim.nav or sim.region or not rows is Array or not rows or rows.size()>97:return "Use local navigation, up to 16 strikes, 8 residents and one player policy"
 	core=fx.core
 	var used={}
+	var links=[]
+	var general=false
 	for r in rows:
-		if not r is Array or r.size()<2 or not r[0] is int or r[0] not in [0,1,2] or not Sheets.key(r[1]):return "Invalid encounter row"
+		if not r is Array or r.size()<2 or not r[0] is int or r[0] not in [0,1,2,3,4] or not Sheets.key(r[1]):return "Invalid encounter row"
 		var id=r[1]
 		if id in used or id in fx.names or id in graph.ids or id in inv.definitions or id in inv.bags:return "Duplicate encounter ID / "+id
 		used[id]=true
+		if r[0]>=3:
+			links.append(r)
+			continue
 		if r[0]==2:
 			if policy or r.size()!=4 or not Sheets.number(r[2],1,2) or not r[3] is String:return "Choose one player policy / "+id
 			policy=r
 			continue
 		if r[0]==1:
-			if roles.size()>=8 or r.size() not in [8,9] or r[2] in roles or not r[2] in sim.ids or not Sheets.number(r[3],0,1) or not Sheets.number(r[4],10,3000) or not Sheets.number(r[5],1,3600) or (r.size()==9 and not Sheets.number(r[8],1,2)):return "Choose distinct residents, relationship, sight, memory and recovery / "+id
+			if roles.size()>=8 or r.size() not in [8,9] or r[2] in roles or not r[2] in sim.ids or not Sheets.number(r[3],0,2 if r.size()==9 else 1) or not Sheets.number(r[4],10,3000) or not Sheets.number(r[5],1,3600) or (r.size()==9 and not Sheets.number(r[8],1,2)):return "Choose distinct residents, relationship, sight, memory and recovery / "+id
 			roles[r[2]]=r
+			if r[3]==2:general=true
 			continue
 		if r.size()!=11 or not r[2] is String or not r[2].strip_edges() or r[2].length()>48 or r[3] not in fx.ids or not Sheets.number(r[4],10,500): return "Check name, effect and reach / "+id
 		for n in r.slice(5,8):
@@ -58,11 +65,16 @@ func setup(sim,rows,graph):
 	if policy and policy[3]!="" and not policy[3] in actions:return "Missing secondary strike / "+policy[1]
 	for n in graph.rows():
 		if n.test==7 and (not n.ref in roles or not roles[n.ref][3]):return "Incapacitated requires a hostile resident / "+n.id
-	if not roles:return ""
+	if not roles:return "Add resident roles before relationships" if links else ""
 	var order=roles.keys()
 	order.sort()
 	actors=["player"]+order
 	extended=order.size()>1 or not policy.is_empty()
+	if general or links:
+		extended=true
+		contacts=preload("res://life/contacts.gd").new()
+		var issue=contacts.setup(self,links)
+		if issue:return issue
 	fx.health_index=fx.pools.find(health)
 	fx.protection["player"]=policy[2] if policy else 1
 	for id in sim.ids:
@@ -87,6 +99,7 @@ func setup(sim,rows,graph):
 		d.slot=0
 		d.last={}
 		for id in order:d.last[id]=[]
+	if contacts:contacts.init(d)
 	sim.state.duel=d
 	bind(d)
 	return ""
@@ -113,7 +126,7 @@ func valid(data):
 	var raw=data.get("duel")
 	if not raw is Dictionary or not preload("res://life/sim.gd").discrete(raw):return false
 	var d=preload("res://life/sim.gd").integers(raw.duplicate(true))
-	if d.size()!=(8 if extended else 4) or not Sheets.number(d.get("aim"),-18000,18000) or d.get("version")!=(2 if extended else 1) or not d.get("turns") is Array or d.turns.size()!=actors.size():return false
+	if d.size()!=(10 if contacts else (8 if extended else 4)) or not Sheets.number(d.get("aim"),-18000,18000) or d.get("version")!=(3 if contacts else (2 if extended else 1)) or not d.get("turns") is Array or d.turns.size()!=actors.size():return false
 	if extended:
 		if not d.get("pending") is Dictionary or d.pending.size()>actors.size():return false
 		for uid in d.pending:
@@ -123,6 +136,10 @@ func valid(data):
 		for id in roles:
 			if not valid_memory(d.last.get(id)) or (not roles[id][3] and d.last[id]):return false
 	elif not valid_memory(d.get("last")):return false
+	if contacts:
+		for t in d.turns:
+			if not t is Array or t.size()!=4 or not t.all(func(v):return v is int):return false
+		if not contacts.valid(d,int(data.tick)):return false
 	var target=d.focus if extended else actors[1]
 	for i in actors.size():
 		var id=actors[i]
@@ -133,12 +150,15 @@ func valid(data):
 		if extended:
 			if t[0]<0:
 				if id in d.pending:return false
-			elif d.pending.get(id)!=["player" if i else target,a[1]]:return false
+			else:
+				var victim=d.tracking.get(id,"") if contacts and i else ("player" if i else target)
+				if d.pending.get(id)!=[victim,a[1]]:return false
+				if contacts and (not contacts.active(victim) or d.turns[actors.find(victim)][3]):return false
 		if not core.fight(a.slice(5,8)+[r[5]],t,int(data.tick),[3,int(i>0),0,0,0,0]):return false
-		if not r[3] and t!=IDLE:return false
+		if not r[3] and (i or not contacts) and t!=IDLE:return false
 		if bool(t[3])!=(data.rpg.actors[id].current[health]==0):return false
 		if i and t[3] and (id in data.steps or data.people[id].task):return false
-		if i and (t[3] or d.turns[0][3]) and ((d.last[id] if extended else d.last) or t[0]>=0 or t[1]):return false
+		if i and (t[3] or (not contacts and d.turns[0][3])) and ((d.last[id] if extended else d.last) or t[0]>=0 or t[1]):return false
 		if i and t[3] and id==target and d.turns[0][0]>=0:return false
 	return true
 
@@ -149,6 +169,9 @@ func reconcile(sim,fell=[]):
 		var id=actors[i]
 		var down=int(s.rpg.actors[id].current[health]==0)
 		if down==d.turns[i][3] and not (fell and fell[sim.inventory.effects.people.find(id)]):continue
+		if contacts:
+			contacts.reconcile(sim,self,id)
+			continue
 		if not i or id==foe:
 			d.turns[0]=[-1,0,0,int(s.rpg.actors.player.current[health]==0)]
 			if extended:d.pending.erase("player")
@@ -175,7 +198,7 @@ func ended(sim):
 func holds(sim,id):
 	if not id in roles or not roles[id][3]:return false
 	var t=sim.state.duel.turns[actors.find(id)]
-	return t[3] or (not down(sim,"player") and (t[1]>sim.state.tick or t[0]>=0))
+	return t[3] or ((contacts!=null or not down(sim,"player")) and (t[1]>sim.state.tick or t[0]>=0))
 
 func reject(reason):
 	feedback=reason
@@ -196,7 +219,7 @@ func action(sim,i,command=0):
 	if not i is int or i<0 or i>=actors.size() or not command is int or command not in [0,1,2] or (i and command):return reject("Invalid actor or command")
 	var target=actors[i] if i else foe
 	var link=roles[target]
-	if not link[3] or down(sim,target) or down(sim,"player"):
+	if not link[3] or down(sim,target) or ((not contacts or not i) and down(sim,"player")):
 		if command:return reject("Neutral or incapacitated target")
 		return false
 	var s=sim.state
@@ -204,17 +227,20 @@ func action(sim,i,command=0):
 	var fx=inv.effects
 	var d=s.duel
 	var me=actors[i]
-	var other="player" if i else target
+	if contacts and not i and not command and d.turns[0][0]<0:return false
+	var other=contacts.choose(sim,self,i) if contacts else ("player" if i else target)
+	if not other:return false
 	var a=rule(i)
 	var pos=sim.position(target)
+	var origin=contacts.point(sim,self,other) if contacts and i else player_at
 	var t=d.turns[i]
 	var visible=false
 	var reach=false
-	if player_at is Vector3 and sim.placement.supported(player_at,s.gates) and sim.placement.sees(player_at,pos,s.gates):
-		var delta=pos-player_at
+	if origin is Vector3 and sim.placement.supported(origin,s.gates) and (sim.placement.sees(pos,origin,s.gates) if contacts and i else sim.placement.sees(origin,pos,s.gates)):
+		var delta=pos-origin
 		visible=delta.length_squared()<=pow(link[4]*.01,2)
 		delta.y=0
-		reach=pos.distance_squared_to(player_at)<=pow(a[4]*.01,2) and (i>0 or delta.length()<.2 or Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(d.aim*.01)).dot(delta.normalized())>=.35)
+		reach=pos.distance_squared_to(origin)<=pow(a[4]*.01,2) and (i>0 or delta.length()<.2 or Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(d.aim*.01)).dot(delta.normalized())>=.35)
 	var bag=s.rpg.stacks.get(a[10],{})
 	var ready=a[10]=="" or (bag.get("bag")==me and bag.get("worn")==1)
 	var pool=fx.pools[fx.pool_names.find(a[8])]
@@ -239,6 +265,7 @@ func action(sim,i,command=0):
 	var event=result[4]
 	if command==1 and event!=1:return false
 	if event==1 and a[9] and not inv.change(me,pool,-a[9]):return false
+	if contacts and event==1:contacts.notice(sim,self,me,other)
 	if not i and event==1:d.aim=roundi(rad_to_deg(atan2(-facing.x,-facing.z))*100)
 	if not i and t[0]>=0 and not t[2] and event!=2 and s.tick-t[0]==a[5]+a[6]-1:
 		last_event="Miss / "+("out of reach" if pos.distance_to(player_at)>a[4]*.01 else ("obstructed" if not sim.placement.sees(player_at,pos,s.gates) else "facing")) if player_at is Vector3 else "Lost contact"
@@ -251,13 +278,13 @@ func action(sim,i,command=0):
 	if i:
 		chase=event==3
 		if visible:
-			var tile=Vector2i(roundi(player_at.x),roundi(player_at.z))
+			var tile=Vector2i(roundi(origin.x),roundi(origin.z))
 			if sim.nav.layers:
 				var closest=INF
 				for level in sim.nav.layers.LIMIT:
-					var cell=Vector2i(roundi(player_at.x),roundi(player_at.z))+sim.nav.layers.offset(level)
+					var cell=Vector2i(roundi(origin.x),roundi(origin.z))+sim.nav.layers.offset(level)
 					if cell in sim.nav.layers.points:
-						var dist=sim.nav.layers.physical(cell).distance_squared_to(player_at)
+						var dist=sim.nav.layers.physical(cell).distance_squared_to(origin)
 						if dist<closest:
 							closest=dist
 							tile=cell
@@ -267,14 +294,18 @@ func action(sim,i,command=0):
 	if extended:
 		if result[0]<0:d.pending.erase(me)
 		elif event==1:d.pending[me]=[other,a[1]]
+	if contacts and i and result[0]<0 and (result[1]<=s.tick or not ready):
+		contacts.forget(sim,me)
+		chase=false
 	return event==1 or command==2
 
 func tick(sim,boundary):
-	if ended(sim):return
+	if contacts:contacts.expire(sim.state)
+	elif ended(sim):return
 	action(sim,0)
 	for i in range(1,actors.size()):
 		var id=actors[i]
-		if not roles[id][3] or down(sim,id) or down(sim,"player"):continue
+		if not roles[id][3] or down(sim,id) or (not contacts and down(sim,"player")):continue
 		chase=false
 		action(sim,i)
 		if holds(sim,id):
@@ -306,6 +337,7 @@ func hud(sim):
 		var actor=names.get(foe,title)
 		var status=phase(sim,actors.find(foe)) if role[3] else "Neutral"
 		var objective="Incapacitated / F9 restore" if down(sim,"player") else ("Clear" if ended(sim) else "Subdue hostiles")
+		if contacts and not down(sim,"player"):objective="Local encounter"
 		return "%s   N Target  %s  %s   %.1f m   %s %d   You %d / %s\nF %s   B Switch action   C Interrupt   %s"%[objective,actor,status,sim.position(foe).distance_to(player_at) if player_at!=null else 0.0,health,s.rpg.actors[foe].current[health],s.rpg.actors.player.current[health],phase(sim,0),rule(0)[2],last_event if s.tick-event_tick in range(0,36) else ""]
 	if not role[3]:return "Neutral / "+foe
 	if ended(sim):return "Incapacitated   •   F9 restore" if s.duel.turns[0][3] else "Objective complete   •   "+title+" subdued"

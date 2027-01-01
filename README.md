@@ -1,4 +1,8 @@
-# Ludovarium / Milestone 11C
+# Ludovarium / Milestone 11D
+
+[Play.cmd](Play.cmd) and the direct Windows executable open The Last Two Beds. Use `Play.cmd copse` for An Orchard Dispute and `Play.cmd yard` for The Freight Line. Private release in Current and Releases/Ludovarium-11D.zip. [Controls](PLAY11D.txt) · [Construction Kit](AUTHORING.md) · [Technical review](REVIEW11D.md).
+
+## Historical 11C review
 
 [Play The Last Two Beds](Play.cmd) · [Controls](PLAY11C.txt) · [Kit](AUTHORING.md) · [Technical review with spoilers](REVIEW11C.md)
 
