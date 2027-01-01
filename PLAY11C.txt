@@ -1,0 +1,16 @@
+THE LAST TWO BEDS     |     Ludovarium 11C     |     Private Windows playtest
+
+Two children are missing after a fire at an inn. Their neighbours
+are still searching.
+
+Extract everything together. Run Play.cmd. Use a fresh save slot.
+
+Mouse   Look                  WASD   Move           Shift   Run
+Q       Talk or leave         1-5    Reply          E       Interact
+J       Journal               I      Character      V       Change view
+[ ]     Select effect         Enter  Use            Esc     Release mouse
+1-3     Save slot outside dialogue    F5 Save       F9 Load
+
+After playing, what did you think you were being asked to do?
+When something didn't work, what did you think had happened?
+What did you try next?

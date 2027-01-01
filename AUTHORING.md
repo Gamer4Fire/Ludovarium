@@ -1,5 +1,14 @@
 # Milestone 03 · Data-driven world authoring
 
+## 11C · One-location quest workflow
+
+Use **Locations** to reopen a published location. **Copy layout** with a new slug creates an independent placement namespace. Keep the inherited named people and choose a clear meeting point in the 3D canvas. In **Stories**, follow the graph from Start. Add a Stage and redirect the existing Reply's output to it before extending a short template. An Ending cannot have an outgoing link. Retain an existing door-linked Reply ID to preserve the lock. The text fields on the right change what the player reads.
+
+For a discovery, add a Visit and choose a service or place from the location list. Connect the Stage to the Visit and the Visit to a new Stage. Use a Reply with Completed and the Visit as reference for a conditional report. Connect it to an Ending. For payment choose Pay coins, a solvent speaker and a whole amount. The speaker actually spends those coins. Test a slow player too. A scheduled resident can move or spend money between conversations.
+
+Validate, then use the location's walkable preview and publish from Locations to keep the design and graph together. Reopen the same slug for edits. The integrated example is nightbook. Its record names retain the original template namespace within this isolated game. See REVIEW11C.md for automation and limitations.
+
+
 ## 11B · Resident groups, defeat and reporting
 
 Open Locations and reopen **glade** or **depot**. Duplicate a layout before experimenting. The older strike editor still defines the underlying effects, gear and timings.

@@ -8,7 +8,11 @@ if not exist "Ludovarium.exe" (
   exit /b 1
 )
 if /I "%~1"=="--verify" (
-  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=glade location-test
+  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=nightbook location-test quest-input
+  exit /b
+)
+if /I "%~1"=="glade" (
+  start "" "%CD%\Ludovarium.exe" -- location=glade
   exit /b
 )
 if /I "%~1"=="depot" (
@@ -99,4 +103,4 @@ if /I "%~1"=="deadband" (
   start "" "%CD%\Ludovarium.exe" -- story=deadband
   exit /b
 )
-start "" "%CD%\Ludovarium.exe" -- location=glade
+start "" "%CD%\Ludovarium.exe" -- location=nightbook

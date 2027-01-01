@@ -1,8 +1,12 @@
-# Ludovarium / Milestone 11B
+# Ludovarium / Milestone 11C
 
-## Milestone 11B · Reusable encounters
+[Play The Last Two Beds](Play.cmd) · [Controls](PLAY11C.txt) · [Kit](AUTHORING.md) · [Technical review with spoilers](REVIEW11C.md)
 
-[Play.cmd](Play.cmd) opens The Glade. Use **Play.cmd depot** for Depot Watch. N selects a resident, B switches actions and F strikes. [Controls](PLAY11B.txt) · [Kit](AUTHORING.md) · [Review](REVIEW11B.md). Private release files are Current/Ludovarium.exe and Releases/Ludovarium-11B.zip. The source backup excludes licensed assets, builds and local receipts.
+Private build in Current. Extract Releases/Ludovarium-11C.zip completely before launching. The GitHub snapshot excludes licensed assets, builds and evidence.
+
+## Earlier 11B encounters
+
+Use **Play.cmd glade** for The Glade and **Play.cmd depot** for Depot Watch. [Controls](PLAY11B.txt) · [Review](REVIEW11B.md).
 
 ## Historical Milestone 07C
 

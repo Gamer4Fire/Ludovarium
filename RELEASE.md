@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-11B.zip | Current private distribution archive |
+| Releases/Ludovarium-11C.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m11b | Review evidence, including inventory, measurements and receipt hashes |
+| results/m11c | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -20,6 +20,10 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 11C procedure
+
+In a private 11B environment also set LUDO_M11C=1 and LUDO_RECEIPTS to results/m11c. Use tools/check11b.cmd and compile.cmd. Run tools/accept08d.py and tools/import08e.py. Run tools/accept11c.py aim studio, then the 11B and earlier migrations, banks, groups, adversarial and Kit suites. Use tools/accept09a.py package and tools/accept11c.py exported audit before replaying 11B through 09A exports and tools/pacing11c.py. Keep the original first-publication.json in the evidence folder for revision comparison. See REVIEW11C.md for clean creation. The one-time tools/release11c.py rotate requires a verified installed 11B, complete evidence and matching candidate. Never repeat on installed 11C.
 
 ## Milestone 11B procedure
 

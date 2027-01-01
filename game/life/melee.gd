@@ -214,7 +214,7 @@ func action(sim,i,command=0):
 		var delta=pos-player_at
 		visible=delta.length_squared()<=pow(link[4]*.01,2)
 		delta.y=0
-		reach=pos.distance_squared_to(player_at)<=pow(a[4]*.01,2) and (i==1 or delta.length()<.2 or Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(d.aim*.01)).dot(delta.normalized())>=.35)
+		reach=pos.distance_squared_to(player_at)<=pow(a[4]*.01,2) and (i>0 or delta.length()<.2 or Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(d.aim*.01)).dot(delta.normalized())>=.35)
 	var bag=s.rpg.stacks.get(a[10],{})
 	var ready=a[10]=="" or (bag.get("bag")==me and bag.get("worn")==1)
 	var pool=fx.pools[fx.pool_names.find(a[8])]

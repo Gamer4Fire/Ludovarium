@@ -1,5 +1,9 @@
 # Milestone 07A implementation
 
+## 11C · Eligibility correction
+
+Slot zero is the player's attack. Only that slot consults stored aim at impact. Resident indices 1 through 8 use their own relationship, line of sight, sight radius, memory, 3D reach, equipment, resource and phase checks. This changes one predicate in the existing Godot spatial adapter. Native timing and event order remain player first, then residents by permanent ID, on world ticks. Cost remains once per start. No changed save fields, new modules or additional per-tick loops. The quest uses existing graph transitions and transactions. The input replay runs only with explicit test arguments.
+
 ## 11B · Shared life and encounter state
 
 The shared native resource application handles ordinary, permanently incapacitated, recoverable and protected actors. Immediate effects and existing timed entries use the same clamp. Timed pulses resolve in serial order before expiry. A lethal pulse records a fall even if a later pulse in that batch revives the recipient. Permanent zero suppresses later pulses on that pool, and a new targeted change at permanent zero fails before charging. Protection has a floor of one. A cost may not exhaust a protected pool. No healing is inferred from a capacity change.

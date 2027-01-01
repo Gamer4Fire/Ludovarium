@@ -1,0 +1,1373 @@
+{
+  "design": {
+    "allocation": {
+      "high": 48,
+      "retired": {
+        "harbor:nightbook_19": "library:apple"
+      }
+    },
+    "effects": {
+      "rows": [
+        [
+          0,
+          "ashvault:harm",
+          "Ash"
+        ],
+        [
+          1,
+          "ashvault:harm",
+          "player",
+          2500
+        ],
+        [
+          1,
+          "ashvault:harm",
+          "harbor:bea",
+          10000
+        ],
+        [
+          2,
+          "ashvault:heal",
+          "Brew restorative",
+          "sheet:Vitality",
+          9,
+          0,
+          0,
+          0,
+          1,
+          "sheet:Mana",
+          2,
+          "",
+          3,
+          "ashvault:supply",
+          2
+        ],
+        [
+          3,
+          "ashvault:ward",
+          "Invoke ward",
+          "sheet:Will",
+          2,
+          180,
+          0,
+          1,
+          1,
+          "sheet:Mana",
+          1,
+          "",
+          1,
+          "ashvault:focus"
+        ],
+        [
+          2,
+          "ashvault:entry",
+          "Cinder burn",
+          "sheet:Vitality",
+          -8,
+          0,
+          0,
+          0,
+          1,
+          "",
+          0,
+          "ashvault:harm",
+          4,
+          ""
+        ],
+        [
+          2,
+          "ashvault:drain",
+          "Ash cloud",
+          "sheet:Vitality",
+          -4,
+          0,
+          0,
+          0,
+          1,
+          "",
+          0,
+          "ashvault:harm",
+          4,
+          ""
+        ],
+        [
+          3,
+          "ashvault:trail",
+          "Chill",
+          "sheet:Will",
+          -2,
+          90,
+          0,
+          1,
+          1,
+          "",
+          0,
+          "ashvault:harm",
+          4,
+          ""
+        ]
+      ],
+      "version": 1
+    },
+    "equipment": {
+      "rows": [
+        [
+          2,
+          "ashvault:supply",
+          "Emberleaf",
+          6,
+          1,
+          1000000,
+          0,
+          "f6a621"
+        ],
+        [
+          2,
+          "ashvault:tool",
+          "Warding stone",
+          100,
+          5,
+          1,
+          0,
+          "aabbee"
+        ],
+        [
+          5,
+          "ashvault:pack",
+          "ashvault:supply",
+          "player",
+          6,
+          10000,
+          0
+        ],
+        [
+          5,
+          "ashvault:focus",
+          "ashvault:tool",
+          "player",
+          1,
+          9000,
+          0
+        ]
+      ],
+      "version": 1
+    },
+    "ground": "63422d",
+    "id": "nightbook",
+    "rows": [
+      {
+        "asset": "harbor:market",
+        "at": [
+          2400,
+          300,
+          400
+        ],
+        "id": "harbor:market",
+        "label": "Market",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:loom",
+        "at": [
+          5500,
+          0,
+          600
+        ],
+        "id": "harbor:loom",
+        "label": "Loom",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cot",
+        "at": [
+          2000,
+          300,
+          300
+        ],
+        "id": "harbor:cot",
+        "label": "Cot",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bunk",
+        "at": [
+          2800,
+          300,
+          300
+        ],
+        "id": "harbor:bunk",
+        "label": "Bunk",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:cupboard",
+        "at": [
+          1600,
+          0,
+          2000
+        ],
+        "id": "harbor:cupboard",
+        "label": "Cupboard",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:relic",
+        "at": [
+          3400,
+          0,
+          400
+        ],
+        "id": "harbor:relic",
+        "label": "Relic",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bell",
+        "at": [
+          2900,
+          0,
+          2000
+        ],
+        "id": "harbor:bell",
+        "label": "Bell",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:bea",
+        "at": [
+          2200,
+          0,
+          1800
+        ],
+        "id": "harbor:bea",
+        "label": "Bea",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:lin",
+        "at": [
+          2000,
+          0,
+          700
+        ],
+        "id": "harbor:lin",
+        "label": "Lin",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:sol",
+        "at": [
+          6100,
+          0,
+          1400
+        ],
+        "id": "harbor:sol",
+        "label": "Sol",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:fen",
+        "at": [
+          1500,
+          0,
+          1700
+        ],
+        "id": "harbor:fen",
+        "label": "Fen",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:gia",
+        "at": [
+          2500,
+          0,
+          1800
+        ],
+        "id": "harbor:gia",
+        "label": "Gia",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "harbor:rob",
+        "at": [
+          5400,
+          0,
+          1700
+        ],
+        "id": "harbor:rob",
+        "label": "Rob",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Spawn",
+        "at": [
+          2400,
+          0,
+          1900
+        ],
+        "id": "harbor:nightbook_1",
+        "label": "Spawn",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stairs",
+        "at": [
+          2400,
+          0,
+          1400
+        ],
+        "id": "harbor:nightbook_2",
+        "label": "Stairs",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1800,
+          0,
+          600
+        ],
+        "id": "harbor:nightbook_3",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "library:bench",
+        "at": [
+          2100,
+          0,
+          500
+        ],
+        "id": "harbor:nightbook_4",
+        "label": "Bench",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          1830,
+          0,
+          1080
+        ],
+        "id": "harbor:nightbook_5",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          3000,
+          0,
+          600
+        ],
+        "id": "harbor:nightbook_6",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "library:bench",
+        "at": [
+          2700,
+          0,
+          500
+        ],
+        "id": "harbor:nightbook_7",
+        "label": "Bench",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2970,
+          0,
+          1080
+        ],
+        "id": "harbor:nightbook_8",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2400,
+          0,
+          100
+        ],
+        "id": "harbor:nightbook_9",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          300,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:bale",
+        "at": [
+          1900,
+          0,
+          300
+        ],
+        "id": "harbor:nightbook_10",
+        "label": "Bale",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Deck",
+        "at": [
+          2400,
+          300,
+          600
+        ],
+        "id": "harbor:nightbook_11",
+        "label": "Deck",
+        "link": "",
+        "scale": [
+          300,
+          100,
+          250
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:worker",
+        "at": [
+          2000,
+          300,
+          700
+        ],
+        "id": "harbor:nightbook_12",
+        "label": "Nell",
+        "link": "",
+        "routine": "harbor:lin",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Door",
+        "at": [
+          2400,
+          300,
+          900
+        ],
+        "id": "harbor:nightbook_13",
+        "label": "Door",
+        "link": "kettle:pass",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2040,
+          300,
+          900
+        ],
+        "id": "harbor:nightbook_14",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2200,
+          300,
+          350
+        ],
+        "id": "harbor:nightbook_15",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2760,
+          300,
+          900
+        ],
+        "id": "harbor:nightbook_16",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2600,
+          300,
+          350
+        ],
+        "id": "harbor:nightbook_17",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          120,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "library:apple",
+        "at": [
+          2900,
+          300,
+          700
+        ],
+        "id": "harbor:nightbook_18",
+        "label": "Apple",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          1800,
+          300,
+          600
+        ],
+        "id": "harbor:nightbook_20",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          1830,
+          300,
+          1080
+        ],
+        "id": "harbor:nightbook_21",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          3000,
+          300,
+          600
+        ],
+        "id": "harbor:nightbook_22",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          250,
+          93,
+          100
+        ],
+        "turn": 1
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2970,
+          300,
+          1080
+        ],
+        "id": "harbor:nightbook_23",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          100,
+          86,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Plaster",
+        "at": [
+          2400,
+          300,
+          100
+        ],
+        "id": "harbor:nightbook_24",
+        "label": "Plaster",
+        "link": "",
+        "scale": [
+          300,
+          93,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:bale",
+        "at": [
+          1900,
+          300,
+          300
+        ],
+        "id": "harbor:nightbook_25",
+        "label": "Bale",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Ceiling",
+        "at": [
+          2400,
+          600,
+          600
+        ],
+        "id": "harbor:nightbook_26",
+        "label": "Ceiling",
+        "link": "",
+        "scale": [
+          300,
+          100,
+          250
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "library:bale",
+        "at": [
+          2900,
+          300,
+          200
+        ],
+        "id": "harbor:nightbook_27",
+        "label": "Bale",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "tint": "ffffff",
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2040,
+          245,
+          920
+        ],
+        "id": "harbor:nightbook_28",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          117,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2100,
+          0,
+          800
+        ],
+        "id": "harbor:nightbook_29",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2040,
+          0,
+          920
+        ],
+        "id": "harbor:nightbook_30",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          70,
+          86,
+          70
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2040,
+          545,
+          920
+        ],
+        "id": "harbor:nightbook_31",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          117,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          2040,
+          410,
+          920
+        ],
+        "id": "harbor:nightbook_32",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          160,
+          85,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2250,
+          300,
+          920
+        ],
+        "id": "harbor:nightbook_33",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          80,
+          85,
+          80
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2760,
+          245,
+          920
+        ],
+        "id": "harbor:nightbook_34",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          117,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2700,
+          0,
+          800
+        ],
+        "id": "harbor:nightbook_35",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2760,
+          0,
+          920
+        ],
+        "id": "harbor:nightbook_36",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          70,
+          86,
+          70
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2760,
+          545,
+          920
+        ],
+        "id": "harbor:nightbook_37",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          117,
+          80,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Window",
+        "at": [
+          2760,
+          410,
+          920
+        ],
+        "id": "harbor:nightbook_38",
+        "label": "Window",
+        "link": "",
+        "scale": [
+          160,
+          85,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Timber",
+        "at": [
+          2550,
+          300,
+          920
+        ],
+        "id": "harbor:nightbook_39",
+        "label": "Timber",
+        "link": "",
+        "scale": [
+          80,
+          85,
+          80
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Beam",
+        "at": [
+          2400,
+          562,
+          920
+        ],
+        "id": "harbor:nightbook_40",
+        "label": "Beam",
+        "link": "",
+        "scale": [
+          65,
+          60,
+          80
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2100,
+          600,
+          600
+        ],
+        "id": "harbor:nightbook_41",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          128,
+          100,
+          212
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Shingles",
+        "at": [
+          2700,
+          600,
+          600
+        ],
+        "id": "harbor:nightbook_42",
+        "label": "Shingles",
+        "link": "",
+        "scale": [
+          128,
+          100,
+          212
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2000,
+          0,
+          1200
+        ],
+        "id": "harbor:nightbook_43",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2000,
+          0,
+          1600
+        ],
+        "id": "harbor:nightbook_44",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2100,
+          300,
+          800
+        ],
+        "id": "harbor:nightbook_45",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2800,
+          0,
+          1200
+        ],
+        "id": "harbor:nightbook_46",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2800,
+          0,
+          1600
+        ],
+        "id": "harbor:nightbook_47",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      },
+      {
+        "asset": "Stone",
+        "at": [
+          2700,
+          300,
+          800
+        ],
+        "id": "harbor:nightbook_48",
+        "label": "Stone",
+        "link": "",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "turn": 0
+      }
+    ],
+    "schema": 2,
+    "volumes": [
+      [
+        "ashvault:threshold",
+        "ashvault:entry",
+        0,
+        30,
+        [
+          2400,
+          300,
+          700
+        ],
+        [
+          440,
+          180,
+          240
+        ]
+      ],
+      [
+        "ashvault:cloud",
+        "ashvault:drain",
+        1,
+        60,
+        [
+          2400,
+          300,
+          600
+        ],
+        [
+          340,
+          180,
+          240
+        ]
+      ],
+      [
+        "ashvault:wake",
+        "ashvault:trail",
+        2,
+        30,
+        [
+          2400,
+          300,
+          700
+        ],
+        [
+          440,
+          180,
+          240
+        ]
+      ]
+    ]
+  },
+  "story": {
+    "id": "kettle:quest",
+    "nodes": [
+      {
+        "amount": 0,
+        "body": "Gia: Two children are missing after the fire. The night book lists everyone who slept here. Can you read the last entry for me? There's still ash in the upstairs room.",
+        "dest": "",
+        "effect": 0,
+        "id": "kettle:outside",
+        "kind": 0,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Speak to Gia by the inn steps",
+        "who": "",
+        "x": 10,
+        "y": 70
+      },
+      {
+        "amount": 0,
+        "body": "Gia called off the search and sent a runner to the ferry landing. Your advance of two coins is yours to keep.",
+        "dest": "",
+        "effect": 0,
+        "id": "kettle:inside",
+        "kind": 3,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Two names accounted for",
+        "who": "",
+        "x": 680,
+        "y": 70
+      },
+      {
+        "amount": 2,
+        "body": "Gia: Take two coins for the risk. Open the upstairs door with E. Look at the stall straight ahead. If I'm not by the steps, I'll be looking for you upstairs.",
+        "dest": "kettle:search",
+        "effect": 1,
+        "id": "kettle:pass",
+        "kind": 4,
+        "mark": 0,
+        "ref": "",
+        "source": "kettle:outside",
+        "target": "harbor:gia",
+        "test": 0,
+        "threshold": 0,
+        "title": "I'll check the night book.",
+        "who": "harbor:gia",
+        "x": 330,
+        "y": 60
+      },
+      {
+        "amount": 0,
+        "body": "Use E at the door. Approach the stall straight ahead. Ash drains Vitality. Step back out to the landing and use emberleaf in your inventory (I).",
+        "dest": "",
+        "effect": 0,
+        "id": "kettle:search",
+        "kind": 1,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Read the night book upstairs",
+        "who": "",
+        "x": 680,
+        "y": 610
+      },
+      {
+        "amount": 0,
+        "body": "Two beds cancelled. Nell and Kit left with the ferryman before the fire. Tell Gia.",
+        "dest": "kettle:return",
+        "effect": 0,
+        "id": "kettle:entry",
+        "kind": 5,
+        "mark": 0,
+        "ref": "",
+        "source": "kettle:search",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Copy the last entry",
+        "who": "harbor:market",
+        "x": 960,
+        "y": 610
+      },
+      {
+        "amount": 0,
+        "body": "Nell and Kit took the ferry before the fire. Find Gia by the steps. If she has followed you up, check the stall and the beds on the upper floor.",
+        "dest": "",
+        "effect": 0,
+        "id": "kettle:return",
+        "kind": 1,
+        "mark": 0,
+        "ref": "",
+        "source": "",
+        "target": "",
+        "test": 0,
+        "threshold": 0,
+        "title": "Bring the names to Gia",
+        "who": "",
+        "x": 960,
+        "y": 320
+      },
+      {
+        "amount": 0,
+        "body": "Gia: Both of them? Thank the river. I'll call off the search and send word downstream.",
+        "dest": "kettle:inside",
+        "effect": 0,
+        "id": "kettle:tell",
+        "kind": 4,
+        "mark": 0,
+        "ref": "kettle:entry",
+        "source": "kettle:return",
+        "target": "",
+        "test": 6,
+        "threshold": 1,
+        "title": "Nell and Kit left on the ferry.",
+        "who": "harbor:gia",
+        "x": 640,
+        "y": 320
+      }
+    ],
+    "schema": 1,
+    "title": "The Last Two Beds",
+    "world": "harbor"
+  }
+}
