@@ -78,6 +78,7 @@ func compile_document(doc,story):
 		for key in doc.original_labels:
 			var label=doc.original_labels[key]
 			if not Sim.Sheets.key(key) or not label is String or not label.strip_edges() or label.length()>48: return "Invalid historical label"
+	if doc is Dictionary and doc.has("melee"): fields.append("melee")
 	if doc is Dictionary and doc.has("volumes"): fields.append("volumes")
 	if doc is Dictionary and doc.has("effects"): fields.append("effects")
 	if doc is Dictionary and doc.has("equipment"): fields.append("equipment")
@@ -278,6 +279,11 @@ func compile_document(doc,story):
 		if problem: return problem
 		for id in inv.effects.ids+inv.effects.categories:
 			if id in graph.ids: return "Effect identity shadows story / "+id
+	if doc.has("melee"):
+		var fights=preload("res://life/melee.gd").new()
+		problem=fights.setup(sim,doc.melee,graph)
+		if problem:return problem
+		if fights.role:sim.melee=fights
 	if doc.has("volumes"):
 		sim.exposure=preload("res://life/exposure.gd").new()
 		problem=sim.exposure.setup(sim,doc.volumes,graph)

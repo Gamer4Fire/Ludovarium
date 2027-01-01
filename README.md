@@ -1,12 +1,10 @@
-# Ludovarium / Milestone 10C
+# Ludovarium / Milestone 11A
 
-## Milestone 10C · Item use and spatial exposure
+## Milestone 11A · Basic melee
 
-Launch **Play.cmd** for The Ashen Vault or **Play.cmd coolant** for Containment Nine. See [controls](PLAY10C.txt), [Kit workflow](AUTHORING.md) and [review](REVIEW10C.md). Private distribution includes licensed assets. The public source snapshot excludes them.
+Launch **Play.cmd** for The Briar Trial or **Play.cmd lockdown** for Dockside Lockdown. Face the approaching opponent and use **F** to strike. [Controls](PLAY11A.txt) · [Kit](AUTHORING.md) · [Review](REVIEW11A.md). The private Windows ZIP is Releases/Ludovarium-11A.zip. Current/Ludovarium.exe starts Alderwick. The source backup excludes private assets and test receipts.
 
-The private Windows package is `Releases/Ludovarium-10C.zip`. The installed executable is `Current/Ludovarium.exe`. The GitHub backup excludes licensed assets, binary releases and local test receipts.
-
-[Review](REVIEW10C.md) | [Controls](PLAY10C.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
+[Review](REVIEW11A.md) | [Controls](PLAY11A.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
 
 ## Historical Milestone 07C
 

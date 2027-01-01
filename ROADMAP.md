@@ -1,5 +1,10 @@
 # Ludovarium capability roadmap
 
+## After 11A
+
+Review the two small encounters for feel before extending combat. Ranged play, advanced spell creation, tactical turns, parties, crafting, destruction, terrain generation and the Mod Manager remain separate. Retain the existing material, World Builder, simulation and social-history tracks.
+
+
 ## After 10C
 
 Keep encounters separate from attack resolution. Future work includes swept continuous triggers for fast movers, richer geometry and distinct emitter attribution. Preserve independent tracks for material responses, fitted apparel, combat, crafting, World Builder terrain, optional simulation and the Mod Manager.

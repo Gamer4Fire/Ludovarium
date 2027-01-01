@@ -1,5 +1,17 @@
 # Milestone 03 · Data-driven world authoring
 
+## 11A · Resident encounters
+
+Open Locations and reopen **briar** or **lockdown**. Duplicate a layout for experimentation. Keep the encounter in a local location with navigation and an existing actor sheet.
+
+1. Use Gameplay effects to define instant negative resource effects against a common defeat pool. For this version use **Automatic volume** to keep the effect out of the manual action list. Leave duration, cost, pulse and origin empty or zero. No trigger volume is required. Resistance and immunity come from the existing category records.
+2. In **Melee encounters**, choose Strike and New. Set a permanent namespaced ID, caption, effect, reach in cm, and wind-up, active and recovery times in ticks. Sixty ticks equal one game second. Select a separate payment pool and a nonnegative cost. Must wear takes one unique instance. Leave it blank for an unarmed action. Use Items and equipment to assign the instance and set Equipped as needed. Apply each action. The list shows total ticks and reach.
+3. Select Resident role and New. Pick a resident, relationship, sight radius, memory and two actions. Hostility permits a two-way fight. Neutral disables targeting. Essential residents, fixed staff and dialogue speakers cannot be hostile here. Use the existing 3D move tool to position the resident and Spawn. Give the two a clear path. The objective is to incapacitate the hostile actor.
+4. Apply validates the draft. Select a row to edit it. Use Undo and Redo. Remove the role before removing referenced actions. Walk the unpublished draft with P to resume, period to step while paused and F4 to reset. Publish only after testing. See game/addons/construction/duel_test.gd for the same control sequence used in both examples.
+
+Volume guides use a floor anchor at the centre of the bottom face, full positive height and the existing small floor-contact skin. Volumes may follow slopes without the interaction eye-height cutoff. A floor or solid between the anchor and feet still blocks exposure. Use separate boxes around bends.
+
+
 ## 10C · Consumables, tools and exposure volumes
 
 Open the Location canvas and reopen ashvault or coolant. Use the equipment editor to define a stackable item with a maximum above one and give the actor stock. For a unique tool choose a maximum of one and place an instance. In the dialogue graph, Carrying takes a quantity archetype or a specific unique instance. Its threshold counts only the player's bag.

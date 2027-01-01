@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-10C.zip | Current private distribution archive |
+| Releases/Ludovarium-11A.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m10c | Review evidence, including inventory, measurements and receipt hashes |
+| results/m11a | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -20,6 +20,10 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 11A procedure
+
+Follow the private 10C sequence with LUDO_M11A also set to 1, a fresh results/m11a and LUDO_RECEIPTS set to its absolute path. Use check11a.cmd and pacing11a.py. Keep Godot editor runs serial. Run the legacy tests through accept10c.py studio migration cases and run `python -B tools/accept11a.py spatial migration cases studio`. Creation uses a disposable copy without briar and lockdown. Retain duels-kit.txt as creation11a.txt before replaying studio. Package with accept09a.py package and run accept11a.py exported audit and all 10C through 09A export audits. See [the review guide](REVIEW11A.md). The 10C to 11A rotation is tools/release11a.py rotate and is strictly one-time.
 
 ## Milestone 10C procedure
 

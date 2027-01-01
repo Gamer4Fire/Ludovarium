@@ -1,6 +1,6 @@
 #pragma once
 #include "effects.hpp"
-#include "encounter.hpp"
+#include "melee.hpp"
 class EffectRules:public RefCounted {
     GDCLASS(EffectRules,RefCounted)
     using T=effects::T;
@@ -28,11 +28,28 @@ class EffectRules:public RefCounted {
     }
 protected:
     static void _bind_methods(){
+        ClassDB::bind_method(D_METHOD("fight","rule","state","tick","input"),&EffectRules::fight);
         ClassDB::bind_method(D_METHOD("debit","stock","quantity"),&EffectRules::debit);
         ClassDB::bind_method(D_METHOD("contact","event"),&EffectRules::contact);
         ClassDB::bind_method(D_METHOD("evaluate","config","rules","actors","entries","command"),&EffectRules::evaluate);
     }
 public:
+    Array fight(const Array& spec,const Array& data,const Variant& tick,const Array& command) const {
+        std::vector<I> r,v;
+        T t{},start{},until{};
+        I spent{},down{};
+        if(!values(spec,r)||r.size()!=4||data.size()!=4||!integer(tick,t)||!integer(data[0],start)||
+           !integer(data[1],until)||!read_field(data[2],spent)||!read_field(data[3],down)||
+           spent<0||spent>1||down<0||down>1||!values(command,v)||v.size()!=6||v[0]<0||v[0]>3)return {};
+        for(size_t j=1;j<v.size();++j)if(v[j]<0||v[j]>1)return {};
+        melee::Rule rule{r[0],r[1],r[2],r[3]};
+        melee::State s{start,until,spent!=0,down!=0};
+        const bool ai=v[1]!=0;
+        if(!melee::valid(rule,s,t,ai)&&(v[0]==3||!melee::valid(rule,s,t-1,ai)))return {};
+        auto e=melee::Event::none;
+        if(v[0]!=3)e=melee::advance(rule,s,t,{melee::Command(v[0]),ai,v[2]!=0,v[3]!=0,v[4]!=0,v[5]!=0});
+        return Array::make(s.start,s.seen_until,int(s.spent),int(s.down),int(e));
+    }
     Array debit(const Array& stock,const Variant& quantity) const {
         I n{};
         if(stock.size()>1024||!read_field(quantity,n))return {};

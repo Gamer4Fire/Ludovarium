@@ -41,6 +41,7 @@ func button(parent,title,method):
 	buttons[title]=kit.button(parent,title,method)
 
 var volumes=preload("res://addons/construction/volume_editor.gd").new()
+var duel=preload("res://addons/construction/melee_editor.gd").new()
 var fx=preload("res://addons/construction/effect_editor.gd").new()
 var original_labels={}
 var gear=preload("res://addons/construction/equipment_editor.gd").new()
@@ -74,10 +75,13 @@ func setup(host):
 	button(row,"Stories",ui.show_editor)
 	add_child(fx)
 	fx.setup(self)
+	add_child(duel)
+	duel.setup(self)
 	add_child(gear)
 	gear.setup(self)
 	button(view,"Items and equipment",gear.open)
 	button(view,"Gameplay effects",fx.open)
+	button(view,"Melee encounters",duel.open)
 	button(view,"Exposure volumes",func():
 		if volumes.visible: volumes.hide()
 		else: volumes.open())
@@ -295,6 +299,8 @@ func begin(id,graph):
 	lib=next
 	original_labels={}
 	volumes.hide()
+	duel.rows=[]
+	duel.hide()
 	fx.rows=[]
 	fx.hide()
 	gear.rows=[]
@@ -365,6 +371,7 @@ func load_document(bundle,path):
 	if not original_labels and check.sim.inventory.growth:
 		for row in check.sim.inventory.growth.source.rows:
 			if row[0] in check.sim.inventory.growth.DEFS: original_labels[row[1]]=row[2]
+	duel.rows=Location.Sim.integers(bundle.design.get("melee",[]))
 	fx.rows=Location.Sim.integers(bundle.design.get("effects",{}).get("rows",[]))
 	gear.rows=Location.Sim.integers(bundle.design.get("equipment",{}).get("rows",[]))
 	growth.rows=Location.Sim.integers(bundle.design.get("growth",{}).get("rows",[]))
@@ -547,6 +554,7 @@ func document():
 	var design={"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
 	if original_labels and growth.rows.any(func(r):return r[0] in [0,1,2,4,8,16] and original_labels.get(r[1],r[2])!=r[2]): design.original_labels=original_labels.duplicate()
 	if zones: design.volumes=zones
+	if duel.rows: design.melee=duel.rows.duplicate(true)
 	if fx.rows: design.effects={"version":1,"rows":fx.rows.duplicate(true)}
 	if gear.rows: design.equipment={"version":1,"rows":gear.rows.duplicate(true)}
 	if growth.rows: design.growth={"version":1,"rows":growth.rows.duplicate(true)}

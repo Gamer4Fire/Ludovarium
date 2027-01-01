@@ -25,6 +25,8 @@ func setup(sim,rows,graph):
 	ordered.sort()
 	var sorted={}
 	sim.state.contacts={}
+	sim.state.trails={}
+	for actor in people: sim.state.trails[actor]=[]
 	for id in ordered:
 		sorted[id]=zones[id]
 		sim.state.contacts[id]={}
@@ -33,6 +35,13 @@ func setup(sim,rows,graph):
 	return ""
 
 func valid(data):
+	if data.has("trails"):
+		if not data.trails is Dictionary or data.trails.size()!=people.size(): return false
+		for actor in people:
+			var trail=data.trails.get(actor)
+			if not trail is Array or trail.size()>1+int(data.tick)%5:return false
+			for pt in trail:
+				if not pt is Array or pt.size()!=3 or pt.any(func(v):return not Sheets.number(v,-10000000,10000000)):return false
 	var contacts=data.get("contacts")
 	if not contacts is Dictionary or contacts.size()!=zones.size(): return false
 	for id in zones:
@@ -47,19 +56,64 @@ func contains(sim,z,p):
 	if not p is Vector3 or not p.is_finite(): return false
 	var d=(p-z[3]).abs()
 	if d.x>z[4].x or p.y<z[3].y-.04 or p.y>z[3].y+2*z[4].y or d.z>z[4].z: return false
-	return sim.placement.supported(p,sim.state.gates) and sim.placement.sees(p,z[3],sim.state.gates)
+	return sim.placement.supported(p,sim.state.gates) and sim.placement.volume_clear(p,z[3],sim.state.gates)
 
-func sample(sim):
+func track(sim):
+	for actor in people:
+		var p=player_at if actor=="player" else sim.position(actor)
+		var trail=sim.state.trails[actor]
+		if not p is Vector3 or not p.is_finite() or p.abs().length()>10000:
+			trail.clear()
+			continue
+		trail.append([roundi(p.x*1000),roundi(p.y*1000),roundi(p.z*1000)])
+	if sim.state.tick%5==0: sample(sim,true)
+
+func swept(sim,z,a,b):
+	# Slab clipping. Transfers and teleports are discontinuities.
+	if a.distance_squared_to(b)>.25 or a==b: return false
+	var half=z[4]
+	var low=z[3]-Vector3(half.x,.04,half.z)
+	var high=z[3]+Vector3(half.x,2*half.y,half.z)
+	var lo=0.0
+	var hi=1.0
+	for k in 3:
+		var delta=b[k]-a[k]
+		if is_zero_approx(delta):
+			if a[k]<low[k] or a[k]>high[k]: return false
+		else:
+			var x=(low[k]-a[k])/delta
+			var y=(high[k]-a[k])/delta
+			lo=maxf(lo,minf(x,y))
+			hi=minf(hi,maxf(x,y))
+			if lo>=hi:return false
+	return contains(sim,z,a.lerp(b,(lo+hi)*.5)) and sim.placement.volume_clear(a,b,sim.state.gates)
+
+func sample(sim,tracked=false):
 	var inv=sim.inventory
 	var fx=inv.effects
-	for id in zones:
-		var z=zones[id]
-		for index in people.size():
-			var actor=people[index]
+	var events=[]
+	for index in people.size():
+		var actor=people[index]
+		var trail=sim.state.trails[actor]
+		var path=[]
+		if tracked:
+			for q in trail: path.append(Vector3(q[0],q[1],q[2])*.001)
+			if not path:continue
+			trail.assign([trail.back()])
+		else:
 			var at=player_at if actor=="player" else sim.position(actor)
 			if at==null: continue
+			path.append(at)
+		for id in zones:
+			var z=zones[id]
 			var prev=sim.state.contacts[id][actor]
-			var hit=contains(sim,z,at)
-			var next=fx.core.contact([z[1],z[2],sim.state.tick,prev[0],prev[1],int(hit)])
-			sim.state.contacts[id][actor]=next.slice(0,2)
-			if next[2]: fx.transact(inv,sim.state.tick,[1,z[0],index,index,inv.state.rpg.fx.sequence+1])
+			for j in range(1 if path.size()==6 else 0,path.size()):
+				var hit=contains(sim,z,path[j])
+				var crossed=j>0 and not hit and not prev[0] and swept(sim,z,path[j-1],path[j])
+				for present in ([1,0] if crossed else [int(hit)]):
+					var next=fx.core.contact([z[1],z[2],sim.state.tick,prev[0],prev[1],present])
+					prev=next.slice(0,2)
+					if next[2]: events.append([j,z[1],id,index,z[0]])
+			sim.state.contacts[id][actor]=prev
+	events.sort()
+	for e in events: fx.transact(inv,sim.state.tick,[1,e[4],e[3],e[3],inv.state.rpg.fx.sequence+1])

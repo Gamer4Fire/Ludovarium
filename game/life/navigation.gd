@@ -235,6 +235,7 @@ func dispatch(sim):
 	var s=sim.state
 	var occupied={}
 	for id in sim.ids: occupied[tile(s.people[id].pos)]=id
+	for id in s.steps: occupied[tile(s.steps[id])]=id
 	var order=sim.ids.duplicate()
 	# Rotate priority at each synchronized movement boundary.
 	for i in (s.tick/STEP)%order.size(): order.append(order.pop_front())
@@ -261,7 +262,7 @@ func dispatch(sim):
 		if path[1] in occupied:
 			var obstruction=occupied[path[1]]
 			var resting=s.people[obstruction]
-			if resting.task.is_empty() and not s.steps.has(obstruction) and not posts.has(obstruction) and not resting.essential:
+			if (not sim.melee or not sim.melee.holds(sim,obstruction)) and resting.task.is_empty() and not s.steps.has(obstruction) and not posts.has(obstruction) and not resting.essential:
 				for dir in [Vector2i.DOWN,Vector2i.RIGHT,Vector2i.UP,Vector2i.LEFT]:
 					var aside=path[1]+dir
 					if (not layers or not aside in layers.corridors) and walkable(aside) and edge(path[1],aside,s.gates) and not occupied.has(aside):

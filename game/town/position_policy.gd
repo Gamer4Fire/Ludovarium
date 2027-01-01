@@ -65,6 +65,21 @@ func sees(observer,item,flags):
 	var a=observer+Vector3.UP*1.4
 	var b=item+Vector3.UP*1.1
 	if absf(a.y-b.y)>1.5: return false
+	return unobstructed(a,b,flags)
+
+func volume_clear(p,anchor,flags):
+	# A floor cuts the path only where its footprint exists. Incline openings
+	# remain open. Cast separately from the interaction eye-height policy.
+	var a=p+Vector3.UP*.12
+	var b=anchor+Vector3.UP*.12
+	for slab in slabs:
+		var h=slab[1]*3.0
+		if minf(a.y,b.y)<h and maxf(a.y,b.y)>=h:
+			var q=a.lerp(b,(h-a.y)/(b.y-a.y))
+			if slab[0].has_point(Vector2(q.x,q.z)): return false
+	return unobstructed(a,b,flags)
+
+func unobstructed(a,b,flags):
 	for r in solids:
 		if r[2] and flags.get(r[2],false)==true: continue
 		if r[1].intersects_segment(r[0]*a,r[0]*b)!=null: return false

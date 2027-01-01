@@ -23,7 +23,7 @@ func bind(h):
 	host=h
 	var story=h.story
 	var sim=story.sim
-	start=Vector3(data.position[0]*.01,.07,data.position[1]*.01)
+	start=Vector3(data.position[0]*.01,.06,data.position[1]*.01)
 	if start.x<0 or start.z<0 or start.x>=h.world.size.x*24 or start.z>=h.world.size.y*24: return false
 	if not sim.restore(data.state): return false
 	if data.seeds:

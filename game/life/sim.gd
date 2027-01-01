@@ -4,6 +4,7 @@ extends RefCounted
 const TYPES={"eat":"self","work":"mill","sleep":"bed","retrieve":"pantry","buy":"shop","request":"friend","escape":"safe"}
 const Navigation=preload("res://life/navigation.gd")
 const Sheets=preload("res://life/sheets.gd")
+var melee
 var exposure
 var inventory=Sheets.new()
 var nav
@@ -220,6 +221,7 @@ func restore(data,validate_only=false):
 	if (inventory.growth or inventory.equipment) and not data.has("rpg"): return false
 	var fresh={}
 	if data.has("rpg") and not inventory.valid(data.rpg,fresh,false,data.tick): return false
+	if melee and (not data.has("rpg") or not melee.valid(data)):return false
 	var replay={}
 	if society:
 		replay=society.review(data.get("civic"),data.tick)
@@ -227,6 +229,9 @@ func restore(data,validate_only=false):
 	if validate_only: return true
 	if rules.has("network") and not region.recover(integers(data.duplicate(true))): return false
 	state=integers(data.duplicate(true))
+	if exposure and not state.has("trails"):
+		state.trails={}
+		for actor in exposure.people: state.trails[actor]=[]
 	if not state.has("rpg"): state.rpg=inventory.seed.duplicate(true)
 	inventory.state=state
 	if inventory.equipment: inventory.equipment.bind(fresh)
@@ -586,11 +591,13 @@ func tick(step=1):
 	var now=state.tick
 	var boundary=nav and now%Navigation.STEP==0
 	if boundary: nav.arrive(self)
+	if melee: melee.tick(self,boundary)
 	for target in state.leases.keys():
 		if state.leases[target].until<=now: fail(state.leases[target].owner,"expired")
 	var queue=[]
 	for id in ids:
 		var a=state.people[id]
+		if melee and melee.holds(self,id): continue
 		if now%rules.needs[0]==0: a.hunger=planner.accrue(a.hunger,now,rules.needs[0])
 		if now%rules.needs[1]==0: a.fatigue=planner.accrue(a.fatigue,now,rules.needs[1])
 		if (now%rules.needs[0]==0 or now%rules.needs[1]==0) and (a.hunger>=35 or a.fatigue>=40): reassess(id)
@@ -606,7 +613,7 @@ func tick(step=1):
 		counters.max_age=maxi(counters.max_age,now-state.people[id].wake)
 		decide(id)
 	if boundary: nav.dispatch(self)
-	if exposure and now%5==0: exposure.sample(self)
+	if exposure: exposure.track(self)
 
 # Skip only spans without arrivals, completions, need thresholds or queued decisions.
 # No presentation callbacks are needed in an unloaded cell.
@@ -618,7 +625,7 @@ func advance(n,resident=true):
 	while n>0:
 		var period=30 if resident else 300
 		var step=period-state.tick%period
-		if exposure: step=mini(step,5-state.tick%5)
+		if exposure or melee: step=1
 		if inventory.effects: step=mini(step,inventory.equipment.views.player.due-state.tick)
 		if nav: step=mini(step,Navigation.STEP-state.tick%Navigation.STEP)
 		for interval in rules.needs: step=mini(step,interval-state.tick%interval)

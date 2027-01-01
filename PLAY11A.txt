@@ -1,0 +1,25 @@
+LUDOVARIUM 11A   |   PRIVATE WINDOWS REVIEW
+
+Extract the complete ZIP. Play.cmd starts The Briar Trial.
+Play.cmd lockdown starts Dockside Lockdown. The bare EXE starts Alderwick.
+
+Subdue the approaching resident. The opponent starts six metres ahead.
+WASD moves, Shift runs, mouse turns. F starts one melee swing in the
+direction you are facing. C cancels before impact without refunding the
+cost. Approach, watch the wind-up and step back to avoid the counter.
+Turn to face the opponent and press F as they enter reach. Wait for
+Ready before pressing F again. Two connecting hits win either trial.
+Blue and orange arcs indicate the active portion of each attack.
+
+Briar uses Life and Grace. Wear the dyed wool coat. Lockdown uses Shield
+and Cells. Wear the sealed undersuit. Both characters start equipped.
+Each player swing costs two. The opponent has a separate finite supply.
+I opens the character sheet, arrows select gear and E toggles wear.
+The simulation continues while the sheet is open.
+
+F5 saves and F9 restores. Save before the first exchange if you want an
+immediate retry. If incapacitated without a save, exit and relaunch.
+Escape releases the mouse, then exits. Use a separate review slot.
+
+This is a timing and movement prototype. Judge distance, timing, the
+readability of cues and the consequences of missing a strike.
