@@ -4,6 +4,7 @@ extends RefCounted
 const TYPES={"eat":"self","work":"mill","sleep":"bed","retrieve":"pantry","buy":"shop","request":"friend","escape":"safe"}
 const Navigation=preload("res://life/navigation.gd")
 const Sheets=preload("res://life/sheets.gd")
+var exposure
 var inventory=Sheets.new()
 var nav
 var placement
@@ -169,6 +170,7 @@ static func coord(p):
 func restore(data,validate_only=false):
 	if region and not discrete(data): return false
 	if not data is Dictionary or data.get("schema")!=1 or not valid_int(data.get("tick"),0,9007199254740000): return false
+	if exposure and not exposure.valid(data): return false
 	if data.keys().any(func(k): return k not in state): return false
 	if data.has("rpg") and (not data.rpg is Dictionary or data.rpg.keys().any(func(k): return k not in inventory.seed)): return false
 	for k in ["people","sites","leases"]:
@@ -262,6 +264,18 @@ func location(id):
 		p[axis]+=signi(gap)*travel
 		distance-=travel
 	return p
+
+func point(id):
+	if id in ids: return position(id)
+	if id not in state.sites: return Vector3.INF
+	var pair=state.sites[id].pos
+	if nav and nav.layers: return nav.layers.physical(nav.tile(pair))
+	return Vector3(pair[0]*.01,0,pair[1]*.01)
+
+func access(source,site,player_at):
+	if not placement or site not in state.sites or (source!="player" and source not in ids): return false
+	var at=player_at if source=="player" else position(source)
+	return at is Vector3 and placement.reaches(at,point(site),state.gates)
 
 func position(id):
 	if nav and nav.layers:
@@ -592,6 +606,7 @@ func tick(step=1):
 		counters.max_age=maxi(counters.max_age,now-state.people[id].wake)
 		decide(id)
 	if boundary: nav.dispatch(self)
+	if exposure and now%5==0: exposure.sample(self)
 
 # Skip only spans without arrivals, completions, need thresholds or queued decisions.
 # No presentation callbacks are needed in an unloaded cell.
@@ -603,6 +618,7 @@ func advance(n,resident=true):
 	while n>0:
 		var period=30 if resident else 300
 		var step=period-state.tick%period
+		if exposure: step=mini(step,5-state.tick%5)
 		if inventory.effects: step=mini(step,inventory.equipment.views.player.due-state.tick)
 		if nav: step=mini(step,Navigation.STEP-state.tick%Navigation.STEP)
 		for interval in rules.needs: step=mini(step,interval-state.tick%interval)

@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-10B.zip | Current private distribution archive |
+| Releases/Ludovarium-10C.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m10b | Review evidence, including inventory, measurements and receipt hashes |
+| results/m10c | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -20,6 +20,10 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 5. Retire duplicate staging and extracted builds only after verification. Check each resolved path under the workspace, refuse links, unknown binaries and saves, and recheck hashes before unlinking. Remove root-level transient logs and generated caches only after separating useful evidence. Never clean source directories, asset caches required for rebuilds, toolchains, receipt history, player saves or cpu-build. Keep license inputs in dist for historical build scripts.
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
+
+## Milestone 10C procedure
+
+Use the private 10B environment below, also setting LUDO_M10C to 1 and LUDO_RECEIPTS to the absolute results/m10c folder. Run check10c.cmd for the cumulative native suite. Run the inherited tests through 10B, then `python -B tools/accept10c.py migration cases studio`. To repeat creation, start in a disposable review copy without ashvault and coolant and retain zones-kit.txt as creation10c.txt. Run studio again to reopen each location. Run accept09a.py package, accept10c.py exported audit, the prior exported audits through 09A and pacing10c.py. Review raw results before the one-time tools/release10c.py rotate step. Never rerun rotation against a released build.
 
 ## Milestone 10B procedure
 

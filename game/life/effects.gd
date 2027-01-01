@@ -3,7 +3,7 @@ extends RefCounted
 const Sim=preload("res://life/sim.gd")
 const Sheets=preload("res://life/sheets.gd")
 const POLICIES=["Stack","Refresh per source","Exclusive"]
-const TRIGGERS=["Action","Carried item","Exposure at site"]
+const TRIGGERS=["Action","Reusable item","Exposure at site","Consume quantity","Automatic volume"]
 const KINDS=["Category","Resistance","Resource","Stat"]
 var core=EffectRules.new()
 var people=[]
@@ -16,11 +16,17 @@ var guards=[]
 var names={}
 var labels={}
 var origins=[]
+var bound_origins=[]
 var sources=[]
 var pool_names=[]
 var stat_names=[]
+var spatial
 var sites=[]
 var items=[]
+var commodities=[]
+var costs=[]
+var consumables=[]
+var selectable=[]
 
 func collect(inv):
 	people=inv.seed.actors.keys()
@@ -34,16 +40,18 @@ func collect(inv):
 			pair[1].append(id)
 			names[id]=inv.display(key)
 	for key in inv.state.sites: sites.append(key)
+	commodities=inv.fungible()
+	for key in commodities: names[key]=inv.display(key)+" (quantity)"
 	for uid in inv.seed.stacks:
 		items.append(uid)
-		names[uid]=inv.display(uid)
+		names[uid]=inv.display(uid)+(" (unique)" if inv.item_reference(uid)==uid else " (legacy stack)")
 
 func setup(inv,data):
 	if not data is Dictionary or data.size()!=2 or data.get("version")!=1 or not data.get("rows") is Array or not data.rows or data.rows.size()>160 or not Sim.discrete(data): return "Effects v1 expects 1–160 records"
 	collect(inv)
 	var keys={}
 	for r in data.rows:
-		if not r is Array or r.size()<3 or not r[0] is int or r[0]<0 or r[0]>3 or r.size()!=[3,4,14,14][r[0]] or not Sheets.key(r[1]) or not r[2] is String: return "Invalid effect record "+str(r)
+		if not r is Array or r.size()<3 or not r[0] is int or r[0]<0 or r[0]>3 or r.size()!=([3,4,14,14][r[0]]+int(r[0]>=2 and r.size()>12 and r[12]==3)) or not Sheets.key(r[1]) or not r[2] is String: return "Invalid effect record "+str(r)
 		if r[0]==1: continue
 		var id=r[1]
 		if id in keys or id in names or id in inv.definitions or id in inv.bags or (inv.growth and id in inv.growth.keys) or not r[2].strip_edges() or r[2].length()>48: return "Duplicate ID or invalid title / "+id
@@ -68,9 +76,15 @@ func setup(inv,data):
 			continue
 		var stat=r[0]==3
 		var field=(stat_names if stat else pool_names).find(r[3])
-		if field<0 or r[9] not in pool_names+[""] or r[11] not in categories+[""] or not Sheets.number(r[12],0,2) or not r[13] in [[""],items,sites][r[12]]: return "Missing field, cost, category or origin / "+id
+		if field<0 or r[9] not in pool_names+[""] or r[11] not in categories+[""] or not r[12] is int or not Sheets.number(r[12],0,4) or not r[13] in [[""],items+commodities,sites,commodities,[""]][r[12]]: return "Missing field, cost, category or origin / "+id
 		for i in [4,5,6,7,8,10]:
 			if not r[i] is int: return "Whole units required / "+id
+		if r[12]==3:
+			if not r[14] is int or not Sheets.number(r[14],1): return "Consumption requires 1–1000000 units / "+id
+			if not r[13] in consumables: consumables.append(r[13])
+		if r[12]==4 and r[10]!=0: return "Automatic effects must be free / "+id
+		if r[12]!=4: selectable.append(ids.size())
+		costs.append(r[14] if r[12]==3 else 0)
 		if r[12]==2 and (r[4]>=0 or r[10]!=0 or not r[5]): return "Site hazards require timed harm and no cost / "+id
 		if stat:
 			for pool in pools:
@@ -80,10 +94,12 @@ func setup(inv,data):
 		rules.append([int(stat),field,r[4],r[5],r[6],r[7],r[8],pool_names.find(r[9]),r[10],categories.find(r[11])])
 		sources.append(r[12])
 		origins.append(r[13])
+		bound_origins.append(inv.item_reference(r[13]) if r[12]==1 else r[13])
 		if ids.size()>64: return "At most 64 effects"
 		if stat and inv.growth and r[4]>0:
 			var bonus=inv.growth.gear_bonus
 			bonus[r[3]]=bonus.get(r[3],0)+r[4]*128
+	if consumables: inv.seed.used={}
 	inv.seed.fx={"version":1,"sequence":0,"entries":[],"actors":people.duplicate(),"rules":ids.duplicate()}
 	inv.state.rpg=inv.seed.duplicate(true)
 	var fresh={}
@@ -110,19 +126,18 @@ func request(inv,id,source,target,serial,cancel=false,position=null):
 	if not serial is int or not cancel is bool or not id is String or not source is String or not target is String or id not in ids or source not in people or target not in people: return false
 	var i=ids.find(id)
 	if not cancel:
-		if sources[i]==1 and inv.state.rpg.stacks.get(origins[i],{}).get("bag")!=source: return false
+		if sources[i]==4: return false
+		if sources[i]==1 and inv.quantity(source,bound_origins[i])<1: return false
 		if sources[i]==2:
-			var pos=inv.state.sites[origins[i]].pos
-			if source!="player":
-				var actual=inv.state.people[source].pos
-				position=Vector3(actual[0]*.01,0,actual[1]*.01)
-			if source!=target or not position is Vector3 or not position.is_finite() or position.distance_to(Vector3(pos[0]*.01,0,pos[1]*.01))>3: return false
+			var sim=spatial.get_ref()
+			if not sim or source!=target or not sim.access(source,origins[i],position): return false
 	return transact(inv,inv.state.tick,[2 if cancel else 1,i,people.find(source),people.find(target),serial])
 
 func transact(inv,until,cmd):
 	var r=inv.state.rpg.duplicate(true)
 	var v=evaluate(r,inv.state.tick,until,cmd,inv.equipment.views)
 	if not v: return false
+	if cmd[0]==1 and costs[cmd[1]] and not inv.consume(r,people[cmd[2]],origins[cmd[1]],costs[cmd[1]]): return false
 	r.fx.entries=v.entries
 	r.fx.sequence=v.sequence
 	for a in people.size():

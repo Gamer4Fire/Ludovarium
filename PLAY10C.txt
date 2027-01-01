@@ -1,0 +1,19 @@
+LUDOVARIUM 10C   |   PRIVATE WINDOWS REVIEW
+
+Extract the whole ZIP with its notices. Play.cmd opens The Ashen Vault.
+Play.cmd coolant opens Containment Nine. The bare executable starts
+Alderwick. Play.cmd thorns and Play.cmd quarantine open the 10B locations.
+
+Move with WASD, turn with the mouse and hold Shift to run. Approach the
+resident offering access, press Q and choose 1 with at least two supplies.
+Climb to the upper door. Press E near the door and walk into the room.
+Watch Vitality as you cross the threshold and remain near the service.
+The damage is automatic. Step back out to trigger the short Will penalty.
+
+Press I for the sheet. [ and ] select an action. Enter uses it.
+Brew restorative spends two Emberleaf and two Mana. Apply medical patch
+spends one sterile dose and three Mana. The second action uses a reusable
+focus and one Mana. Backspace cancels the selected timed action.
+Up and Down select inventory items. R moves an item to or from storage.
+G drops or recovers it. Close the sheet with I. F5 saves and F9 restores.
+Use a separate slot for review. The volumes are visible in the Kit.

@@ -1,5 +1,15 @@
 # Milestone 03 · Data-driven world authoring
 
+## 10C · Consumables, tools and exposure volumes
+
+Open the Location canvas and reopen ashvault or coolant. Use the equipment editor to define a stackable item with a maximum above one and give the actor stock. For a unique tool choose a maximum of one and place an instance. In the dialogue graph, Carrying takes a quantity archetype or a specific unique instance. Its threshold counts only the player's bag.
+
+Under **Gameplay effects** choose Resource or Stat, a field and signed points. Choose **Consume quantity**, the quantity origin and 1–1,000,000 units. For **Reusable item**, select a unique instance or a quantity archetype and leave units at zero. Set optional pool and cost together. Older stack references displayed as legacy stacks bind to the original item type when compiled. For new content choose the quantity entry directly.
+
+For a hazard, define a damage category and optional resistance per actor in basis points. Set the resource loss, choose **Automatic volume**, leave Origin empty and set cost and units to zero. This removes it from the manual menu. Choose **Exposure volumes**, New volume, a namespaced ID and the automatic effect. Enter fires on arrival, Stay includes arrival and repeats, Exit fires on departure. Set a minimum interval in five-tick multiples and full dimensions in cm. Choose **Place at next click** and click a supported floor. Red, cyan and violet show enter, stay and exit respectively. The base sits on the floor. The vertical extent goes up. Translation and axis scaling work, rotation is rejected. Select an existing volume to update or remove it. Undo and redo use editor history. Reopen the panel after changing effect definitions.
+
+Validate, start a walkable draft, test both sides of the door, then publish. Drafts use disposable state. Use separate effects if overlapping sources must keep distinct timed contributions under per-source refresh. See game/addons/construction/encounter_test.gd for the repeatable Kit session.
+
 ## 08E | Floors and passages
 
 1. In **Locations**, open **3D canvas** and choose **kettle** or **relay**. For an independent build use **New from story** with a local navigation district. Keep its named services and residents. Spawn starts on ground.

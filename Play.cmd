@@ -8,7 +8,15 @@ if not exist "Ludovarium.exe" (
   exit /b 1
 )
 if /I "%~1"=="--verify" (
-  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=thorns location-test
+  "%CD%\Ludovarium.exe" --headless --fixed-fps 60 --quit-after 1600 -- location=ashvault location-test
+  exit /b
+)
+if /I "%~1"=="coolant" (
+  start "" "%CD%\Ludovarium.exe" -- location=coolant
+  exit /b
+)
+if /I "%~1"=="thorns" (
+  start "" "%CD%\Ludovarium.exe" -- location=thorns
   exit /b
 )
 if /I "%~1"=="quarantine" (
@@ -75,4 +83,4 @@ if /I "%~1"=="deadband" (
   start "" "%CD%\Ludovarium.exe" -- story=deadband
   exit /b
 )
-start "" "%CD%\Ludovarium.exe" -- location=thorns
+start "" "%CD%\Ludovarium.exe" -- location=ashvault

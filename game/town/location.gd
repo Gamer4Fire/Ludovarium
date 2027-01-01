@@ -78,6 +78,7 @@ func compile_document(doc,story):
 		for key in doc.original_labels:
 			var label=doc.original_labels[key]
 			if not Sim.Sheets.key(key) or not label is String or not label.strip_edges() or label.length()>48: return "Invalid historical label"
+	if doc is Dictionary and doc.has("volumes"): fields.append("volumes")
 	if doc is Dictionary and doc.has("effects"): fields.append("effects")
 	if doc is Dictionary and doc.has("equipment"): fields.append("equipment")
 	if doc is Dictionary and doc.has("growth"): fields.append("growth")
@@ -216,6 +217,8 @@ func compile_document(doc,story):
 		if not Story.shape(eq,["version","rows"]) or eq.version!=1 or not eq.rows is Array or eq.rows.size()>192: return "Malformed equipment declarations"
 		for row in eq.rows:
 			if not row is Array or row.size()<3: return "Malformed equipment declaration"
+			if row[0]==2 and row.size()==8 and Sim.Sheets.key(row[1]) and Sim.Sheets.number(row[5],2):
+				sim.inventory.declared_items.append(row[1])
 			if row[0]!=5: continue
 			if row.size()!=7 or not Sim.Sheets.key(row[1]) or row[1] in sim.inventory.declared_items or row[1] in sim.inventory.seed.stacks or row[1] in sim.inventory.definitions: return "Invalid equipment identity / "+str(row)
 			sim.inventory.declared_items.append(row[1])
@@ -270,10 +273,15 @@ func compile_document(doc,story):
 			inv.equipment=preload("res://life/equipment.gd").new()
 			inv.equipment.collect(sim,resolved)
 		inv.effects=preload("res://life/effects.gd").new()
+		inv.effects.spatial=weakref(sim)
 		problem=inv.effects.setup(inv,doc.effects)
 		if problem: return problem
 		for id in inv.effects.ids+inv.effects.categories:
 			if id in graph.ids: return "Effect identity shadows story / "+id
+	if doc.has("volumes"):
+		sim.exposure=preload("res://life/exposure.gd").new()
+		problem=sim.exposure.setup(sim,doc.volumes,graph)
+		if problem: return problem
 	if sim.society or sim.inventory.growth:
 		problem=preload("res://life/dependencies.gd").new().validate(graph,sim)
 		if problem: return problem

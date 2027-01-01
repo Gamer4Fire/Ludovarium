@@ -18,6 +18,7 @@ var signature=""
 var note=""
 var problems=[]
 var scopes=[]
+var possession={}
 
 static func node(id,kind,x,y):
 	return {"id":id,"kind":kind,"x":x,"y":y,"title":id.get_slice(":",1),"body":"","source":"","dest":"","who":"","test":0,"ref":"","threshold":0,"mark":0,"effect":0,"target":"","amount":0}
@@ -39,6 +40,9 @@ func catalog(source):
 			kinds.append(k)
 
 func options(types):
+	if types==[4]:
+		var inv=sim.inventory
+		return inv.seed.stacks.keys().filter(func(uid):return inv.item_reference(uid)==uid)+inv.fungible()
 	var values=[]
 	for i in keys.size():
 		if kinds[i] in types: values.append(keys[i])
@@ -56,7 +60,7 @@ func prepare(source,data):
 	var problem=next.build(source,data)
 	problems=next.problems
 	if problem: return problem
-	for field in ["sim","draft","keys","ids","kinds","matrix","core","signature","scopes"]:
+	for field in ["sim","draft","keys","ids","kinds","matrix","core","signature","scopes","possession"]:
 		set(field,next.get(field))
 	note=""
 	return ""
@@ -97,6 +101,10 @@ func build(source,data):
 			var name=sim.inventory.stat_name(n.ref)
 			if not name: return "Missing ref at "+n.id
 			n.ref=name
+		if n.test==5: possession[n.id]=sim.inventory.item_reference(n.ref)
+		if n.test==5 and n.ref not in keys and n.ref in sim.inventory.fungible():
+			keys.append(n.ref)
+			kinds.append(4)
 		var check=ids if n.test==6 else keys
 		for k in ["source","dest","who","ref","target"]:
 			var pool=check if k=="ref" else (ids if k in ["source","dest"] else keys)
@@ -147,10 +155,7 @@ func done(id):
 	return core.journal().any(func(e): return ids[e[0]]==id)
 
 func point(key):
-	if key in sim.ids: return sim.position(key)
-	var p=sim.state.sites[key].pos
-	if sim.nav and sim.nav.layers: return sim.nav.layers.physical(sim.nav.tile(p))
-	return Vector3(p[0]*.01,0,p[1]*.01)
+	return sim.point(key)
 
 func value(n):
 	match n.test:
@@ -158,8 +163,7 @@ func value(n):
 		3: return int(sim.knows(n.who,n.ref))
 		4: return sim.state.people[n.who].trust.get(n.ref,0)
 		5:
-			var stack=sim.state.rpg.stacks.get(n.ref,{})
-			return stack.count if stack.get("bag")=="player" else 0
+			return sim.inventory.quantity("player",possession[n.id])
 	return 0
 
 func post(effect,target,amount):

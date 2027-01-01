@@ -1,5 +1,6 @@
 #pragma once
 #include "effects.hpp"
+#include "encounter.hpp"
 class EffectRules:public RefCounted {
     GDCLASS(EffectRules,RefCounted)
     using T=effects::T;
@@ -27,9 +28,31 @@ class EffectRules:public RefCounted {
     }
 protected:
     static void _bind_methods(){
+        ClassDB::bind_method(D_METHOD("debit","stock","quantity"),&EffectRules::debit);
+        ClassDB::bind_method(D_METHOD("contact","event"),&EffectRules::contact);
         ClassDB::bind_method(D_METHOD("evaluate","config","rules","actors","entries","command"),&EffectRules::evaluate);
     }
 public:
+    Array debit(const Array& stock,const Variant& quantity) const {
+        I n{};
+        if(stock.size()>1024||!read_field(quantity,n))return {};
+        std::vector<I> input,plan;
+        for(int i=0;i<stock.size();++i){I v{};if(!read_field(stock[i],v))return {};input.push_back(v);}
+        if(!encounter::debit(input,n,plan))return {};
+        Array result;
+        for(auto take:plan)result.append(take);
+        return result;
+    }
+    Array contact(const Array& args) const {
+        T now{},next{};
+        I k{},cadence{},before{},present{};
+        if(args.size()!=6||!read_field(args[0],k)||!read_field(args[1],cadence)||!integer(args[2],now)||
+           !read_field(args[3],before)||!integer(args[4],next,encounter::ceiling)||!read_field(args[5],present)||
+           before<0||before>1||present<0||present>1)return {};
+        encounter::Transition change{};
+        if(!encounter::sample(encounter::Phase(k),cadence,now,{before!=0,next},present!=0,change))return {};
+        return Array::make(int(change.contact.inside),change.contact.next,change.fire);
+    }
     Dictionary evaluate(const Array& config,const Array& rules,const Array& actors,const Array& entries,const Array& command) const {
         effects::State state;
         effects::Request q{};

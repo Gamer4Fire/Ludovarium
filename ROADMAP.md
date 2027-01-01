@@ -1,5 +1,9 @@
 # Ludovarium capability roadmap
 
+## After 10C
+
+Keep encounters separate from attack resolution. Future work includes swept continuous triggers for fast movers, richer geometry and distinct emitter attribution. Preserve independent tracks for material responses, fitted apparel, combat, crafting, World Builder terrain, optional simulation and the Mod Manager.
+
 ## Historical 09A review and next milestone
 
 Locations now include optional factions, authored access and witness rules, directed relations, separate standings and story effects. See [09A review](REVIEW09A.md). Character progression is next after review, with reusable advancement rules, gated choices, transactional costs and migration across both RPG rulesets. Combat, crafting, terrain generation and the full Mod Manager stay separate.

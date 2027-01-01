@@ -40,6 +40,7 @@ func say(msg,bad=false):
 func button(parent,title,method):
 	buttons[title]=kit.button(parent,title,method)
 
+var volumes=preload("res://addons/construction/volume_editor.gd").new()
 var fx=preload("res://addons/construction/effect_editor.gd").new()
 var original_labels={}
 var gear=preload("res://addons/construction/equipment_editor.gd").new()
@@ -52,7 +53,7 @@ var surface=CheckButton.new()
 func slice_floor(_i=0):
 	if not active_canvas(): return
 	for n in root.get_children():
-		if n is Brush: n.visible=not cutaway.button_pressed or n.position.y<=storey.selected*3+.01
+		if n is Brush or n.has_meta("volume"): n.visible=not cutaway.button_pressed or n.position.y<=storey.selected*3+.01
 
 func setup(host):
 	kit=host
@@ -77,6 +78,11 @@ func setup(host):
 	gear.setup(self)
 	button(view,"Items and equipment",gear.open)
 	button(view,"Gameplay effects",fx.open)
+	button(view,"Exposure volumes",func():
+		if volumes.visible: volumes.hide()
+		else: volumes.open())
+	view.add_child(volumes)
+	volumes.setup(self)
 	add_child(growth)
 	growth.setup(self)
 	button(view,"Character progression",growth.open)
@@ -283,11 +289,12 @@ func begin(id,graph):
 	EditorInterface.get_selection().clear()
 	kit.get_undo_redo().clear_history(kit.get_undo_redo().get_object_history_id(root))
 	for n in root.get_children():
-		if n is Brush or n.has_meta("guide"): n.free()
+		if n is Brush or n.has_meta("guide") or n.has_meta("volume"): n.free()
 	guide=null
 	commands.pinned=false
 	lib=next
 	original_labels={}
+	volumes.hide()
 	fx.rows=[]
 	fx.hide()
 	gear.rows=[]
@@ -377,6 +384,7 @@ func load_document(bundle,path):
 		else: n.rotation.y=r.turn*PI*.5
 		n.prerequisite=r.link
 		n.display_name=r.label
+	for row in Location.Sim.integers(bundle.design.get("volumes",[])): insert(volumes.create(row))
 	if path: saved[path]=FileAccess.get_file_as_string(path)
 	return validate()
 
@@ -502,20 +510,22 @@ func input_camera(cam,event):
 	if commands.key(event) or commands.navigate(event,cam): return true
 	if commands.pinned and commands.mode==0 and event is InputEventMouseButton: commands.pinned=false
 	if event is InputEventKey and event.keycode==KEY_ESCAPE: mode=""
-	if mode!="place" or not event is InputEventMouseButton or not event.pressed or event.button_index!=MOUSE_BUTTON_LEFT: return false
+	if mode not in ["place","volume"] or not event is InputEventMouseButton or not event.pressed or event.button_index!=MOUSE_BUTTON_LEFT: return false
 	var p=Plane(Vector3.UP,storey.selected*3).intersects_ray(cam.project_ray_origin(event.position),cam.project_ray_normal(event.position))
 	if surface.button_pressed:
 		p=surface_hit(cam.project_ray_origin(event.position),cam.project_ray_normal(event.position))
 		if p==null: say("Choose a visible flat top or disable surface snap",true)
-	if p!=null and palette.get_selected_items().size():
+	if p!=null and (mode=="volume" or palette.get_selected_items().size()):
 		var snap=step.value
 		var point=p.snapped(Vector3.ONE*snap)
 		point.y=snappedf(p.y,.01) if surface.button_pressed else storey.selected*3
-		place(palette.get_item_metadata(palette.get_selected_items()[0]),point)
+		if mode=="volume": volumes.submit(point)
+		else: place(palette.get_item_metadata(palette.get_selected_items()[0]),point)
 	mode=""
 	return true
 
 func document():
+	var zones=[]
 	var records=[]
 	for n in root.get_children():
 		if n is Brush:
@@ -528,10 +538,15 @@ func document():
 			var row=n.record()
 			if not row: return {}
 			records.append(row)
+		elif n.has_meta("volume"):
+			var zone=volumes.record(n)
+			if not zone: return {}
+			zones.append(zone)
 		elif not n.has_meta("guide"):
 			return {}
 	var design={"schema":2,"id":active,"rows":records,"ground":tint.color.to_html(false),"allocation":allocation.snapshot(records)}
 	if original_labels and growth.rows.any(func(r):return r[0] in [0,1,2,4,8,16] and original_labels.get(r[1],r[2])!=r[2]): design.original_labels=original_labels.duplicate()
+	if zones: design.volumes=zones
 	if fx.rows: design.effects={"version":1,"rows":fx.rows.duplicate(true)}
 	if gear.rows: design.equipment={"version":1,"rows":gear.rows.duplicate(true)}
 	if growth.rows: design.growth={"version":1,"rows":growth.rows.duplicate(true)}
@@ -555,7 +570,7 @@ func validate():
 	if error: return say(error,true)
 	ui.sim=candidate.sim
 	ui.model.catalog(candidate.sim)
-	for uid in candidate.sim.inventory.seed.stacks: ui.labels[uid]=candidate.sim.inventory.display(uid)
+	for uid in candidate.sim.inventory.seed.stacks.keys()+candidate.sim.inventory.fungible(): ui.labels[uid]=candidate.sim.inventory.display(uid)
 	var growth_data=candidate.sim.inventory.growth
 	if growth_data:
 		for key in growth_data.initial: ui.labels[growth_data.names[key]]=growth_data.labels[key]

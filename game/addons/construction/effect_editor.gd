@@ -52,8 +52,9 @@ func fields(k,index=-1):
 		menu("Cost pool",[""]+model.pool_names)
 		integer("Cost",0,1000000)
 		menu("Damage type",[""]+model.categories)
-		menu("Activation",[0,1,2],Effects.TRIGGERS)
-		menu("Origin",[""]+model.items+model.sites)
+		menu("Activation",[0,1,2,3,4],Effects.TRIGGERS)
+		menu("Origin",[""]+model.commodities+model.items+model.sites)
+		integer("Units consumed",0,1000000)
 		for node in controls:
 			if node is SpinBox: node.value_changed.connect(func(_v): preview())
 			if node is OptionButton: node.item_selected.connect(func(_i): preview())
@@ -62,7 +63,7 @@ func fields(k,index=-1):
 	if k>=2: preview()
 
 func preview():
-	if controls.size()!=13: return
+	if controls.size()!=14: return
 	var duration=int(controls[4].value)
 	var period=int(controls[5].value)
 	var units=int(controls[3].value)
@@ -71,6 +72,9 @@ func preview():
 	if duration: span=str(duration)+" ticks"
 	if period: span+=" / "+str(int(duration/period))+" pulses"
 	note.text="%+d points • "%units+span+" • "+Effects.POLICIES[controls[6].selected]+" • cost "+str(int(controls[9].value))+"\nUse pulse 0 for stats or instant resources. Refresh and exclusive require limit 1. Leave unused selectors blank."
+
+func fill(row):
+	return super.fill(row+[0] if row.size()==14 else row)
 
 func commit():
 	if current>=0 and kind.selected!=1 and controls[0].text!=rows[current][1]: return reject("Permanent ID")
@@ -83,6 +87,10 @@ func erase():
 	return change(next)
 
 func change(next):
+	for r in next:
+		if r.size()==15 and r[12]!=3:
+			if r[14]!=0: return reject("Only Consume quantity can spend units")
+			r.pop_back()
 	var doc=dock.document()
 	if next: doc.effects={"version":1,"rows":next}
 	else: doc.erase("effects")

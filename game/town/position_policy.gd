@@ -6,10 +6,12 @@ var size
 var radius
 var height
 var limit=1.0
+var slabs=[]
 var slopes=[]
 
 func configure(doc):
 	size=doc.resolved.size*24
+	if doc.sim.nav and doc.sim.nav.layers: slabs=doc.sim.nav.layers.slabs
 	spawn=Vector3(doc.spawn.x,.06,doc.spawn.y)
 	radius=doc.resolved.config.player.radius
 	height=doc.resolved.config.player.height
@@ -45,6 +47,19 @@ func allowed(p,flags):
 		var q=inv*p
 		if absf(q.x)<1.0 and absf(q.z)<=3.0 and q.y<1.5-q.z*.5-.04 and q.y+height>1.5-q.z*.5-.12: return false
 	return true
+
+func supported(p,flags):
+	if not allowed(p,flags): return false
+	if absf(p.y)<=.18: return true
+	for slab in slabs:
+		if absf(p.y-slab[1]*3)<=.18 and slab[0].grow(.01).has_point(Vector2(p.x,p.z)): return true
+	for inv in slopes:
+		var local=inv*p
+		if absf(local.x)<.96 and absf(local.z)<=3.05 and absf(local.y-1.5+local.z*.5)<=.18: return true
+	return false
+
+func reaches(observer,item,flags):
+	return observer.is_finite() and item.is_finite() and observer.distance_squared_to(item)<=9 and supported(observer,flags) and sees(observer,item,flags)
 
 func sees(observer,item,flags):
 	var a=observer+Vector3.UP*1.4

@@ -160,6 +160,12 @@ func valid(r,fresh={},clamp_current=false,at=-1):
 		if definitions[row.item].limit==1 and uid not in r.stacks: return false
 		var category=row.item+"#"+str(int(row.get("condition",0)))
 		totals[category]=totals.get(category,0)-int(row.count)
+	if seed.has("used"):
+		if not r.get("used") is Dictionary or r.used.size()>seed.stacks.size(): return false
+		for key in r.used:
+			if not key in totals or not number(r.used[key],1,1024000000) or not key.get_slice("#",0) in effects.consumables: return false
+			totals[key]+=int(r.used[key])
+	elif r.has("used"): return false
 	for n in totals.values():
 		if n!=0: return false
 	var projection={}
@@ -325,7 +331,47 @@ var custom={}
 var declared_items=[]
 var effects
 
+func fungible():
+	var values=[]
+	for id in definitions:
+		if definitions[id].limit>1 and not definitions[id].has("slot"): values.append(id)
+	return values
+
+# Legacy stack references describe their original archetype even after merging.
+func item_reference(key):
+	if key in seed.stacks:
+		var id=seed.stacks[key].item
+		return id if definitions[id].limit>1 else key
+	return key
+
+func consume(r,owner,item,n):
+	if not effects or item not in effects.consumables or not n is int: return false
+	var ids=[]
+	for uid in r.stacks:
+		var row=r.stacks[uid]
+		if row.bag==owner and row.item==item and not uid in reserved and not row.get("worn",0): ids.append(uid)
+	ids.sort()
+	var plan=effects.core.debit(ids.map(func(uid):return r.stacks[uid].count),n)
+	if not plan: return false
+	for i in plan.size():
+		if not plan[i]: continue
+		var row=r.stacks[ids[i]]
+		var key=item+"#"+str(int(row.get("condition",0)))
+		r.used[key]=r.used.get(key,0)+plan[i]
+		row.count-=plan[i]
+		if not row.count: r.stacks.erase(ids[i])
+	return true
+
+func quantity(owner,ref):
+	# Raw instance queries never follow retired stacks. Legacy content is bound at compile time.
+	var total=0
+	for uid in state.rpg.stacks:
+		var row=state.rpg.stacks[uid]
+		if row.bag==owner and (row.item==ref or uid==ref): total+=int(row.count)
+	return total
+
 func display(key):
+	if key in definitions: return definitions[key].name
 	var row=seed.stacks.get(key)
 	if row: return definitions[row.item].name
 	if growth:

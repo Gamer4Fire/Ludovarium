@@ -1,10 +1,12 @@
-# Ludovarium / Milestone 10B
+# Ludovarium / Milestone 10C
 
-[Play Shrine of Thorns](Play.cmd) or run `Play.cmd quarantine` for Quarantine Pier. Open **I** and switch actions with the bracket keys. Use **Enter** to activate an effect. Open **Locations → Gameplay effects** in the Kit to change the rules.
+## Milestone 10C · Item use and spatial exposure
 
-The private Windows package is `Releases/Ludovarium-10B.zip`. The installed executable is `Current/Ludovarium.exe`. The GitHub backup excludes licensed assets, binary releases and local test receipts.
+Launch **Play.cmd** for The Ashen Vault or **Play.cmd coolant** for Containment Nine. See [controls](PLAY10C.txt), [Kit workflow](AUTHORING.md) and [review](REVIEW10C.md). Private distribution includes licensed assets. The public source snapshot excludes them.
 
-[Review](REVIEW10B.md) | [Controls](PLAY10B.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
+The private Windows package is `Releases/Ludovarium-10C.zip`. The installed executable is `Current/Ludovarium.exe`. The GitHub backup excludes licensed assets, binary releases and local test receipts.
+
+[Review](REVIEW10C.md) | [Controls](PLAY10C.txt) | [Authoring](AUTHORING.md) | [Roadmap](ROADMAP.md) | [Engineering](ENGINEERING.md) | [Unranked observations](BACKLOG.md) | [Release gates](RELEASE.md)
 
 ## Historical Milestone 07C
 
