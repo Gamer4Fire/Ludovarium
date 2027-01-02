@@ -11,7 +11,7 @@ using Id=std::int32_t;
 using Tick=std::int64_t;
 constexpr Id none=-1;
 enum class Resource:Id { person,place,skill,attribute,item,gate };
-enum class Kind:Id { start,stage,setback,ending,reply,visit,chat };
+enum class Kind:Id { start,stage,setback,ending,reply,visit,chat,read };
 enum class Test:Id { always,skill,attribute,knows,trust,carries,completed,incapacitated };
 enum class Mark:Id { step,required,optional };
 enum class Effect:Id { progress,pay,open };
@@ -25,7 +25,7 @@ struct Node {
     Effect effect{};
     Id target{none},amount{},topic{none};
     Id quest{};
-    bool action() const {return kind==Kind::reply || kind==Kind::visit;}
+    bool action() const {return kind==Kind::reply || kind==Kind::visit || kind==Kind::read;}
 };
 struct World {
     std::vector<Resource> refs;
@@ -36,7 +36,7 @@ struct Entry { Id action{}; Tick tick{}; Id observation{}; };
 struct Request {
     Entry entry;
     Id distance_cm{},funds{};
-    bool available{};
+    bool available{},deliberate{};
 };
 class Machine {
     World spec;
@@ -49,7 +49,7 @@ class Machine {
     }
     static bool valid(const World& w,const Node& n){
         using R=Resource;
-        if(n.kind<Kind::start || n.kind>Kind::chat || n.quest<0 || n.quest>=8 || n.test<Test::always || n.test>Test::incapacitated ||
+        if(n.kind<Kind::start || n.kind>Kind::read || n.quest<0 || n.quest>=8 || n.test<Test::always || n.test>Test::incapacitated ||
            n.effect<Effect::progress || n.effect>Effect::open || n.mark<Mark::step || n.mark>Mark::optional) return false;
         if(!n.action() && n.kind!=Kind::chat) return n.from==none && n.to==none && n.subject==none && n.test==Test::always &&
             n.ref==none && !n.minimum && n.mark==Mark::step && n.effect==Effect::progress && n.target==none && !n.amount && n.topic==none;
@@ -58,7 +58,7 @@ class Machine {
             if(n.from!=none || n.to!=none || n.effect!=Effect::progress || n.mark!=Mark::step) return false;
         } else if(!index(n.from,g.size()) || !index(n.to,g.size()) || g[n.from].kind>=Kind::ending || g[n.from].quest!=n.quest || g[n.to].quest!=n.quest ||
            g[n.to].kind>=Kind::reply || (n.from==n.to)!=(n.mark!=Mark::step) || (n.from!=n.to && g[n.to].kind==Kind::start)) return false;
-        const bool talk=n.kind!=Kind::visit;
+        const bool talk=n.kind!=Kind::visit && n.kind!=Kind::read;
         if(!reference(w,n.subject,talk?R::person:R::place) || n.topic<0 || n.topic>=128 ||
            n.minimum<0 || n.minimum>1000) return false;
         switch(n.test){
@@ -202,7 +202,8 @@ public:
         const auto reason=inspect(q.entry);
         if(reason!=Reason::ready) return reason;
         const auto& n=spec.graph[q.entry.action];
-        if(q.distance_cm<0 || q.distance_cm>(n.kind==Kind::visit?220:270)) return Reason::distant;
+        if((n.kind==Kind::read)!=q.deliberate) return Reason::invalid;
+        if(q.distance_cm<0 || q.distance_cm>(n.kind==Kind::visit || n.kind==Kind::read?220:270)) return Reason::distant;
         if(n.effect==Effect::pay && (q.funds<n.amount || q.funds>1000000)) return Reason::funds;
         if(n.effect==Effect::open && !q.available) return Reason::blocked;
         return Reason::ready;

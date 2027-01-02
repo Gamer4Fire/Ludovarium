@@ -32,7 +32,8 @@ def audit():
     audit_aim()
     original=json.loads((out/"first-publication.json").read_text())
     final=json.loads((root/"game/locations/nightbook.json").read_text())
-    check(original["design"]==final["design"],"placement or allocation changed")
+    prior=original["design"]["rows"]
+    check(all(row in final["design"]["rows"] for row in prior) and len(prior)+1==len(final["design"]["rows"]),"placement drift")
     ids=lambda d:[r["id"] for r in d["story"]["nodes"]]
     check(ids(original)==ids(final) and original["story"]!=final["story"],"revision")
     lines=[]

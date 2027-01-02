@@ -221,6 +221,7 @@ func shape(brush,asset):
 	model.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	model.surface_set_material(0,mat)
 	brush.mesh=model
+	if asset in ["Ledger","Terminal"]:preload("res://town/reader.gd").build(brush,asset)
 	brush.position.y=0
 	if asset in ["Ramp","Stairs"]:
 		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -390,6 +391,8 @@ func load_document(bundle,path):
 			refresh_view(n)
 		else: n.rotation.y=r.turn*PI*.5
 		n.prerequisite=r.link
+		n.contents=r.get("text","")
+		n.event=r.get("event","")
 		n.display_name=r.label
 	for row in Location.Sim.integers(bundle.design.get("volumes",[])): insert(volumes.create(row))
 	if path: saved[path]=FileAccess.get_file_as_string(path)
@@ -444,11 +447,14 @@ func place(asset,at,id="",undo=true):
 	return b
 
 func refresh_links(b):
-	if b.asset!="Door" and not b.interactive: return
+	if b.asset not in ["Ledger","Terminal","Door"] and not b.interactive: return
+	var visits=PackedStringArray([""])
 	var choices=PackedStringArray([""])
 	for action in ui.draft.nodes:
 		if action.kind in [4,5]: choices.append(action.id)
-	if b.choices!=choices:
+		if action.kind==5:visits.append(action.id)
+	if b.choices!=choices or b.visits!=visits:
+		b.visits=visits
 		b.choices=choices
 		b.notify_property_list_changed()
 
@@ -471,6 +477,7 @@ func duplicate_piece():
 	copy.scale=original.scale
 	copy.rotation=original.rotation
 	copy.prerequisite=original.prerequisite
+	copy.contents=original.contents
 	copy.display_name=original.display_name
 	copy.tint=original.tint
 	copy.routine=original.routine

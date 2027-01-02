@@ -5,6 +5,7 @@ const Story=preload("res://life/story.gd")
 const Sim=preload("res://life/sim.gd")
 # Dimensions in metres. The navigation compiler accepts upright orthogonal boxes.
 const PARTS={
+	"Ledger":[.86,.94,.58,"72432a"],"Terminal":[.86,.94,.58,"284257"],
 	"Collider":[1,1,1,"00ffff00"],"Deck":[4,.2,4,"a48360"],"Ceiling":[4,.2,4,"8b9cae"],
 	"Stairs":[2,3,6,"99683e"],"Ramp":[2,3,6,"648ea1"],
 	"Plaster":[4,3,.25,"e8cd96"],"Timber":[.36,3.2,.36,"593428"],"Shingles":[5,.34,5,"973f2b"],
@@ -114,6 +115,8 @@ func compile_document(doc,story):
 	for r in doc.rows:
 		var imported=r is Dictionary and r.get("asset") is String and r.asset in assets.entries
 		var keys=["id","asset","label","at","scale","turn","link"]
+		var readable=r is Dictionary and r.get("asset") in ["Ledger","Terminal"]
+		if readable:keys.append_array(["text","event"])
 		if imported:
 			if assets.entries[r.asset].kind=="Resident" and r.has("routine"): keys.append("routine")
 			keys.append("tint")
@@ -126,7 +129,7 @@ func compile_document(doc,story):
 		var key=r.id
 		if r.link is String and r.link in allocation.retired: return "Retired placement "+r.link+" referenced by "+key
 		ids[key]=true
-		if not r.label is String or not r.label.strip_edges() or r.label.length()>72 or not r.link is String or (r.link!="" and r.asset!="Door" and not (imported and assets.entries[r.asset].kind=="Container")): return "Check label or link on "+key
+		if not r.label is String or not r.label.strip_edges() or r.label.length()>72 or not r.link is String or (r.link!="" and not readable and r.asset!="Door" and not (imported and assets.entries[r.asset].kind=="Container")): return "Check label or link on "+key
 		if not r.at is Array or r.at.size()!=3 or not r.scale is Array or r.scale.size()!=3 or not number(r.turn,0,35999 if imported else 3): return "Unsupported transform on "+key+" / keep upright, no shear. Imported modules use 0.01 degree yaw, basic pieces use quarter turns."
 		for i in 3:
 			if not number(r.at[i],0,307200) or not number(r.scale[i],5,1200): return "Bad position or scale "+key
@@ -224,9 +227,18 @@ func compile_document(doc,story):
 			if row[0]!=5: continue
 			if row.size()!=7 or not Sim.Sheets.key(row[1]) or row[1] in sim.inventory.declared_items or row[1] in sim.inventory.seed.stacks or row[1] in sim.inventory.definitions: return "Invalid equipment identity / "+str(row)
 			sim.inventory.declared_items.append(row[1])
+	for r in doc.rows:
+		if r.asset not in ["Ledger","Terminal"]:continue
+		if not r.text is String or not r.text.strip_edges() or r.text.length()>2048 or not r.event is String or not r.event or r.event in sim.readings or r.event==r.link:return "Supply 1–2048 characters and a distinct Visit event / "+r.id
+		if r.scale!=[100,100,100] or r.at[1]%300:return "Place readable at floor height with original scale / "+r.id
+		sim.readings[r.event]=r
 	var graph=Story.new()
 	problem=graph.prepare(sim,story)
 	if problem: return problem
+	for event in sim.readings:
+		var book=sim.readings[event]
+		if event not in graph.ids or graph.rows()[graph.ids.find(event)].kind!=5:return "Missing Visit / "+event
+		if book.link and (book.link not in graph.ids or graph.rows()[graph.ids.find(book.link)].kind not in [4,5]):return "Invalid access event / "+book.id
 	for key in interactive:
 		var link=interactive[key].link
 		if link and (not link in graph.ids or not graph.rows()[graph.ids.find(link)].kind in [4,5]): return "Unknown interaction prerequisite "+key
@@ -252,6 +264,10 @@ func compile_document(doc,story):
 	resolved.config.title=story.title
 	sim.placement=preload("res://town/position_policy.gd").new()
 	sim.placement.configure(self)
+	for item in sim.readings.values():
+		var anchor=Story.origin(item)
+		if anchor.y>0 and not sim.placement.slabs.any(func(slab):return slab[1]*3==anchor.y and slab[0].has_point(Vector2(anchor.x,anchor.z))):
+			return "Readable requires a floor at its base / "+item.id
 	if doc.has("society"):
 		sim.society=preload("res://life/society.gd").new()
 		var issue=sim.society.setup(sim,graph.rows(),doc.society)
@@ -309,6 +325,9 @@ func compile_document(doc,story):
 			if r[0]==2: r[6]=0; r[7]=""
 	content.schema=1
 	for row in content.rows:
+		if row.asset in ["Ledger","Terminal"]:
+			row.erase("text")
+			row.erase("label")
 		if row.asset in assets.entries: row["revision_hash"]=assets.entries[row.asset].hash
 	if sim.inventory.growth:
 		var previous=content.duplicate(true)
@@ -439,6 +458,14 @@ func check_paths(story):
 			warnings.append("Check interaction access "+key)
 
 func attach(cell,parent):
+	for book in sim.readings.values():
+		var point=Story.origin(book)
+		if Vector2i(floori(point.x/24),floori(point.z/24))!=cell:continue
+		var stand=Node3D.new()
+		parent.add_child(stand)
+		stand.global_position=point
+		stand.rotation.y=book.turn*PI/2
+		preload("res://town/reader.gd").build(stand,book.asset)
 	for s in slopes:
 		if Vector2i(int(s[0]/24),int(s[1]/24))!=cell: continue
 		var stair=StaticBody3D.new()

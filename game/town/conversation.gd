@@ -2,6 +2,28 @@ extends CanvasLayer
 var host
 var story
 var speaker=""
+var reading=false
+func examine():
+	var where=host.player.position
+	var item=story.nearest(where)
+	if not item:
+		host.say("Move closer with a clear view.")
+		return
+	var issue=story.access(item,where)
+	if issue:
+		host.say(issue)
+		return
+	var status="Already read"
+	if not story.done(item.event):
+		status=story.attempt(item.event,where,true,item.id)
+		if status=="Ready":status="Journal updated"
+	reading=true
+	header.text=item.label
+	label.text=item.text+"\n\n"+status
+	foot.text="Up / Down   Scroll     X or Esc   Close"
+	scroll.scroll_vertical=0
+	panel.show()
+
 var book=false
 var page=0
 var panel=PanelContainer.new()
@@ -41,6 +63,7 @@ func setup(h):
 	close_panel()
 
 func close_panel():
+	reading=false
 	panel.hide()
 	speaker=""
 	page=0

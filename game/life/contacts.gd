@@ -163,6 +163,7 @@ func reconcile(sim,m,id):
 		if not d.threats[who]:d.threats.erase(who)
 	for who in ids:
 		if who!=id and d.tracking.get(who)!=id and d.pending.get(who,[""])[0]!=id:continue
+		m.detach(sim,who)
 		d.pending.erase(who)
 		d.turns[ids.find(who)]=[-1,0,0,int(s.rpg.actors[who].current[m.health]==0)]
 		if who!="player":

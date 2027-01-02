@@ -76,6 +76,9 @@ func exercise(id,folder,read):
 		check(not m.action(sim,0,1) and sim.digest()==before,"neutral")
 		check(not inv.change(second,m.health,-sim.state.rpg.actors[second].current[m.health]),"protected neutral")
 	else:
+		check(not m.action(sim,0,1),"recovery")
+		sim.advance(36,false)
+		m.player_at=sim.position(second)+Vector3.BACK
 		check(m.action(sim,0,1),"second actor")
 		sim.advance(22,false)
 		check(m.down(sim,second),"down two")

@@ -1,6 +1,6 @@
-# Ludovarium / Milestone 11D
+# Ludovarium / Milestone 11E
 
-[Play.cmd](Play.cmd) and the direct Windows executable open The Last Two Beds. Use `Play.cmd copse` for An Orchard Dispute and `Play.cmd yard` for The Freight Line. Private release in Current and Releases/Ludovarium-11D.zip. [Controls](PLAY11D.txt) · [Construction Kit](AUTHORING.md) · [Technical review](REVIEW11D.md).
+[Play.cmd](Play.cmd) and the direct Windows executable open The Last Two Beds. Use X to read nearby objects. Try `Play.cmd lifepod` for Signal in the Coolant, `Play.cmd copse` for An Orchard Dispute and `Play.cmd yard` for The Freight Line. Private release in Current and Releases/Ludovarium-11E.zip. [Controls](PLAY11E.txt) · [Construction Kit](AUTHORING.md) · [Technical review](REVIEW11E.md).
 
 ## Historical 11C review
 

@@ -112,7 +112,8 @@ func build(source,data):
 			if n[k] and n[k] not in pool: return "Missing "+k+" at "+n.id
 		var topic=n.title.strip_edges().to_lower()
 		if topic not in topics: topics.append(topic)
-		matrix.append([n.kind,ids.find(n.source),ids.find(n.dest),keys.find(n.who),n.test,check.find(n.ref),n.threshold,n.mark,n.effect,keys.find(n.target),n.amount,topics.find(topic) if n.kind>=4 else -1,scopes.find(n.id.get_slice(":",0))])
+		if n.id in sim.readings and n.kind!=5:return "Bind a Visit objective / "+n.id
+		matrix.append([7 if n.id in sim.readings else n.kind,ids.find(n.source),ids.find(n.dest),keys.find(n.who),n.test,check.find(n.ref),n.threshold,n.mark,n.effect,keys.find(n.target),n.amount,topics.find(topic) if n.kind>=4 else -1,scopes.find(n.id.get_slice(":",0))])
 	var error=core.compile_graph(kinds,matrix,sim.rules.has("network"))
 	problems=core.issues().map(func(i): return ids[i])
 	if not error and core.stages().size()!=scopes.size(): return "Each quest needs a Start"
@@ -178,24 +179,49 @@ func post(effect,target,amount):
 		2: return sim.state.gates[keys[target]] or sim.road_command(keys[target])
 	return false
 
-func attempt(id,where,apply=false):
+static func origin(record):
+	return Vector3(record.at[0],record.at[1],record.at[2])*.01
+
+func nearest(where):
+	var found=null
+	var distance=2.20001
+	for item in sim.readings.values():
+		var d=where.distance_to(origin(item))
+		if d<distance and sim.placement.reaches(where,origin(item),sim.state.gates):
+			found=item
+			distance=d
+	return found
+
+func access(item,where):
+	if sim.melee and sim.melee.down(sim,"player"):return "Incapacitated"
+	if where.distance_to(origin(item))>2.2 or not sim.placement.reaches(where,origin(item),sim.state.gates):return "Move closer with a clear view"
+	if item.link and not done(item.link):return "Locked / "+rows()[ids.find(item.link)].title
+	return ""
+
+func attempt(id,where,apply=false,object_id=""):
 	var i=ids.find(id)
 	if i<0 or not where is Vector3 or not where.is_finite(): return WHY[1]
 	var n=rows()[i]
 	if n.kind<4: return WHY[1]
+	var item=sim.readings.get(id)
+	if item:
+		if item.id!=object_id:return "Read "+item.label
+		var issue=access(item,where)
+		if issue:return issue
+	elif object_id:return WHY[1]
 	if sim.society and not sim.society.allowed(n.id): return "Faction requirement"
 	var inv=sim.inventory
 	var use=inv.growth and id in inv.growth.subjects
 	if use and not inv.growth._perform(inv,n,false): return "Advancement requirement or cost"
 	var observed=value(n)
-	var distance=ceili(minf(999999,where.distance_to(point(n.who))*100))
+	var distance=ceili(minf(999999,where.distance_to(origin(item) if item else point(n.who))*100))
 	var funds=sim.state.people[n.who].cash if n.kind==4 else 0
 	var handler=post
 	if sim.society and id in sim.society.subjects:
 		handler=func(_effect,_target,_amount):return sim.society.reply(id)
 	if use and n.kind!=6 and n.effect==0 and not (sim.society and id in sim.society.subjects):
 		handler=func(_effect,_target,_amount):return inv.growth._perform(inv,n,true)
-	var result=core.attempt([i,observed,distance,funds,1],sim.state.tick,handler if apply else Callable())
+	var result=core.attempt([i,observed,distance,funds,1]+([1] if item else []),sim.state.tick,handler if apply else Callable())
 	if result==5:
 		return TESTS[n.test]+" "+inv.display(n.ref)+"   "+str(observed)+" / "+str(n.threshold)
 	if result==0 and apply:
@@ -205,7 +231,7 @@ func attempt(id,where,apply=false):
 
 func trigger(where):
 	for n in rows():
-		if n.kind==5 and active(n) and not done(n.id) and attempt(n.id,where,true)=="Ready": return n
+		if n.kind==5 and not n.id in sim.readings and active(n) and not done(n.id) and attempt(n.id,where,true)=="Ready": return n
 	return null
 
 func choices(speaker):

@@ -1,3 +1,13 @@
+## 11E · A readable object in a location
+
+1. Open the location and its adventure. Add a Visit node between two quest stages. Give it a unique title, choose a site for its quest context and connect both ports. Set the usual condition and effect if needed.
+2. In the Location palette select Ledger or Terminal. Choose a floor and place the stand on clear ground or deck. Keep unit scale, turn in quarter turns and leave space beside it. The object replaces the site's automatic trigger for that Visit.
+3. Select the stand in the viewport. In the Inspector set Display Name, Read Text (1–2048 characters) and Visit Event. Choose Unlock After to hide the contents until an earlier Reply or Visit has completed. An empty access selector permits opening the page even when progress is unavailable. Quest rules still apply. A duplicate needs its own event.
+4. Undo and redo edits in the scene. Validate and run the walkable draft. Resume with P if paused. Approach within 2.2 metres with a clear view. Check that the journal waits for X. Scroll with Up and Down and close with X or Esc. Check J, then read again. Only the first eligible command posts the event.
+5. Publish, reopen and check the placement ID. Editing only the page or display label preserves compatibility. Moving or rebinding the stand changes the location rules. Removing a stand returns an unbound Visit to ordinary proximity behavior.
+
+The reproducible editor workflow is in game/addons/construction/quest_test.gd. It uses the same scene placements, inspector properties, undo history, graph controls, draft and publisher as interactive editing. The proof locations are nightbook and lifepod.
+
 # Milestone 03 Â· Data-driven world authoring
 
 ## 11D Â· Local actor relationships

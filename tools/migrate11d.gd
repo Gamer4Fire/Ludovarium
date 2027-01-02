@@ -9,7 +9,8 @@ func hashes(bank):
 func trial(mode,prefix):
 	var loc=L.new()
 	var graph=L.Story.new()
-	var doc=L.Story.read(loc.path("nightbook"))
+	if mode=="write":FileAccess.open(prefix+".fixture",FileAccess.WRITE).store_string(FileAccess.get_file_as_string(loc.path("nightbook")))
+	var doc=L.Story.read(prefix+".fixture" if mode!="reject" else loc.path("nightbook"))
 	var rows=doc.story.nodes
 	var rules=loc.compile_document(doc.design,doc.story)
 	insist(not rules and not graph.prepare(loc.sim,doc.story),"original")
@@ -21,7 +22,11 @@ func trial(mode,prefix):
 	var ledger=WorldLedger.new()
 	var at=sim.placement.spawn
 	var original=graph.signature
-	if mode=="write":
+	if mode=="reject":
+		var before=hashes(bank)
+		insist(not bank.read_state(ledger) and not bank.save_state(ledger,0,at) and before==hashes(bank) and "" not in before,"preserve pre-ledger banks")
+		print("REJECT ",before," ",bank.reason)
+	elif mode=="write":
 		insist(bank.save_state(ledger,0,at),"first")
 		insist(graph.attempt("kettle:pass",at,true)=="Ready","accept")
 		sim.advance(3,false)
@@ -55,7 +60,7 @@ func trial(mode,prefix):
 	if mode in ["write","body","label"]:print("RESUME ",sim.digest()," ",JSON.stringify(graph.snapshot()))
 func _initialize():
 	var args=OS.get_cmdline_user_args()
-	if args[0]!="read" and not ProjectSettings.load_resource_pack(args[2]):quit(1);return
+	if args[0] not in ["read","reject"] and not ProjectSettings.load_resource_pack(args[2]):quit(1);return
 	for mode in (["reward","condition","topic","body","label"] if args[0]=="read" else [args[0]]):trial(mode,args[1])
 	print("MIGRATION failures=",failed)
 	quit(int(failed>0))

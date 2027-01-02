@@ -27,6 +27,23 @@ func capture(label):
 		await RenderingServer.frame_post_draw
 		h.get_viewport().get_texture().get_image().save_png(file+"-"+label+".png")
 
+func examine(event,slot):
+	check(not h.story.done(event),"no proximity credit")
+	if slot:
+		key(KEY_F5)
+		key(KEY_F9)
+		check(not h.story.done(event),"before reading")
+	await capture("stand")
+	key(KEY_X)
+	check(h.conversation.reading and h.conversation.label.text.begins_with(sim.readings[event].text) and h.story.done(event),"read")
+	await capture("reading")
+	key(KEY_X)
+	var before=h.story.snapshot()
+	key(KEY_X)
+	check(h.conversation.reading and before==h.story.snapshot(),"repeat")
+	key(KEY_X)
+	print("DELIBERATE ",event," ",h.story.snapshot())
+
 func run(host):
 	h=host
 	tree=h.get_tree()
@@ -43,6 +60,21 @@ func run(host):
 	h.controls.pitch=-.17
 	if h.preview:key(KEY_P)
 	await tree.physics_frame
+	if h.scenario=="lifepod":
+		key(KEY_Q)
+		key(KEY_1)
+		key(KEY_Q)
+		check(h.story.done("relay:pass"),"clearance")
+		await walk(KEY_W,10.4)
+		key(KEY_E)
+		await walk(KEY_W,5.5)
+		await examine("relay:entry",null)
+		var receipt=FileAccess.open(file+"-trip.json",FileAccess.WRITE)
+		receipt.store_string(JSON.stringify({"pid":OS.get_process_id(),"errors":errors,"journal":h.story.snapshot()}))
+		receipt.close()
+		print("TRIP failures=",errors.size())
+		tree.quit(int(not errors.is_empty()))
+		return
 	key(KEY_J)
 	await capture("journal")
 	key(KEY_J)
@@ -71,6 +103,7 @@ func run(host):
 	key(KEY_E)
 	check(h.is_open(gate),"gate")
 	await walk(KEY_W,5.5)
+	if sim.readings:await examine("kettle:entry",slot)
 	check(h.story.done("kettle:entry"),"entry")
 	sample("book")
 	if slot:

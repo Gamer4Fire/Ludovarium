@@ -1,7 +1,24 @@
 #include "../engine/targeting.hpp"
+#include "../engine/story.hpp"
 #include <cassert>
+static void deliberate(){
+    using namespace story;
+    Machine m;
+    Node n{Kind::read,0,1,0};
+    n.topic=0;
+    assert(m.configure({{Resource::place},{{Kind::start},{Kind::ending},n},false})==0);
+    Request q{{2,1,0},220,0,true};
+    assert(m.check(q)==Reason::invalid);
+    q.deliberate=true;
+    q.distance_cm=221;
+    assert(m.check(q)==Reason::distant);
+    q.distance_cm=220;
+    assert(m.execute(q,[](const Node&){return true;}));
+    assert(m.check(q)!=Reason::ready);
+}
 #include <cstdio>
 int main(){
+    deliberate();
     using namespace melee;
     const Candidate enemy{true,true,false,Stance::enemy,100};
     std::vector<Candidate> rows(9,enemy);

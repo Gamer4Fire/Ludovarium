@@ -82,8 +82,8 @@ public:
     int64_t attempt(const Array& row,const Variant& tick,const Callable& handler){
         std::vector<story::Id> v;
         story::Tick t{};
-        if(busy || row.size()!=5 || !decode(row,v) || !time_value(tick,t) || v[4]<0 || v[4]>1) return 1;
-        const story::Request q{{v[0],t,v[1]},v[2],v[3],v[4]==1};
+        if(busy || (row.size()!=5 && row.size()!=6) || !decode(row,v) || (v.size()==6 && v[5]!=1) || !time_value(tick,t) || v[4]<0 || v[4]>1) return 1;
+        const story::Request q{{v[0],t,v[1]},v[2],v[3],v[4]==1,v.size()==6};
         const auto reason=core.check(q);
         if(reason!=story::Reason::ready || handler.is_null()) return static_cast<int64_t>(reason);
         if(!handler.is_valid()) return 1;

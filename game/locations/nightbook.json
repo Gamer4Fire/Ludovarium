@@ -1,7 +1,7 @@
 {
   "design": {
     "allocation": {
-      "high": 48,
+      "high": 49,
       "retired": {
         "harbor:nightbook_19": "library:apple"
       }
@@ -1182,6 +1182,25 @@
           100
         ],
         "turn": 0
+      },
+      {
+        "asset": "Ledger",
+        "at": [
+          2300,
+          300,
+          700
+        ],
+        "event": "kettle:entry",
+        "id": "harbor:nightbook_49",
+        "label": "Night book",
+        "link": "kettle:pass",
+        "scale": [
+          100,
+          100,
+          100
+        ],
+        "text": "LAST TWO BEDS   /   River room\n\nNell and Kit — cancelled before the fire. The ferryman collected both children at dusk.\n\nTwo empty beds. No charge.",
+        "turn": 0
       }
     ],
     "schema": 2,
@@ -1277,7 +1296,7 @@
       },
       {
         "amount": 2,
-        "body": "Gia: Take two coins for the risk. Open the upstairs door with E. Look at the stall straight ahead. If I'm not by the steps, I'll be looking for you upstairs.",
+        "body": "Gia: Take two coins for the risk. Open the upstairs door with E. Look for the open ledger on your left. If I'm not by the steps, I'll be looking for you upstairs.",
         "dest": "kettle:search",
         "effect": 1,
         "id": "kettle:pass",
@@ -1295,7 +1314,7 @@
       },
       {
         "amount": 0,
-        "body": "Use E at the door. Approach the stall straight ahead. Ash drains Vitality. Step back out to the landing and use emberleaf in your inventory (I).",
+        "body": "Use E at the door. Read the open ledger on the left with X. Ash drains Vitality. Step back out to the landing and use emberleaf in your inventory (I).",
         "dest": "",
         "effect": 0,
         "id": "kettle:search",

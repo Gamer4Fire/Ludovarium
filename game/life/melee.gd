@@ -126,7 +126,17 @@ func valid(data):
 	var raw=data.get("duel")
 	if not raw is Dictionary or not preload("res://life/sim.gd").discrete(raw):return false
 	var d=preload("res://life/sim.gd").integers(raw.duplicate(true))
-	if d.size()!=(10 if contacts else (8 if extended else 4)) or not Sheets.number(d.get("aim"),-18000,18000) or d.get("version")!=(3 if contacts else (2 if extended else 1)) or not d.get("turns") is Array or d.turns.size()!=actors.size():return false
+	if d.has("rest"):
+		if not d.rest is Dictionary or not d.rest or d.rest.size()>actors.size():return false
+		for who in d.rest:
+			var pair=d.rest[who]
+			var index=actors.find(who)
+			if index<0 or d.turns[index]!=IDLE or not pair is Array or pair.size()!=2 or not pair[0] in actions or not Sheets.number(pair[1],0,int(data.tick)):return false
+			if index:
+				if roles[who][7]!=pair[0] or not roles[who][3]:return false
+			elif not ((policy and policy[3]==pair[0]) or roles.values().any(func(row):return row[3] and row[6]==pair[0])):return false
+			if not resting(pair,int(data.tick)):return false
+	if d.size()-int(d.has("rest"))!=(10 if contacts else (8 if extended else 4)) or not Sheets.number(d.get("aim"),-18000,18000) or d.get("version")!=(3 if contacts else (2 if extended else 1)) or not d.get("turns") is Array or d.turns.size()!=actors.size():return false
 	if extended:
 		if not d.get("pending") is Dictionary or d.pending.size()>actors.size():return false
 		for uid in d.pending:
@@ -162,6 +172,29 @@ func valid(data):
 		if i and t[3] and id==target and d.turns[0][0]>=0:return false
 	return true
 
+# Validate the original paid interval with native timing, independent of current focus.
+func resting(pair,now):
+	return now-pair[1]>=actions[pair[0]][5] and not core.fight(actions[pair[0]].slice(5,8)+[1],[pair[1],0,0,0],now,[3,0,0,0,0,0]).is_empty()
+
+func release(d,id):
+	if d.has("rest"):
+		d.rest.erase(id)
+		if not d.rest:d.erase("rest")
+
+func detach(sim,id):
+	var d=sim.state.duel
+	var i=actors.find(id)
+	var start=d.turns[i][0]
+	if sim.state.rpg.actors[id].current[health]==0:
+		release(d,id)
+	# Losing a target during wind-up interrupts the strike. Impact and later
+	# phases keep the entire paid interval, even during lethal reconciliation.
+	elif start>=0 and sim.state.tick-start>=rule(i)[5]:
+		var pair=[rule(i)[1],start]
+		if resting(pair,sim.state.tick):
+			if not d.has("rest"):d.rest={}
+			d.rest[id]=pair
+
 func reconcile(sim,fell=[]):
 	var s=sim.state
 	var d=s.duel
@@ -173,11 +206,13 @@ func reconcile(sim,fell=[]):
 			contacts.reconcile(sim,self,id)
 			continue
 		if not i or id==foe:
+			detach(sim,"player")
 			d.turns[0]=[-1,0,0,int(s.rpg.actors.player.current[health]==0)]
 			if extended:d.pending.erase("player")
 		for j in range(1,actors.size()):
 			var resident=actors[j]
 			if (i and i!=j) or not roles[resident][3]:continue
+			detach(sim,resident)
 			d.turns[j]=[-1,0,0,int(s.rpg.actors[resident].current[health]==0)]
 			if extended:
 				d.last[resident]=[]
@@ -198,7 +233,7 @@ func ended(sim):
 func holds(sim,id):
 	if not id in roles or not roles[id][3]:return false
 	var t=sim.state.duel.turns[actors.find(id)]
-	return t[3] or ((contacts!=null or not down(sim,"player")) and (t[1]>sim.state.tick or t[0]>=0))
+	return id in sim.state.duel.get("rest",{}) or t[3] or ((contacts!=null or not down(sim,"player")) and (t[1]>sim.state.tick or t[0]>=0))
 
 func reject(reason):
 	feedback=reason
@@ -227,6 +262,7 @@ func action(sim,i,command=0):
 	var fx=inv.effects
 	var d=s.duel
 	var me=actors[i]
+	if me in d.get("rest",{}):return reject("Wait for recovery") if command else false
 	if contacts and not i and not command and d.turns[0][0]<0:return false
 	var other=contacts.choose(sim,self,i) if contacts else ("player" if i else target)
 	if not other:return false
@@ -300,6 +336,10 @@ func action(sim,i,command=0):
 	return event==1 or command==2
 
 func tick(sim,boundary):
+	var d=sim.state.duel
+	if d.has("rest"):
+		for id in d.rest.keys():
+			if not resting(d.rest[id],sim.state.tick):release(d,id)
 	if contacts:contacts.expire(sim.state)
 	elif ended(sim):return
 	action(sim,0)
@@ -326,6 +366,7 @@ func pursue(sim,resident):
 func phase(sim,i):
 	var t=sim.state.duel.turns[i]
 	if t[3]:return "Down"
+	if actors[i] in sim.state.duel.get("rest",{}):return "Recovery"
 	if t[0]<0:return "Pursuing" if holds(sim,actors[i]) else "Ready"
 	var age=sim.state.tick-t[0]
 	var a=rule(i)

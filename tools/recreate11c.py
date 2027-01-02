@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory() as scratch:
     receipts=Path(scratch)/"proof"
     receipts.mkdir()
     location="locations/nightbook.json"
-    shutil.copytree(root/"game",game,ignore=shutil.ignore_patterns(".godot","*.pdb","nightbook.json"))
+    shutil.copytree(root/"game",game,ignore=shutil.ignore_patterns(".godot","*.pdb","nightbook.json","lifepod.json"))
     check(not (game/location).exists(),"not a clean project")
     logs=[]
     for args in [["--headless","--import"],["--editor","--resolution","1480x900","--quit-after","4400","--","quest-studio"]]:
@@ -18,6 +18,7 @@ with tempfile.TemporaryDirectory() as scratch:
         check(result.returncode==0 and "SCRIPT ERROR" not in text,"clean editor")
         logs.append(text)
     check("PUBLISH false true" in text and "PUBLISH true true" in text and "QUEST KIT ok=true" in text and "ERROR:" not in text,"publication")
+    check((game/"locations/lifepod.json").read_bytes()==(root/"game/locations/lifepod.json").read_bytes(),"terminal publication")
     check((game/location).read_bytes()==(root/"game"/location).read_bytes(),"published bytes")
     check((receipts/"first-publication.json").read_bytes()==(out/"first-publication.json").read_bytes(),"first publication drift")
     (out/"creation11c.txt").write_text(text+"\nIDENTICAL KIT PUBLICATION\n",encoding="utf8")

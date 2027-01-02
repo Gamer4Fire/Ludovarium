@@ -8,6 +8,7 @@ var melee
 var exposure
 var inventory=Sheets.new()
 var nav
+var readings={}
 var publication=""
 var placement
 var society

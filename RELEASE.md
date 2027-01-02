@@ -6,9 +6,9 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 | --- | --- |
 | Play.cmd | Direct launcher for the current review world |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-11D.zip | Current private distribution archive |
+| Releases/Ludovarium-11E.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m11d | Review evidence, including inventory, measurements and receipt hashes |
+| results/m11e | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -21,7 +21,11 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
 
-## Milestone 11D procedure
+## Milestone 11E procedure
+
+Set LUDO_M11E=1 alongside the 11D environment flags. Point LUDO_RECEIPTS at the absolute results/m11e directory. Use check11d.cmd (now includes deliberate reading), compile.cmd and the sequence in [REVIEW11E.md](REVIEW11E.md). Only tools/release11e.py rotate may promote this candidate, once, from the pinned 11D installation. It validates required receipts, the previous install and both archives. Use measure only for subsequent size reports.
+
+## Historical Milestone 11D procedure
 
 In the 11C private environment also set LUDO_M11D=1 and LUDO_RECEIPTS to results/m11d. Use tools/check11d.cmd and compile.cmd. Run tools/accept08d.py and tools/import08e.py followed by tools/accept11d.py profiles migration local studio baseline. The baseline phase copies the original 11C first-publication capture as the reference for the existing recreation check. Run tools/recreate11c.py, 11C aim studio, 11B studio banks migration groups, and the inherited Kit, adversarial and migration suites. Package using accept09a.py package. Run accept11d.py exported audit and the earlier exported audits through 09A, then pacing11d.py. See REVIEW11D.md. The single-use release11d.py rotate expects a verified installed 11C, matching candidate and complete receipts. Never run it on installed 11D.
 

@@ -1,0 +1,23 @@
+LUDOVARIUM 11E    |    Private Windows review
+
+Extract the entire ZIP. Double-click Ludovarium.exe or Play.cmd for
+The Last Two Beds. X reads a nearby object and pauses time.
+X or Esc closes the page. Use Up and Down to scroll.
+Use a free slot for this revised quest. Old night book saves require 11D.
+
+From a terminal in the same folder, run one of these commands.
+
+Play.cmd lifepod  Signal in the Coolant
+Play.cmd copse    An Orchard Dispute
+Play.cmd yard     The Freight Line
+
+Watch the residents first. They can fight without you. You can also
+intervene or withdraw. Neutral bystanders cannot be attacked.
+
+WASD moves, Shift runs, mouse turns and V changes view.
+N selects a resident. B switches actions. Face the selected resident
+and press F to strike. C cancels before impact. The cost stays paid.
+Q opens conversation, 1-5 answers, J opens the journal, E interacts.
+I opens the character sheet. Tab shows residents and F8 exports traces.
+Outside dialogue, 1-3 selects a save slot, F5 saves and F9 restores.
+Use a new slot. Relaunch for a fresh start.
