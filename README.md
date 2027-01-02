@@ -1,3 +1,7 @@
+## 12C private checkpoint
+
+Open Kit.cmd and choose Try a cottage or New Mod. See [construction instructions](AUTHORING.md#build-a-house) and [review notes](REVIEW12C.md). The game launcher is Play.cmd. The current private archive is Releases/Ludovarium-12C.zip. Earlier milestone instructions below describe their respective builds.
+
 # Ludovarium / Milestone 12B
 
 [Kit.cmd](Kit.cmd) opens game selection, the Workshop and Mod Manager. [Play.cmd](Play.cmd) opens the selected game and enabled content. The private release is in Current and Releases/Ludovarium-12B.zip. [Using content packs](AUTHORING.md) and [Independent review](REVIEW12B.md).

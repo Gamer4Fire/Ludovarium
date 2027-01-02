@@ -74,10 +74,20 @@ func base_options():
 		if r.id in original.sim.ids or r.asset in ["Ledger","Terminal"]:result[r.id]=r.label
 	return result
 
-func check(data):
-	return compose([data],false)
+func header(data):
+	if not data is Dictionary or not data.get("uid") is String or not data.get("base") is String:return fail("Invalid package.")
+	var fields=["schema","base","requires","uid","title","profiles","rows","allocation"]
+	if data.get("schema")==2:
+		fields.append_array(["dependencies","edits"])
+		if data.has("house"):fields.append("house")
+	if not S.shape(data,fields) or not L.Sim.discrete(data):return fail("Invalid mod format. Choose a Kit package.")
+	if data.schema not in [1,2] or data.uid.length()!=32 or not data.uid.is_valid_hex_number() or data.uid.to_lower()!=data.uid:return fail("Unsupported version or identity.")
+	return true
 
-func compose(list,strict=true):
+func check(data):
+	return preview(data)
+
+func compose(list):
 	error=""
 	bundle=null
 	compiled=null
@@ -88,7 +98,7 @@ func compose(list,strict=true):
 	if not list is Array or not list or list.size()>8:return fail("Choose one to eight mods.")
 	var pool={}
 	for data in list:
-		if not data is Dictionary or not data.get("uid") is String or not data.get("base") is String:return fail("Invalid package.")
+		if not header(data):return false
 		if data.uid in pool:return fail("Two versions of one mod cannot be active together.")
 		if pool and pool.values()[0].base!=data.base:return fail("Mods must use the same game.")
 		pool[data.uid]=data
@@ -102,20 +112,31 @@ func compose(list,strict=true):
 		for dep in needs:
 			if not dep is String or dep.length()!=32 or not dep.is_valid_hex_number() or dep in seen:return fail("Invalid or repeated dependency.")
 			seen[dep]=true
-			if strict and dep not in pool:return fail(str(data.get("title"))+" needs an enabled dependency: "+dep.left(8))
+			if dep not in pool:return fail(str(data.get("title"))+" needs an enabled dependency: "+dep.left(8))
 	while order.size()<ids.size():
 		var next=""
 		for uid in ids:
 			if uid in order:continue
-			if pool[uid].get("dependencies",[]).all(func(d):return d in order or d not in pool):
+			if pool[uid].get("dependencies",[]).all(func(d):return d in order):
 				next=uid
 				break
 		if not next:return fail("Circular dependency: "+", ".join(ids.filter(func(k):return k not in order).map(func(k):return str(pool[k].get("title")))))
 		order.append(next)
 	if not choose(pool[ids[0]].base):return false
 	var candidate=source.duplicate(true)
+	var groups={}
 	for uid in order:
+		var start_index=candidate.design.rows.size()
 		if not expand(pool[uid],candidate):return false
+		groups[uid]=candidate.design.rows.slice(start_index)
+	# Prerequisites control validation, never the simulation index order.
+	candidate.design.rows.resize(source.design.rows.size())
+	for uid in ids:candidate.design.rows.append_array(groups[uid])
+	if candidate.design.has("houses"):
+		var sorted={}
+		for key in ids:
+			if key in candidate.design.houses:sorted[key]=candidate.design.houses[key]
+		candidate.design.houses=sorted
 	var taken={}
 	for row in candidate.design.rows:
 		if row.asset in original.templates or row.asset in TYPES or row.asset=="Spawn":
@@ -136,11 +157,7 @@ func claim(key,value,title):
 	return true
 
 func expand(data,candidate):
-	var fields=["schema","base","requires","uid","title","profiles","rows","allocation"]
-	if data.get("schema")==2:fields.append_array(["dependencies","edits"])
-	if not S.shape(data,fields) or not L.Sim.discrete(data):return fail("Invalid mod format. Choose a Kit package.")
 	var pack=L.Sim.integers(data.duplicate(true))
-	if not pack.schema is int or pack.schema not in [1,2] or pack.uid.length()!=32 or not pack.uid.is_valid_hex_number() or pack.uid.to_lower()!=pack.uid:return fail("Unsupported version or identity.")
 	if not choose(pack.base):return false
 	if pack.requires!=pin:return fail("This mod needs a different base revision. The active game is unchanged.")
 	if not pack.title is String or not pack.title.strip_edges() or pack.title.length()>48:return fail("Name your mod using 1–48 characters.")
@@ -182,6 +199,9 @@ func expand(data,candidate):
 	else:
 		if not design.allocation.has("scopes"):design.allocation.scopes={}
 		design.allocation.scopes[pack.uid]=a
+	if pack.has("house"):
+		if not design.has("houses"):design.houses={}
+		design.houses[pack.uid]=pack.house
 	var issued=prior.issued.duplicate()
 	for row in pack.rows:
 		if not S.shape(row,["id","profile","changes","at","event","link"]) or not row.id is String or prior.ordinal(row.id)<=prior.high or not row.profile is String or not row.profile in presets or not row.changes is Dictionary:return fail("Choose a valid profile and a fresh placement.")
@@ -303,9 +323,11 @@ func valid_game(g,id):
 func summary(g):
 	if not g.enabled:return {}
 	if g.enabled.size()==1:return g.installed[g.enabled[0]]
-	var first=g.installed[g.enabled[0]]
+	var canonical=g.enabled.duplicate()
+	canonical.sort()
+	var first=g.installed[canonical[0]]
 	var names=g.enabled.map(func(id):return g.installed[id].title)
-	return {"uid":JSON.stringify(g.enabled).sha256_text().left(32),"base":first.base,"title":" + ".join(names)}
+	return {"uid":JSON.stringify(canonical).sha256_text().left(32),"base":first.base,"title":" + ".join(names)}
 
 func resolve_game(profile):
 	var g=profile.games.get(profile.base,empty_game())
@@ -367,7 +389,7 @@ func enable(path):
 	return activate(data.base,ids,data)
 
 func preview(data):
-	if not check(data):return false
+	if not header(data):return false
 	var current=active()
 	if not current:return false
 	var g=current.games.get(data.base,empty_game())
@@ -376,7 +398,10 @@ func preview(data):
 	var ids=[data.uid]
 	for i in 8:
 		for uid in ids.duplicate():
-			for dep in pool[uid].get("dependencies",[]):
+			var needs=pool[uid].get("dependencies",[])
+			if not needs is Array or needs.size()>7:return fail("Invalid requirements.")
+			for dep in needs:
+				if not dep is String:return fail("Invalid dependency.")
 				if dep not in pool:return fail("Missing dependency "+dep.left(8))
 				if dep not in ids:ids.append(dep)
 	return compose(ids.map(func(uid):return pool[uid]))

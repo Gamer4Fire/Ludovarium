@@ -1,3 +1,4 @@
+#include "construction.hpp"
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/godot.hpp>
 #include <godot_cpp/core/class_db.hpp>
@@ -8,6 +9,7 @@ class WorldLedger : public RefCounted {
     Dictionary flags;
 protected:
     static void _bind_methods() {
+        ClassDB::bind_method(D_METHOD("construction_plan","design"), &WorldLedger::construction_plan);
         ClassDB::bind_method(D_METHOD("resident","center","count"), &WorldLedger::resident);
         ClassDB::bind_method(D_METHOD("opened","id"), &WorldLedger::opened);
         ClassDB::bind_method(D_METHOD("toggle","id"), &WorldLedger::toggle);
@@ -15,6 +17,18 @@ protected:
         ClassDB::bind_method(D_METHOD("restore","data"), &WorldLedger::restore);
     }
 public:
+    Array construction_plan(const PackedInt32Array &v) const {
+        Array result;
+        if(v.size()!=7) return result;
+        const auto plan=construction::build({v[0],v[1],v[2],v[3],v[4],v[5],v[6]});
+        if(plan.parts.empty()) return result;
+        Array quantities;
+        for(auto volume:plan.cubic_cm) quantities.push_back(volume);
+        result.push_back(quantities);
+        for(const auto &b:plan.parts)
+            result.push_back(Array::make(b.id,b.x,b.z,b.width,b.depth,b.height,b.bottom,static_cast<int32_t>(b.finish)));
+        return result;
+    }
     PackedInt32Array resident(int center,int count) const {
         PackedInt32Array cells;
         if(center==-1) cells.push_back(-1);

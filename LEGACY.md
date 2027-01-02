@@ -12,3 +12,5 @@ This register is separate from the unranked playtest observations.
 * 12A update to the open Ashen Vault issue. The same small position divergence appeared on the first exported 60 FPS run while 30 and 120 matched the draft. See results/m12a/first-spatial. The exact gate remains unchanged. Two independent earlier 120 FPS passes do not establish a cause or fix.
 
 12B Ashen Vault remains open. Same input and resident cells, different contact ordering at the stair seam on physics step 61. See REVIEW12B.md and results/m12b/precision. Preserve exact comparison.
+
+12C stair follow-up. Single ground collider removes the observed variation in 12 controlled trials. Ordinary streamed collision remains unchanged. Keep exact checks and traces, see REVIEW12C.md.

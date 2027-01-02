@@ -5,6 +5,7 @@ var view=SubViewport.new()
 var camera=Camera3D.new()
 var center=Vector3.ZERO
 var world=Node3D.new()
+var trace
 var pointer
 var editable=[]
 var models
@@ -91,6 +92,16 @@ func add_model(parent,asset,at):
 func paint(pack,presets,selected,loc):
 	editable.clear()
 	for child in models.get_children():child.free()
+	for uid in loc.buildings:
+		var house=loc.buildings[uid]
+		for id in house.pieces:
+			var piece=house.pieces[id]
+			var shape=piece[0]
+			if id==1 and selected=="House":continue
+			var pos=shape.get_center()
+			if id==0:pos.y=.01
+			Reader.block(models,pos,shape.size,piece[1])
+		mark(models,Vector3(house.entry.x,0,house.entry.y),"Entry","fff1ab")
 	for r in loc.sim.readings.values():
 		if r.id==selected:mark(models,Mods.S.origin(r),r.label,"ffb244")
 	for id in loc.sim.ids:
@@ -129,3 +140,20 @@ func _gui_input(event):
 					picked.emit(at)
 					return
 			picked.emit(pointer.position)
+
+func outline(a,b):
+	if a==null:
+		if trace:trace.hide()
+		return
+	if not trace:
+		trace=Node3D.new()
+		world.add_child(trace)
+		for i in 4:Reader.block(trace,Vector3.ZERO,Vector3.ONE,"ffca60")
+	trace.show()
+	var span=(b-a).abs()
+	trace.position=(a+b)*.5+Vector3.UP*.06
+	for i in 4:
+		var line=trace.get_child(i)
+		var side=-.5 if i%2 else .5
+		line.position=Vector3(0,0,side*span.z) if i<2 else Vector3(side*span.x,0,0)
+		line.scale=Vector3(maxf(.06,span.x),.05,.06) if i<2 else Vector3(.06,.05,maxf(.06,span.z))

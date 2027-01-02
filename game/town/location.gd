@@ -31,6 +31,7 @@ var door=""
 var pack
 var base
 var spawn
+var buildings={}
 var boxes={}
 var levels={}
 var slopes=[]
@@ -79,6 +80,7 @@ func compile_document(doc,story,legacy_labels=null):
 		for key in doc.original_labels:
 			var label=doc.original_labels[key]
 			if not Sim.Sheets.key(key) or not label is String or not label.strip_edges() or label.length()>48: return "Invalid historical label"
+	if doc is Dictionary and doc.has("houses"):fields.append("houses")
 	if doc is Dictionary and doc.has("melee"): fields.append("melee")
 	if doc is Dictionary and doc.has("volumes"): fields.append("volumes")
 	if doc is Dictionary and doc.has("effects"): fields.append("effects")
@@ -195,10 +197,23 @@ func compile_document(doc,story,legacy_labels=null):
 			nav.geometry.append([x,z,size.x,size.z,size.y,y,a[3]])
 	for id in templates:
 		if not id in ids: return "Place the existing resident or service "+id
+	if doc.has("houses"):
+		if not doc.houses is Dictionary or doc.houses.size()>8:return "Use up to eight houses."
+		for uid in doc.houses:
+			if not uid is String or uid.length()!=32 or not uid.is_valid_hex_number() or not doc.get("allocation",{}).get("scopes",{}).has(uid):return "Invalid building owner"
+			var plan=preload("res://town/construction.gd").new()
+			var issue=plan.bake(doc.houses[uid],nav,boxes)
+			if issue:return issue
+			for other in buildings.values():
+				if other.bounds.intersects(plan.bounds):return "Separate the buildings."
+			buildings[uid]=plan
 	if spawn==null: return "Place a Spawn marker"
 	resolved=World.new()
 	problem=resolved.open(story.world,{pack.id:pack})
 	if problem: return problem
+	for house in buildings.values():
+		house.decorate(nav)
+		house.decorate(resolved.find_pack(pack.id).rules.navigation)
 	sim=Sim.new()
 	sim.publication=doc.id
 	problem=sim.setup(pack)
@@ -257,6 +272,10 @@ func compile_document(doc,story,legacy_labels=null):
 			if spawn in sim.nav.doors[id]: return "Spawn inside locked door "+id
 			sim.state.gates[id]=false
 	sim.nav.sync(sim.state.gates)
+	for plan in buildings.values():
+		var inside=plan.entry+Vector2i.UP
+		var outside=plan.entry+Vector2i.DOWN
+		if not sim.nav.edge(outside,plan.entry,sim.state.gates) or not sim.nav.edge(plan.entry,inside,sim.state.gates) or not sim.nav.route([spawn.x*100,spawn.y*100],[inside.x*100,inside.y*100]):return "Clear a path to the south entrance."
 	check_paths(story)
 	var names=resolved.config.get("names",{}).duplicate()
 	for row in doc.rows:
@@ -314,6 +333,7 @@ func compile_document(doc,story,legacy_labels=null):
 	resolved.config.save+="_"+doc.id
 	var content=doc.duplicate(true)
 	content.erase("allocation")
+	for house in content.get("houses",{}).values():house.erase("colors")
 	content.erase("original_labels")
 	if sim.society:
 		for r in content.society.rows:

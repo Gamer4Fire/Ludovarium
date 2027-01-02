@@ -7,6 +7,7 @@ var allocator
 var undo=[]
 var redo=[]
 var selected=""
+var corner=null
 var brush=""
 var moving=false
 var duplicate_id=""
@@ -106,6 +107,9 @@ func _ready():
 	if "kit-smoke" in args:
 		proof=load("res://town/workshop_proof.gd").new()
 		proof.installed.call_deferred(self)
+	if "house-replay" in args and service.folder!="user://Workshop":
+		proof=load("res://town/house_proof.gd").new()
+		proof.run.call_deferred(self)
 	if "kit-replay" in args and service.folder!="user://Workshop":
 		proof=load("res://town/workshop_proof.gd").new()
 		proof.run.call_deferred(self)
@@ -140,6 +144,8 @@ func home():
 	note(right,"Choose a game on the left. Each game remembers its enabled mods. Manage mods to combine packages or return to the original.",30,235,490,75)
 	button(right,"Show packages",30,321,173,func():OS.shell_open(ProjectSettings.globalize_path(service.folder)))
 	var installed=OS.get_executable_path().get_base_dir()
+	if FileAccess.file_exists(installed+"/Cottage.ludomod"):
+		button(self,"Try a cottage",982,98,223,open_package.bind(installed+"/Cottage.ludomod"))
 	var examples=["NightShelf.ludomod","ReliefCrew.ludomod"]
 	if FileAccess.file_exists(installed+"/MarketDay.ludomod"):
 		button(self,"Try Market Day",982,154,223,open_package.bind(installed+"/MarketDay.ludomod"))
@@ -182,6 +188,7 @@ func edit(data):
 	allocator=service.allocators[pack.uid]
 	selected=""
 	brush=""
+	corner=null
 	moving=false
 	undo=[]
 	redo=[]
@@ -208,11 +215,28 @@ func edit(data):
 		icon.setup(service.original,asset)
 		cards[title]=b
 	search.text_changed.connect(filter)
-	note(left,"Click a card and a square. Grey markers are residents. Drag with right button to pan.",14,433,190,96)
+	note(left,"Pick a card, then a square. Right drag to pan.",14,477,190,54)
+	if pack.schema==2:cards.House=button(left,"House",12,430,196,house_tool)
 	if pack.schema==2:button(left,"Edit existing",12,532,196,base_inspector)
 	map=put(self,Map.new(),247,64,696,534)
 	map.setup(service.original)
+	if pack.has("house"):
+		var home_plan=service.compiled.buildings[pack.uid]
+		map.center=home_plan.bounds.get_center()
+		map.center.y=0
+		map.refresh()
+		selected="House"
 	map.picked.connect(pick)
+	var say_size=label(self,"",255,574,300,14,GOLD)
+	say_size.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	map.hovered.connect(func(point):
+		if brush=="House" and corner!=null:
+			var span=(point-corner).abs()
+			map.outline(corner,point)
+			say_size.text="%d x %d m   /   5-12 m sides"%[span.x,span.z]
+		else:
+			map.outline(null,null)
+			say_size.text="")
 	var pos=label(self,"1 square = 1 m",253,612,250,14)
 	map.hovered.connect(func(p):pos.text="Ground   •   %.0f m east   %.0f m south"%[p.x,p.z])
 	button(self,"Undo",576,609,106,history.bind(false))
@@ -220,13 +244,14 @@ func edit(data):
 	button(self,"Validate",807,609,136,validate_mod)
 	inspector=surface(self,955,64,308,586,"1a303d")
 	refresh()
-	say("Click Resident or Book, then an empty square near Start. Playtest opens a separate window.")
+	if selected=="House":say("House selected. Roof hidden for editing. Choose Show roof for the exterior.")
+	else:say("Click Resident or Book, then an empty square near Start. Playtest opens a separate window.")
 
 func filter(term):
 	var i=0
 	for title in cards:
 		var b=cards[title]
-		b.visible=term.is_empty() or term.to_lower() in (title+" "+{"Resident":"npc person","Book":"ledger lore","Terminal":"computer"}[title]).to_lower()
+		b.visible=term.is_empty() or term.to_lower() in (title+" "+{"Resident":"npc person","Book":"ledger lore","Terminal":"computer","House":"home building construction"}[title]).to_lower()
 		if b.visible:
 			b.position.y=102+108*i
 			i+=1
@@ -234,6 +259,7 @@ func filter(term):
 func select_asset(asset):
 	duplicate_id=""
 	if not ready_for_action():return
+	corner=null
 	brush=asset
 	moving=false
 	say("Click a clear square near Start to place "+("a resident" if asset==Mods.ACTOR else "a "+asset.to_lower())+".")
@@ -245,6 +271,18 @@ func find_row(data,id) -> Variant:
 
 func pick(point):
 	if not ready_for_action():return
+	if brush=="House":
+		if corner==null:
+			corner=point
+			say("Click the opposite corner. Both sides must be 5-12 m. Entrance faces south.")
+			return
+		var draft=pack.duplicate(true)
+		draft.house=Construction.rectangle(corner,point)
+		if commit(draft,"House"):
+			brush=""
+			corner=null
+			map.outline(null,null)
+		return
 	var at=[roundi(point.x*100),0,roundi(point.z*100)]
 	if not moving:
 		for row in pack.rows:
@@ -253,6 +291,10 @@ func pick(point):
 				brush=""
 				refresh()
 				return
+	if not brush and not moving and not duplicate_id and pack.has("house"):
+		if service.check(pack) and service.compiled.buildings[pack.uid].bounds.has_point(point):
+			house_tool()
+			return
 	var next=pack.duplicate(true)
 	if duplicate_id:
 		var row=find_row(pack,duplicate_id).duplicate(true)
@@ -323,7 +365,8 @@ func refresh():
 		label(inspector,"YOUR ADDITIONS",16,15,273,15,GOLD)
 		note(inspector,"Every object starts ready to use. Choose a profile after placement to change its defaults.\n\nPlaytest opens a temporary game. Press F6 to come back.\n\nPackage saves a local copy. Install & enable makes this mod active.",16,58,274,275)
 		return
-	if selected in service.base_options():base_inspector()
+	if selected=="House":inspect_house()
+	elif selected in service.base_options():base_inspector()
 	else:inspect_row()
 
 var name_edit
@@ -527,10 +570,10 @@ func launch(draft):
 	if DisplayServer.get_name()=="headless":params.append_array(["--headless","--fixed-fps","60"])
 	for arg in args:
 		if arg.begins_with("kit-proof=") and service.folder!="user://Workshop":
-			params.append_array(["--log-file",ProjectSettings.globalize_path(service.folder+"/run.log"),"--quit-after","145"])
+			params.append_array(["--log-file",ProjectSettings.globalize_path(service.folder+"/run.log"),"--quit-after","1500" if "house-replay" in args else "145"])
 	params.append_array(["--","mod-draft" if draft else "mod-play"])
 	for arg in args:
-		if arg.begins_with("kit-proof="):params.append_array([arg,"kit-interaction-test"])
+		if arg.begins_with("kit-proof="):params.append_array([arg,"house-walk" if "house-replay" in args else "kit-interaction-test"])
 	preview_pid=OS.create_process(OS.get_executable_path(),params)
 	say("Draft running • F6 returns here. Saving is disabled." if draft else "Game launched.")
 	if preview_pid<0:say("The game could not start.",true)
@@ -579,6 +622,7 @@ func inspect_package(data):
 	var dialog=AcceptDialog.new()
 	dialog.title=data.title
 	var lines=["Version "+str(data.schema)+" format   •   "+str(data.rows.size())+" additions","Identity   "+data.uid]
+	if data.has("house"):lines.append("House   %d x %d m   /   "%[data.house.width,data.house.depth]+Construction.CHOICES.wall[data.house.wall])
 	for r in data.rows:lines.append(service.profiles(data)[r.profile].asset+"   "+Mods.resolve(r,service.profiles(data)).label)
 	for e in data.get("edits",[]):lines.append(e.id+"   "+e.field+" → "+str(e.value))
 	dialog.dialog_text="\n".join(lines.slice(0,17))
@@ -694,3 +738,91 @@ func patch_field(field,value):
 	next.edits=next.edits.filter(func(e):return e.id!=selected or e.field!=field)
 	if value!=null:next.edits.append({"id":selected,"field":field,"value":value})
 	return commit(next,selected)
+
+const Construction=preload("res://town/construction.gd")
+func house_tool():
+	if not ready_for_action():return
+	moving=false
+	duplicate_id=""
+	corner=null
+	if pack.has("house"):
+		brush=""
+		selected="House"
+		refresh()
+		say("Roof hidden to show the interior. Choose Show roof to inspect it.")
+	else:
+		brush="House"
+		say("Click the first corner on flat ground. Draw one house per mod.")
+
+func house_field(key,value):
+	var draft=pack.duplicate(true)
+	draft.house[key]=value
+	if not commit(draft,"House"):
+		var reason=service.error
+		refresh()
+		say(reason,true)
+
+func house_menu(key,caption,y,choices,offset=0):
+	label(inspector,caption,12,y+6,102,14)
+	var menu=put(inspector,OptionButton.new(),110,y,184,36)
+	options[key]=menu
+	for choice in choices:menu.add_item(choice)
+	if key=="window":
+		menu.select(0 if not pack.house.window else pack.house.window-1)
+		menu.item_selected.connect(func(i):house_field("window",0 if i==0 else i+1))
+		return
+	menu.select(pack.house[key]-offset)
+	menu.item_selected.connect(func(i):house_field(key,i+offset))
+
+func inspect_house():
+	var h=pack.house
+	label(inspector,"HOUSE   /   %d x %d m"%[h.width,h.depth],12,10,180,16,GOLD)
+	button(inspector,"Show roof",190,4,108,func():selected="";refresh())
+	var y=48
+	for k in Construction.CHOICES:
+		house_menu(k,"Foundation" if k=="base" else k.capitalize(),y,Construction.CHOICES[k])
+		y+=41
+	var spans=range(5,13).map(func(i):return str(i)+" m")
+	house_menu("width","East wall",y,spans,5)
+	house_menu("depth","South wall",y+41,spans,5)
+	var positions=range(2,h.width-1).map(func(i):return str(i)+" m from west")
+	house_menu("door","Door (S)",y+82,positions,2)
+	house_menu("window","Window (N)",y+123,["None"]+positions,0)
+	label(inspector,"Material colours / this house only",12,341,290,14,MINT)
+	for i in Construction.MATERIALS.size():
+		var picker=put(inspector,ColorPickerButton.new(),12+i*48,371,44,31)
+		picker.tooltip_text=Construction.MATERIALS[i]
+		picker.color=Color(h.colors[i])
+		picker.edit_alpha=false
+		picker.popup_closed.connect(func():
+			var palette=h.colors.duplicate()
+			palette[i]=picker.color.to_html(false)
+			house_field("colors",palette))
+	button(inspector,"Density",12,407,107,edit_density)
+	label(inspector,"%.2f kg total"%(service.compiled.buildings[pack.uid].mass_mg*.000001),128,412,177,15,GOLD)
+	var rows=[]
+	var bill=service.compiled.buildings[pack.uid].cubic_cm
+	for material in bill:rows.append("%s   %.3f L"%[material,bill[material]*.001])
+	note(inspector,"\n".join(rows),12,450,285,130)
+
+var density_fields=[]
+func edit_density():
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Material estimates for this house"
+	var list=VBoxContainer.new()
+	dialog.add_child(list)
+	add_child(dialog)
+	density_fields=[]
+	for i in Construction.MATERIALS.size():
+		var field=SpinBox.new()
+		field.min_value=1
+		field.max_value=30000
+		field.step=1
+		field.value=pack.house.density[i]
+		field.prefix=Construction.MATERIALS[i]
+		field.suffix="kg / cubic metre"
+		list.add_child(field)
+		density_fields.append(field)
+	dialog.confirmed.connect(func():
+		house_field("density",density_fields.map(func(field):return int(field.value))))
+	dialog.popup_centered(Vector2i(430,340))

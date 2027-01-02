@@ -184,7 +184,7 @@ static func read_page(host):
 	print("LORE READ ",opened and before==host.story.snapshot() and not host.conversation.reading)
 
 func installed(host):
-	for key in ["Try the inn","Try sci-fi","Try Market Day"]:
+	for key in ["Try the inn","Try sci-fi","Try Market Day","Try a cottage"]:
 		if not key in host.ui:host.get_tree().quit(1);return
 		host.ui[key].pressed.emit()
 		await host.get_tree().process_frame
@@ -247,3 +247,18 @@ func composition():
 	kit.games.item_selected.emit(0)
 	check(service.active().games.nightbook.enabled.size()==2,"saved pair")
 	print("COMPOSITION ",service.active().games.nightbook.enabled," other=",other)
+	kit.edit_package(service.active().games.nightbook.installed[shelf])
+	await tree.process_frame
+	press("Requirements")
+	kit.require_boxes[uid].button_pressed=true
+	confirm()
+	click(25,20)
+	press("Move")
+	click(22,18)
+	check(kit.pack.rows[1].at==[2200,0,1800],"vacated square")
+	press("Package")
+	check(kit.package_path!="" and service.preview(kit.pack),"dependency context")
+	press("Install & enable")
+	confirm()
+	check(service.active().games.nightbook.installed[shelf].dependencies==[uid],"revised shelf installed")
+	print("DEPENDENT BOOK ",service.compiled.sim.position("harbor:bea"))

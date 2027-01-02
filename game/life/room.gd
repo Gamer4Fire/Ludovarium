@@ -28,7 +28,7 @@ func _ready():
 		data=JSON.parse_string(FileAccess.get_file_as_string(layout)).rules.navigation
 	else:
 		data=get_parent().living.pack.rules.navigation
-	add_box(Vector3(12,-.2,12),Vector3(24,.4,24),data.get("ground","94a568"))
+	add_box(Vector3(12,-.2,12),Vector3(24,.4,24),data.get("ground","94a568"),not get_parent().has_node("StudyFloor"))
 	for b in data.geometry:
 		if b.size()==8: continue # Rendered by the imported placement adapter.
 		if Vector2i(floori(b[0]/24),floori(b[1]/24))!=tile: continue
