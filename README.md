@@ -1,3 +1,9 @@
+# Ludovarium / Milestone 12B
+
+[Kit.cmd](Kit.cmd) opens game selection, the Workshop and Mod Manager. [Play.cmd](Play.cmd) opens the selected game and enabled content. The private release is in Current and Releases/Ludovarium-12B.zip. [Using content packs](AUTHORING.md) and [Independent review](REVIEW12B.md).
+
+## Previous release notes
+
 # Ludovarium / Milestone 12A
 
 Launch [Kit.cmd](Kit.cmd) for the first-time modder workspace or [Play.cmd](Play.cmd) for the active game. The complete private Windows installation is in Current. Extract the full Releases/Ludovarium-12A.zip to use it elsewhere. [First mod](AUTHORING.md) and [Review and evidence](REVIEW12A.md)

@@ -1,0 +1,17 @@
+LUDOVARIUM 12B    /    Private Windows review
+
+Extract everything together. Open Kit.cmd, choose a game and use
+Manage mods to inspect packages and apply your choices.
+The inn and Market Day examples can run together. Relief Crew
+belongs to Signal in the Coolant. Untick everything to play
+the selected game in its original form.
+
+New Mod opens the Workshop. Choose a picture and click a square,
+or Edit existing to rename or move a resident or readable.
+Playtest uses a disposable character. F6 closes the draft.
+Package saves a version. Keep older packages for older saves.
+
+Play.cmd or Ludovarium.exe launches the active selection.
+WASD moves, Shift runs, mouse turns and V changes view.
+X reads, Q talks, E interacts, J opens the journal, I opens inventory.
+Outside dialogue, 1-3 selects a save slot. F5 saves and F9 restores.

@@ -71,7 +71,7 @@ func library(world):
 	palette.Door=base.index.catalog()[door].size+["764421"]
 	return ""
 
-func compile_document(doc,story):
+func compile_document(doc,story,legacy_labels=null):
 	var fields=["schema","id","ground","rows"]
 	if doc is Dictionary and doc.has("original_labels"):
 		fields.append("original_labels")
@@ -341,6 +341,14 @@ func compile_document(doc,story):
 				previous.growth.rows[i][2]=original.get(rule[1],rule[2])
 				rule[2]=rule[1]
 		sim.inventory.old_location=JSON.stringify(previous,"",true).sha256_text()
+	if legacy_labels!=null:
+		# Reconstruct only cosmetic fields of the previous revision. Every
+		# non-label field comes from the candidate being verified.
+		var historical=content.duplicate(true)
+		for row in historical.rows:
+			if row.id in legacy_labels and row.has("label"):row.label=legacy_labels[row.id]
+		sim.inventory.prior_mod=JSON.stringify(historical,"",true).sha256_text()
+		for row in content.rows:row.erase("label")
 	resolved.signature["location"]=JSON.stringify(content,"",true).sha256_text()
 	return ""
 

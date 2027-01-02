@@ -11,6 +11,7 @@ var sweep=PhysicsShapeQueryParameters3D.new()
 var sensitivity=.0025
 var walk_speed
 var run_speed
+var study=null
 var synthetic=false
 var inverted=false
 
@@ -69,7 +70,9 @@ func move(body,model,anim,live,dir,delta):
 	var falling=body.velocity.y
 	body.velocity=dir*speed
 	if not body.is_on_floor(): body.velocity.y=maxf(-25,minf(falling,0)-18*delta) if layered else -.5
+	if study!=null:study.before(body,live,delta,dir)
 	body.move_and_slide()
+	if study!=null:study.after(body)
 	var v=body.get_position_delta()
 	v.y=0
 	var moving=v.length()>.0001

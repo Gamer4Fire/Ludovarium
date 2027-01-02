@@ -9,7 +9,7 @@ func _initialize():
 	var pack=mods.start("nightbook","First steps")
 	var x=22
 	for profile in ["Neighbour","Field journal"]:
-		var id=mods.original.allocation.prefix+str(pack.allocation.high+1)
+		var id=mods.original.pack.id+":m"+pack.uid+"_"+str(pack.allocation.high+1)
 		pack.allocation.high+=1
 		pack.rows.append({"profile":profile,"changes":{},"event":"","link":"","at":[x*100,0,2000],"id":id})
 		x+=2

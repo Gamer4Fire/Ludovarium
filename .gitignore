@@ -130,3 +130,7 @@ fixtures/Unity/ProjectSettings/*.asset
 /results/m12a/*.save*
 /results/m12a/*.test
 /results/m12a/*.test.restored
+/results/m12b/*.log
+/results/m12b/*.save*
+/results/m12b/*.test
+/results/m12b/*.test.restored

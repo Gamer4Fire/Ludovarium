@@ -9,6 +9,7 @@ var redo=[]
 var selected=""
 var brush=""
 var moving=false
+var duplicate_id=""
 var dirty=false
 var map
 var status
@@ -115,8 +116,8 @@ func home():
 	label(self,"Make a place your own",72,100,800,36)
 	label(self,"Choose a game, then add people and stories. The original stays untouched.",74,160,950,18)
 	var left=surface(self,72,222,535,392,"1b303b")
-	label(left,"01    START A MOD",30,25,440,15,GOLD)
-	label(left,"Base game",30,74,400)
+	label(left,"01    SELECT GAME",30,25,440,15,GOLD)
+	label(left,"Playing and editing",30,74,400)
 	games=choose(left,"Game",30,104,465,service.catalog.games.values().map(func(g):return g.name))
 	label(left,"Mod name",30,164,440)
 	title_input=put(left,LineEdit.new(),30,194,465,40)
@@ -127,14 +128,21 @@ func home():
 	var right=surface(self,640,222,568,392,"1b303b")
 	label(right,"02    PLAY OR EDIT",30,25,440,15,GOLD)
 	var active=service.active()
-	current_name=label(right,"Enabled   /   "+(active.pack.get("title","Original game") if active else "Check installation"),30,65,510,18)
+	if active:
+		games.select(service.catalog.games.keys().find(active.base))
+		games.item_selected.connect(switch_game)
+	current_name=label(right,active.pack.get("title","Unmodified") if active else "Check installation",30,65,510,18)
+	current_name.tooltip_text=current_name.text
 	button(right,"Launch game",30,110,244,func():launch(false),true)
 	button(right,"Disable mod",289,110,244,disable_mod)
-	button(right,"Open package…",30,173,503,browse)
-	note(right,"Open a .ludomod file to edit it or enable it. Only one mod runs at a time. Each mod has separate saves.",30,235,490,75)
+	button(right,"Open package…",30,173,244,browse)
+	button(right,"Manage mods",289,173,244,manager,true)
+	note(right,"Choose a game on the left. Each game remembers its enabled mods. Manage mods to combine packages or return to the original.",30,235,490,75)
 	button(right,"Show packages",30,321,173,func():OS.shell_open(ProjectSettings.globalize_path(service.folder)))
 	var installed=OS.get_executable_path().get_base_dir()
 	var examples=["NightShelf.ludomod","ReliefCrew.ludomod"]
+	if FileAccess.file_exists(installed+"/MarketDay.ludomod"):
+		button(self,"Try Market Day",982,154,223,open_package.bind(installed+"/MarketDay.ludomod"))
 	for i in examples.size():
 		var path=installed+"/"+examples[i]
 		if FileAccess.file_exists(path):
@@ -143,7 +151,7 @@ func home():
 
 func disable_mod():
 	if not service.enable(""):say(service.error,true);return
-	current_name.text="Enabled   /   Original game"
+	current_name.text="Unmodified"
 	say("Original game restored. Packages and saves are still available.")
 
 func browse():
@@ -171,14 +179,15 @@ func create_mod():
 func edit(data):
 	base()
 	pack=data
-	allocator=service.compiled.allocation
+	allocator=service.allocators[pack.uid]
 	selected=""
 	brush=""
 	moving=false
 	undo=[]
 	redo=[]
 	dirty=false
-	label(self,pack.title,367,16,350,17,GOLD)
+	label(self,pack.title,363,16,188,17,GOLD)
+	if pack.schema==2:button(self,"Requirements",562,8,150,requirements)
 	button(self,"Home",725,8,85,leave)
 	button(self,"Playtest",820,8,112,func():launch(true),true)
 	button(self,"Package",942,8,112,package)
@@ -199,7 +208,8 @@ func edit(data):
 		icon.setup(service.original,asset)
 		cards[title]=b
 	search.text_changed.connect(filter)
-	note(left,"Click a card, then the map. Click a placed name or its square to edit. Right-drag to pan. Scroll to zoom.",14,449,190,111)
+	note(left,"Click a card and a square. Grey markers are residents. Drag with right button to pan.",14,433,190,96)
+	if pack.schema==2:button(left,"Edit existing",12,532,196,base_inspector)
 	map=put(self,Map.new(),247,64,696,534)
 	map.setup(service.original)
 	map.picked.connect(pick)
@@ -222,6 +232,7 @@ func filter(term):
 			i+=1
 
 func select_asset(asset):
+	duplicate_id=""
 	if not ready_for_action():return
 	brush=asset
 	moving=false
@@ -243,6 +254,17 @@ func pick(point):
 				refresh()
 				return
 	var next=pack.duplicate(true)
+	if duplicate_id:
+		var row=find_row(pack,duplicate_id).duplicate(true)
+		row.id=allocator.mint(service.profiles(pack)[row.profile].asset)
+		row.event=""
+		row.at=at
+		next.rows.append(row)
+		if commit(next,row.id):duplicate_id=""
+		return
+	if moving and selected in service.base_options():
+		if patch_field("at",at):moving=false
+		return
 	if moving:
 		find_row(next,selected).at=at
 		if commit(next,selected):moving=false
@@ -291,7 +313,9 @@ func history(forward):
 	apply(pair[0],pair[1])
 
 func refresh():
-	map.paint(pack,service.profiles(pack),selected)
+	duplicate_id=""
+	if not service.compiled:service.check(pack)
+	map.paint(pack,service.profiles(pack),selected,service.compiled)
 	ui.Undo.disabled=not undo
 	ui.Redo.disabled=not redo
 	clear(inspector)
@@ -299,7 +323,8 @@ func refresh():
 		label(inspector,"YOUR ADDITIONS",16,15,273,15,GOLD)
 		note(inspector,"Every object starts ready to use. Choose a profile after placement to change its defaults.\n\nPlaytest opens a temporary game. Press F6 to come back.\n\nPackage saves a local copy. Install & enable makes this mod active.",16,58,274,275)
 		return
-	inspect_row()
+	if selected in service.base_options():base_inspector()
+	else:inspect_row()
 
 var name_edit
 var details
@@ -360,7 +385,12 @@ func inspect_row():
 		var next=pack.duplicate(true)
 		next.rows.erase(find_row(next,selected))
 		commit(next,""))
-	button(panel,"Advanced…",14,437,280,advanced)
+	button(panel,"Advanced…",14,437,133,advanced)
+	button(panel,"Duplicate",155,437,139,func():
+		if not ready_for_action():return
+		duplicate_id=selected
+		moving=false
+		say("Click a clear square. The copy gets a new identity and no quest credit."))
 	button(panel,"Restore profile defaults",14,484,280,func():
 		if not ready_for_action():return
 		var next=pack.duplicate(true)
@@ -463,7 +493,7 @@ func install():
 	if not active:say(service.error,true);return
 	var dialog=ConfirmationDialog.new()
 	dialog.title="Enable "+pack.title+"?"
-	dialog.dialog_text="Replaces "+active.pack.get("title","the original game")+" as the active selection.\nOriginal files and other saves stay separate."
+	dialog.dialog_text="Add or update this mod in "+service.catalog.games[pack.base].name+".\nConflicting changes will be rejected. Saves remain separate."
 	dialog.ok_button_text="Enable"
 	add_child(dialog)
 	dialog.confirmed.connect(func():
@@ -490,6 +520,7 @@ func _notification(what):
 func launch(draft):
 	if draft:
 		if not validate_mod():return
+		if not service.preview(pack):say(service.error,true);return
 		if not service.publish(service.folder+"/preview",pack):say(service.error,true);return
 	var params=[]
 	if OS.has_feature("editor"):params=["--path",ProjectSettings.globalize_path("res://"),"res://town.tscn"]
@@ -503,3 +534,163 @@ func launch(draft):
 	preview_pid=OS.create_process(OS.get_executable_path(),params)
 	say("Draft running • F6 returns here. Saving is disabled." if draft else "Game launched.")
 	if preview_pid<0:say("The game could not start.",true)
+
+var checks={}
+var require_boxes={}
+
+func switch_game(i):
+	var last=service.active()
+	if not last:return
+	var id=service.catalog.games.keys()[i]
+	if not service.activate(id,last.games.get(id,service.empty_game()).enabled):
+		games.select(service.catalog.games.keys().find(last.base))
+		say(service.error,true)
+		return
+	home()
+
+func manager():
+	var a=service.active()
+	if not a:say(service.error,true);return
+	base()
+	checks={}
+	var g=a.games.get(a.base,service.empty_game())
+	label(self,"Mod Manager   /   "+service.catalog.games[a.base].name,34,73,960,27)
+	button(self,"Back",1110,62,126,home)
+	label(self,"Tick the packages to use together, then apply. Untick all for the unmodified game.",36,127,1150)
+	if not g.installed:label(self,"No mods installed yet. Open a package to get started.",36,213,840,18,GOLD)
+	var y=170
+	for uid in g.installed:
+		var data=g.installed[uid]
+		var box=put(self,CheckBox.new(),35,y,460,42)
+		box.text=data.title
+		box.clip_text=true
+		box.button_pressed=uid in g.enabled
+		checks[uid]=box
+		var needs=data.get("dependencies",[]).map(func(dep):return g.installed.get(dep,{}).get("title","Missing"))
+		var info=label(self,"Requires "+", ".join(needs) if needs else "Independent",510,y+9,380,15,MINT)
+		info.tooltip_text=info.text
+		button(self,"Inspect",905,y,132,inspect_package.bind(data))
+		button(self,"Edit",1054,y,132,edit_package.bind(data))
+		y+=49
+	button(self,"Install package…",38,595,215,install_dialog)
+	button(self,"Apply selection",976,595,220,apply_selection,true)
+
+func inspect_package(data):
+	var dialog=AcceptDialog.new()
+	dialog.title=data.title
+	var lines=["Version "+str(data.schema)+" format   •   "+str(data.rows.size())+" additions","Identity   "+data.uid]
+	for r in data.rows:lines.append(service.profiles(data)[r.profile].asset+"   "+Mods.resolve(r,service.profiles(data)).label)
+	for e in data.get("edits",[]):lines.append(e.id+"   "+e.field+" → "+str(e.value))
+	dialog.dialog_text="\n".join(lines.slice(0,17))
+	add_child(dialog)
+	dialog.popup_centered()
+
+func edit_package(data):
+	if not service.check(data):say(service.error,true);return
+	edit(data.duplicate(true))
+
+func install_dialog():
+	var dialog=FileDialog.new()
+	dialog.file_mode=FileDialog.FILE_MODE_OPEN_FILE
+	dialog.access=FileDialog.ACCESS_FILESYSTEM
+	dialog.filters=PackedStringArray(["*.ludomod ; Ludovarium mods"])
+	add_child(dialog)
+	dialog.current_dir=ProjectSettings.globalize_path(service.folder)
+	dialog.file_selected.connect(install_only)
+	dialog.popup_centered(Vector2i(820,520))
+
+func install_only(path):
+	var a=service.active()
+	if not a:return
+	var data=service.load_file(path)
+	if not service.check(data):say(service.error,true);return
+	if data.base!=a.base:say("Choose "+service.catalog.games[data.base].name+" first.",true);return
+	var g=a.games.get(a.base,service.empty_game())
+	if data.uid in g.enabled:say("Disable the installed version before replacing it here.",true);return
+	if not service.activate(a.base,g.enabled,data):say(service.error,true);return
+	manager()
+	say("Installed. Tick the mod and apply when ready.")
+
+func apply_selection():
+	var a=service.active()
+	if not a:return
+	var chosen=checks.keys().filter(func(uid):return checks[uid].button_pressed)
+	if not service.activate(a.base,chosen):say(service.error,true);return
+	home()
+	say("Active selection saved for this game.")
+
+func requirements():
+	if not ready_for_action():return
+	var a=service.active()
+	if not a:return
+	var g=a.games.get(pack.base,service.empty_game())
+	var dialog=ConfirmationDialog.new()
+	dialog.title="Required mods"
+	dialog.ok_button_text="Apply"
+	var list=VBoxContainer.new()
+	dialog.add_child(list)
+	add_child(dialog)
+	var info=Label.new()
+	info.text="These packages must be enabled before yours.\nInstall them first in Manage mods."
+	list.add_child(info)
+	require_boxes={}
+	var ids=g.installed.keys()
+	for id in pack.dependencies:
+		if id not in ids:ids.append(id)
+	for id in ids:
+		if id==pack.uid:continue
+		var cb=CheckBox.new()
+		cb.text=g.installed.get(id,{}).get("title","Unavailable "+id.left(8))
+		cb.button_pressed=id in pack.dependencies
+		list.add_child(cb)
+		require_boxes[id]=cb
+	dialog.confirmed.connect(func():
+		var next=pack.duplicate(true)
+		next.dependencies=require_boxes.keys().filter(func(uid):return require_boxes[uid].button_pressed)
+		commit(next,selected))
+	dialog.popup_centered(Vector2i(490,370))
+
+func base_inspector():
+	duplicate_id=""
+	if not ready_for_action():return
+	if not service.compiled:service.check(pack)
+	clear(inspector)
+	brush=""
+	moving=false
+	var ids=service.base_options().keys()
+	if selected not in ids:selected=ids[0]
+	var panel=inspector
+	label(panel,"EXISTING PLACEMENT",14,14,278,14,GOLD)
+	var menu=choose(panel,"Resident",14,55,280,ids.map(func(id):return service.base_options()[id]))
+	menu.select(ids.find(selected))
+	menu.item_selected.connect(func(i):
+		if not ready_for_action():menu.select(ids.find(selected));return
+		selected=ids[i]
+		refresh())
+	var loc=service.compiled
+	map.paint(pack,service.profiles(pack),selected,loc)
+	var base_row=find_row(service.bundle.design,selected)
+	var at=Mods.S.origin(base_row)
+	label(panel,"Name in this mod",14,118,278)
+	name_edit=put(panel,LineEdit.new(),14,148,280,36)
+	name_edit.max_length=32
+	name_edit.text=base_row.label
+	name_edit.text_changed.connect(func(_s):changed())
+	button(panel,"Apply name",14,201,137,func():
+		pending=false
+		if not patch_field("label",name_edit.text):pending=true,true)
+	button(panel,"Cancel",159,201,135,func():pending=false;refresh())
+	label(panel,"%.0f E   %.0f S   •   %.0f m high"%[at.x,at.z,at.y],14,265,275)
+	button(panel,"Move on ground",14,308,280,func():
+		if ready_for_action():moving=true;say("Choose a clear ground square. This changes the start height to 0 m."))
+	button(panel,"Clear my name edit",14,362,280,func():
+		if ready_for_action():patch_field("label",null))
+	button(panel,"Clear my move",14,414,280,func():
+		if ready_for_action():patch_field("at",null))
+	note(panel,"Edits change this game only while your mod is active. Naming and moving are separate changes.",14,477,280,95)
+
+func patch_field(field,value):
+	var next=pack.duplicate(true)
+	next.edits=next.edits.filter(func(e):return e.id!=selected or e.field!=field)
+	if value!=null:next.edits.append({"id":selected,"field":field,"value":value})
+	return commit(next,selected)

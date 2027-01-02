@@ -88,6 +88,9 @@ func valid_position(a,data):
 func content_matches(saved):
 	var expected=JSON.parse_string(JSON.stringify(content))
 	if saved==expected: return true
+	if simulation and simulation.inventory.prior_mod and expected.has("location"):
+		expected.location=simulation.inventory.prior_mod
+		if saved==expected:return true
 	if not simulation or not simulation.inventory.old_location or not expected.has("location"): return false
 	expected.location=simulation.inventory.old_location
 	return saved==expected

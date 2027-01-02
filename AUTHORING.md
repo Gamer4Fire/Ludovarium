@@ -1,3 +1,22 @@
+# Choosing games and combining mods
+
+Start **Kit.cmd**. The game selector on the left determines what **Launch game**, **Play.cmd** and the direct executable will open. Changing it restores the enabled list for that game. **Disable mod** clears this game's selection only. **Manage mods** lets you turn individual packages on and off.
+
+## Try two packages together
+
+1. Select The Last Two Beds. Open **Try the inn**. Choose **Install & enable** and confirm.
+2. Open **Try Market Day** and enable that package too. The inn package gives Bea a new name. Market Day moves her. You should see both changes and the additional residents or pages in the active game.
+3. Open **Manage mods**. Inspect either package. Untick one or both and choose **Apply selection**. If two packages give different names or positions to the same object the Kit identifies both. Choose which version to use, or edit one to clear the conflicting field. Applying an invalid selection keeps the previous game intact.
+4. Select Signal in the Coolant. **Try sci-fi** opens Relief Crew. Enable it, then disable it and launch. You stay in the facility. Return to the inn to use its remembered selection.
+
+## Make a change
+
+Use **New Mod**, then **Edit existing**. Select an existing resident or readable by its original name. **Apply name** affects just the label. **Move on ground** puts the selected object on a ground-level square, even if it started upstairs. Check gameplay access in Playtest. Clearing one field leaves the other change in place. The two edits support undo and redo. Use Duplicate on your own placements to copy defaults and custom values. The copy gets a fresh identity and no quest credit.
+
+**Requirements** lists installed packages for this game. Select any that your creation needs. Draft play tests your mod with those prerequisites. To test the full combination, install and apply it in the manager. **Install package** adds a saved file without turning it on. Use **Edit** to revise it. Save the older package before updating. A mod copied as a file is the same lineage. Start a new mod to make an independent package.
+
+Each game supports eight installed mods. The selection is local to this PC. Single mods retain their own slots. Different combinations have separate saves. Keep original 12A packages for older saves. One legacy package can participate alongside new packages, but two old packages can claim the same numbers and must run separately. No migration silently renumbers objects.
+
 # Your first mod
 
 Double-click **Kit.cmd** in the extracted game folder. Choose a game, name your mod and click **New Mod**. You can also open **Try the inn** or **Try sci-fi**.

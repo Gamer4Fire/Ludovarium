@@ -336,6 +336,7 @@ func touch(src,dst):
 var growth
 var equipment
 var old_location=""
+var prior_mod=""
 var custom={}
 var declared_items=[]
 var effects

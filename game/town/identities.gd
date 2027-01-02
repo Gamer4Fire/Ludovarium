@@ -7,6 +7,33 @@ var issued={}
 var retired={}
 
 func read(doc,pack_name,templates):
+	if not (doc.get("allocation") is Dictionary and doc.allocation.has("scopes")):return read_one(doc,pack_name,templates)
+	var a=doc.allocation
+	if a.size()!=3 or not a.has_all(["high","retired"]) or not a.scopes is Dictionary or a.scopes.size()>8:return "Invalid mod scopes"
+	var rows=doc.rows.duplicate()
+	for uid in a.scopes:
+		if not uid is String or uid.length()!=32 or not uid.is_valid_hex_number():return "Invalid mod UID"
+		var local=get_script().new()
+		var scope="m"+uid
+		var group=[]
+		for r in rows.duplicate():
+			if r is Dictionary and r.get("id") is String and r.id.begins_with(pack_name+":"+scope+"_"):
+				group.append(r)
+				rows.erase(r)
+		var issue=local.read_one({"id":scope,"rows":group,"allocation":a.scopes[uid]},pack_name,{})
+		if issue:return issue
+		issued.merge(local.issued)
+		retired.merge(local.retired)
+	var own=get_script().new()
+	var error=own.read_one({"id":doc.id,"rows":rows,"allocation":{"high":a.high,"retired":a.retired}},pack_name,templates)
+	if error:return error
+	prefix=own.prefix
+	high=own.high
+	issued.merge(own.issued)
+	retired.merge(own.retired)
+	return ""
+
+func read_one(doc,pack_name,templates):
 	prefix=pack_name+":"+doc.id+"_"
 	for row in doc.rows:
 		if not row is Dictionary or not row.get("id") is String or not row.get("asset") is String: return "Malformed placement"

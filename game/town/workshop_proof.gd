@@ -95,6 +95,17 @@ func author(index,title):
 	click(x,20)
 	if kit.selected==id:check(false,"readable");return
 	var reader_id=kit.selected
+	press("Duplicate")
+	click(x+2,21)
+	var copy=kit.selected
+	check(copy!=reader_id and kit.pack.rows.size()==3,"new identity")
+	press("Remove")
+	check(copy in kit.pack.allocation.retired,"retired")
+	press("Undo")
+	check(copy==kit.selected,"restoration")
+	press("Redo")
+	click(x,20)
+	check(kit.selected==reader_id,"select original")
 	check(service.compiled.sim.readings.has("@"+reader_id),"unbound default")
 	select_profile(1)
 	press("Advanced…")
@@ -114,6 +125,15 @@ func author(index,title):
 	press("Undo")
 	press("Redo")
 	check(kit.selected==reader_id and kit.pack.rows[0].id==id and kit.pack.rows[0].profile=="My resident","other instance and move")
+	if not index:
+		press("Edit existing")
+		check(kit.selected=="harbor:bea","base placement")
+		kit.name_edit.text="Bryn"
+		kit.name_edit.text_changed.emit("Bryn")
+		press("Apply name")
+		press("Undo")
+		press("Redo")
+		check(kit.service.compiled.resolved.config.names["harbor:bea"]=="Bryn","base override")
 	press("Validate")
 	await capture("workspace-"+str(index))
 	var counts="actors="+str(residents+1)+" pages="+str(pages+1)
@@ -131,6 +151,7 @@ func author(index,title):
 	press("Disable mod")
 	check(not service.active().pack,"disable")
 	await launch(false,"Original","")
+	check(("Published location "+("lifepod" if index else "nightbook")+" /") in FileAccess.get_file_as_string(service.folder+"/run.log"),"original game")
 	print("FLOW ",index," ",Time.get_ticks_msec()-started," ms")
 
 func run(host):
@@ -141,10 +162,17 @@ func run(host):
 	await capture("kit-home")
 	await author(0,"The innkeeper's shelf")
 	if not failures:await author(1,"Relief crew")
+	if not failures:await composition()
 	print("WORKSHOP failures=",failures)
 	tree.quit(int(failures>0))
 
 static func read_page(host):
+	print("READ INPUT active=",host.controls.active," position=",host.player.position)
+	if not host.controls.active:
+		var click_event=InputEventMouseButton.new()
+		click_event.button_index=MOUSE_BUTTON_LEFT
+		click_event.pressed=true
+		host._input(click_event)
 	var before=host.story.snapshot()
 	var item=host.story.nearest(host.player.position)
 	var key=InputEventKey.new()
@@ -156,7 +184,7 @@ static func read_page(host):
 	print("LORE READ ",opened and before==host.story.snapshot() and not host.conversation.reading)
 
 func installed(host):
-	for key in ["Try the inn","Try sci-fi"]:
+	for key in ["Try the inn","Try sci-fi","Try Market Day"]:
 		if not key in host.ui:host.get_tree().quit(1);return
 		host.ui[key].pressed.emit()
 		await host.get_tree().process_frame
@@ -166,3 +194,56 @@ func installed(host):
 		await host.get_tree().process_frame
 	print("INSTALLED KIT OK")
 	host.get_tree().quit()
+
+func composition():
+	var service=kit.service
+	var a=service.active()
+	var other=a.games.lifepod.installed.keys()[0]
+	var shelf=a.games.nightbook.installed.keys()[0]
+	press("Manage mods")
+	kit.checks[other].button_pressed=true
+	press("Apply selection")
+	kit.games.item_selected.emit(0)
+	kit.title_input.text="Market Day"
+	press("New Mod")
+	await tree.process_frame
+	press("Book")
+	click(26,20)
+	check(kit.selected!="","independent addition")
+	press("Edit existing")
+	press("Move on ground")
+	click(21,18)
+	check(kit.pack.edits.size()==1,"independent move")
+	press("Undo")
+	press("Redo")
+	press("Requirements")
+	kit.require_boxes[shelf].button_pressed=true
+	confirm()
+	check(kit.pack.dependencies==[shelf],"dependency control")
+	press("Undo")
+	check(not kit.pack.dependencies,"independent")
+	press("Package")
+	var path=kit.package_path
+	var uid=kit.pack.uid
+	if not path:check(false,"package Market Day");return
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(path),folder+"/market.ludomod")
+	press("Home")
+	press("Manage mods")
+	kit.install_only(path)
+	kit.checks[uid].button_pressed=true
+	kit.checks[shelf].button_pressed=true
+	press("Apply selection")
+	check(service.active().games.nightbook.enabled.size()==2,"pair")
+	if failures:return
+	var loc=service.compiled
+	check(loc.sim.position("harbor:bea").x==21 and loc.resolved.config.names["harbor:bea"]=="Bryn","merged fields")
+	await launch(false,service.active().pack.title,"actors=8 pages=3")
+	press("Manage mods")
+	await capture("manager")
+	press("Back")
+	kit.games.item_selected.emit(1)
+	check(service.active().games.lifepod.enabled==[other],"second game unchanged")
+	await launch(false,"Relief crew","actors=8 pages=2")
+	kit.games.item_selected.emit(0)
+	check(service.active().games.nightbook.enabled.size()==2,"saved pair")
+	print("COMPOSITION ",service.active().games.nightbook.enabled," other=",other)

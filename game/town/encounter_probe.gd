@@ -106,5 +106,6 @@ func run(host):
 		var out=FileAccess.open(file+"-zone.json",FileAccess.WRITE)
 		out.store_string(JSON.stringify({"pid":OS.get_process_id(),"errors":errors,"points":points,"steps":samples,"elapsed":elapsed,"draws":draws,"hz":hz},"  "))
 		out.close()
+	if h.controls.study!=null:h.controls.study.save(file)
 	print("ZONE ",id," failures=",errors.size()," ",sim.digest())
 	tree.quit(int(not errors.is_empty()))

@@ -57,11 +57,7 @@ func setup(loc,mini=""):
 	models=Node3D.new()
 	world.add_child(models)
 	mark(world,center,"Start","fff1ab")
-	for id in loc.sim.ids:
-		var p=loc.sim.position(id)
-		if p.y>.2:continue
-		Reader.block(world,p+Vector3.UP*.7,Vector3(.38,1.4,.38),"44596a")
-		mark(world,p,loc.resolved.config.names.get(id,"Resident"),"b7ccdb")
+
 	pointer=Node3D.new()
 	world.add_child(pointer)
 	Reader.block(pointer,Vector3.ZERO,Vector3(.88,.04,.88),"a2f5da")
@@ -92,9 +88,17 @@ func add_model(parent,asset,at):
 		Reader.block(node,Vector3(0,.47,0),Vector3(.86,.94,.58),"72432a" if asset=="Ledger" else "284257")
 		Reader.build(node,asset)
 
-func paint(pack,presets,selected):
+func paint(pack,presets,selected,loc):
 	editable.clear()
 	for child in models.get_children():child.free()
+	for r in loc.sim.readings.values():
+		if r.id==selected:mark(models,Mods.S.origin(r),r.label,"ffb244")
+	for id in loc.sim.ids:
+		if id not in loc.templates and id!=selected:continue
+		var p=loc.sim.position(id)
+		if p.y>.2:continue
+		Reader.block(models,p+Vector3.UP*.7,Vector3(.38,1.4,.38),"ffb244" if selected==id else "44596a")
+		mark(models,p,loc.resolved.config.names.get(id,"Resident"),"b7ccdb")
 	for row in pack.rows:
 		var p=Mods.resolve(row,presets)
 		var at=Vector3(row.at[0],0,row.at[2])*.01

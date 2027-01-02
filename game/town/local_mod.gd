@@ -44,7 +44,7 @@ func choose(id):
 
 func start(id,title):
 	if not choose(id):return null
-	return {"schema":1,"base":id,"requires":pin,"uid":Crypto.new().generate_random_bytes(16).hex_encode(),"title":title,"profiles":{},"rows":[],"allocation":L.Sim.integers(source.design.allocation.duplicate(true))}
+	return {"schema":2,"dependencies":[],"edits":[],"base":id,"requires":pin,"uid":Crypto.new().generate_random_bytes(16).hex_encode(),"title":title,"profiles":{},"rows":[],"allocation":{"high":0,"retired":{}}}
 
 func profiles(pack):
 	var list=catalog.games[pack.base].profiles.duplicate(true)
@@ -64,13 +64,83 @@ func validate_profile(p):
 	if actor:return p.routine is String and p.routine in original.routines() and p.hunger is int and p.hunger>=0 and p.hunger<=100
 	return p.text is String and not p.text.strip_edges().is_empty() and p.text.length()<=2048
 
+var order=[]
+var owners={}
+var allocators={}
+var legacy={}
+func base_options():
+	var result={}
+	for r in source.design.rows:
+		if r.id in original.sim.ids or r.asset in ["Ledger","Terminal"]:result[r.id]=r.label
+	return result
+
 func check(data):
+	return compose([data],false)
+
+func compose(list,strict=true):
 	error=""
 	bundle=null
 	compiled=null
-	if not S.shape(data,["schema","base","requires","uid","title","profiles","rows","allocation"]) or not L.Sim.discrete(data):return fail("Invalid mod format. Choose a Kit package.")
+	order=[]
+	owners={}
+	allocators={}
+	legacy={}
+	if not list is Array or not list or list.size()>8:return fail("Choose one to eight mods.")
+	var pool={}
+	for data in list:
+		if not data is Dictionary or not data.get("uid") is String or not data.get("base") is String:return fail("Invalid package.")
+		if data.uid in pool:return fail("Two versions of one mod cannot be active together.")
+		if pool and pool.values()[0].base!=data.base:return fail("Mods must use the same game.")
+		pool[data.uid]=data
+	var ids=pool.keys()
+	ids.sort()
+	for uid in ids:
+		var data=pool[uid]
+		var needs=data.get("dependencies",[])
+		if not needs is Array or needs.size()>7:return fail("Use up to seven requirements.")
+		var seen={}
+		for dep in needs:
+			if not dep is String or dep.length()!=32 or not dep.is_valid_hex_number() or dep in seen:return fail("Invalid or repeated dependency.")
+			seen[dep]=true
+			if strict and dep not in pool:return fail(str(data.get("title"))+" needs an enabled dependency: "+dep.left(8))
+	while order.size()<ids.size():
+		var next=""
+		for uid in ids:
+			if uid in order:continue
+			if pool[uid].get("dependencies",[]).all(func(d):return d in order or d not in pool):
+				next=uid
+				break
+		if not next:return fail("Circular dependency: "+", ".join(ids.filter(func(k):return k not in order).map(func(k):return str(pool[k].get("title")))))
+		order.append(next)
+	if not choose(pool[ids[0]].base):return false
+	var candidate=source.duplicate(true)
+	for uid in order:
+		if not expand(pool[uid],candidate):return false
+	var taken={}
+	for row in candidate.design.rows:
+		if row.asset in original.templates or row.asset in TYPES or row.asset=="Spawn":
+			var point=str(L.Sim.integers(row.at.duplicate()))
+			if point in taken:return fail("Position conflict: "+taken[point]+" and "+row.label+". Move one to another square.")
+			taken[point]=row.label
+	var loc=L.new()
+	var issue=loc.compile_document(candidate.design,candidate.story,legacy)
+	if issue:return fail(issue)
+	bundle=candidate
+	compiled=loc
+	return true
+
+func claim(key,value,title):
+	if key in owners:
+		if owners[key][0]!=value:return fail("Conflict: "+owners[key][1]+" and "+title+" both change "+key+". Disable one or edit that field.")
+	else:owners[key]=[value,title]
+	return true
+
+func expand(data,candidate):
+	var fields=["schema","base","requires","uid","title","profiles","rows","allocation"]
+	if data.get("schema")==2:fields.append_array(["dependencies","edits"])
+	if not S.shape(data,fields) or not L.Sim.discrete(data):return fail("Invalid mod format. Choose a Kit package.")
 	var pack=L.Sim.integers(data.duplicate(true))
-	if pack.schema!=1 or not pack.schema is int or not pack.uid is String or pack.uid.length()!=32 or not pack.uid.is_valid_hex_number():return fail("Unsupported package version or identity.")
+	if not pack.schema is int or pack.schema not in [1,2] or pack.uid.length()!=32 or not pack.uid.is_valid_hex_number() or pack.uid.to_lower()!=pack.uid:return fail("Unsupported version or identity.")
 	if not choose(pack.base):return false
 	if pack.requires!=pin:return fail("This mod needs a different base revision. The active game is unchanged.")
 	if not pack.title is String or not pack.title.strip_edges() or pack.title.length()>48:return fail("Name your mod using 1–48 characters.")
@@ -78,14 +148,41 @@ func check(data):
 	for name in pack.profiles:
 		if not name is String or not name.strip_edges() or name.length()>36 or name in catalog.games[pack.base].profiles or not validate_profile(pack.profiles[name]):return fail("Choose a unique preset name and valid defaults.")
 	var presets=profiles(pack)
-	var candidate=source.duplicate(true)
 	var design=candidate.design
 	var a=pack.allocation
 	var prior=original.allocation
+	var owner=pack.title+" ["+pack.uid.left(6)+"]"
+	if pack.schema==2:
+		prior=L.Ids.new()
+		prior.prefix=original.pack.id+":m"+pack.uid+"_"
+		if not pack.edits is Array or pack.edits.size()>32:return fail("Use up to 32 base edits.")
+		var edited={}
+		for e in pack.edits:
+			if not S.shape(e,["id","field","value"]) or not e.id is String or e.field not in ["label","at"]:return fail("Invalid field override.")
+			var key=e.id+"."+e.field
+			if key in edited:return fail("Duplicate field "+key)
+			edited[key]=true
+			if not e.id in base_options():return fail("Choose an existing resident or readable.")
+			var targets=design.rows.filter(func(row):return row.id==e.id)
+			if targets.size()!=1:return fail("Choose an existing resident or readable.")
+			if e.field=="label":
+				if not e.value is String or not e.value.strip_edges() or e.value.length()>32:return fail("Enter a name of 1-32 characters.")
+			elif not e.value is Array or e.value.size()!=3 or e.value.any(func(n):return not n is int or n<0 or n>307200 or n%100) or e.value[1]!=0:return fail("Use a ground-level square.")
+			if not claim(key,e.value,owner):return false
+			targets[0][e.field]=e.value
 	if not S.shape(a,["high","retired"]) or not a.high is int or a.high<prior.high or a.high>prior.high+1024 or not a.retired is Dictionary:return fail("Invalid placement history.")
 	for key in prior.retired:
-		if a.retired.get(key)!=prior.retired[key]:return fail("Retired object identity changed.")
-	design.allocation=a
+		if a.retired.get(key)!=prior.retired[key]:return fail("Retired identity changed.")
+	if pack.schema==1:
+		if "legacy" in owners:return fail("12A identities overlap. Only one legacy package can be enabled per game.")
+		owners["legacy"]=[true,owner]
+		legacy=S.read("res://town/labels12a.json").get(pack.uid,{})
+		design.allocation.high=a.high
+		design.allocation.retired=a.retired
+	else:
+		if not design.allocation.has("scopes"):design.allocation.scopes={}
+		design.allocation.scopes[pack.uid]=a
+	var issued=prior.issued.duplicate()
 	for row in pack.rows:
 		if not S.shape(row,["id","profile","changes","at","event","link"]) or not row.id is String or prior.ordinal(row.id)<=prior.high or not row.profile is String or not row.profile in presets or not row.changes is Dictionary:return fail("Choose a valid profile and a fresh placement.")
 		var seed=presets[row.profile]
@@ -97,7 +194,7 @@ func check(data):
 		var at=Vector3(row.at[0],0,row.at[2])*.01
 		if not original.sim.placement.supported(at,{}) or at.distance_to(original.sim.placement.spawn)<1:return fail("Move away from the spawn, wall or furniture.")
 		for other in design.rows:
-			if other.at==row.at:return fail("Already occupied. Click an empty square.")
+			if other.at==row.at:return fail("Position conflict: "+other.label+" and "+p.label+". Click an empty square.")
 		var record={"id":row.id,"asset":p.asset,"label":p.label,"at":row.at,"turn":0,"scale":[100,100,100],"link":row.link}
 		if p.asset==ACTOR:
 			if row.link!="" or row.event!="":return fail("Only a readable may trigger a Visit.")
@@ -107,20 +204,22 @@ func check(data):
 		else:
 			record.text=p.text
 			record.event=row.event
+			if row.event and not claim("Visit "+str(row.event),row.id,owner):return false
 			# The selector explicitly offers transfer from an existing stand.
 			# Preserve that stand's identity and contents as standalone lore.
 			if row.event:
 				for old in design.rows:
-					if old.get("event")==row.event and old.id in prior.issued:old.event=""
+					if old.get("event")==row.event and old.id in original.allocation.issued:old.event=""
 		design.rows.append(record)
-	var loc=L.new()
-	var issue=loc.compile_document(design,candidate.story)
-	if issue:return fail(issue)
-	bundle=candidate
-	compiled=loc
+		issued[row.id]=record.asset
+	var alloc=L.Ids.new()
+	alloc.prefix=prior.prefix
+	alloc.issued=issued
+	alloc.high=a.high
+	alloc.retired=a.retired.duplicate()
+	allocators[pack.uid]=alloc
 	return true
 
-# Local single-package overlay. No file names, resource paths or scripts from the payload.
 func load_file(path):
 	var f=FileAccess.open(path,FileAccess.READ)
 	if not f or f.get_length()>SIZE:return null
@@ -156,25 +255,128 @@ func package(data):
 	elif not publish(path,data):return ""
 	return path
 
+func empty_game():
+	return {"installed":{},"enabled":[]}
+
 func active():
 	error=""
-	var latest={"generation":0,"pack":{}}
+	var latest={"generation":0,"base":catalog.games.keys()[0],"games":{}}
 	for i in 2:
 		var path=folder+"/active"+str(i)
 		if not FileAccess.file_exists(path):continue
 		var doc=load_file(path)
-		if not S.shape(doc,["generation","pack"]) or not doc.pack is Dictionary or not L.Sim.discrete(doc) or not L.number(doc.generation,1,1000000000) or int(doc.generation)%2!=i:
+		if not doc is Dictionary or not L.Sim.discrete(doc) or not L.number(doc.get("generation"),1,1000000000) or int(doc.generation)%2!=i:
 			fail("Damaged Workshop selection. Both copies preserved.")
 			return null
+		if S.shape(doc,["generation","pack"]) and doc.pack is Dictionary:
+			var old=doc.pack
+			doc={"generation":doc.generation,"base":catalog.games.keys()[0],"games":{}}
+			if old:
+				if not old.get("uid") is String or not old.get("base") in catalog.games:
+					fail("Invalid legacy selection.")
+					return null
+				doc.base=old.base
+				doc.games[old.base]=empty_game()
+				doc.games[old.base].installed[old.uid]=old
+				doc.games[old.base].enabled.append(old.uid)
+		if not S.shape(doc,["generation","base","games"]) or not doc.base in catalog.games or not doc.games is Dictionary:
+			fail("Invalid game profile. Selection unchanged.")
+			return null
+		for game in doc.games:
+			if not game in catalog.games or not valid_game(doc.games[game],game):
+				fail("Invalid mod list. Selection unchanged.")
+				return null
 		if doc.generation>latest.generation:latest=doc
+	var g=latest.games.get(latest.base,empty_game())
+	latest.pack=summary(g)
 	return latest
 
-func enable(path):
-	var pack={}
-	if path:
-		pack=load_file(path)
-		if not check(pack):return false
+func valid_game(g,id):
+	if not S.shape(g,["installed","enabled"]) or not g.installed is Dictionary or g.installed.size()>8 or not g.enabled is Array or g.enabled.size()>8:return false
+	for uid in g.installed:
+		var p=g.installed[uid]
+		if not p is Dictionary or p.get("uid")!=uid or p.get("base")!=id or not p.get("title") is String or not p.get("rows") is Array or not p.get("dependencies",[]) is Array:return false
+	for uid in g.enabled:
+		if not uid in g.installed or g.enabled.count(uid)!=1:return false
+	return true
+
+func summary(g):
+	if not g.enabled:return {}
+	if g.enabled.size()==1:return g.installed[g.enabled[0]]
+	var first=g.installed[g.enabled[0]]
+	var names=g.enabled.map(func(id):return g.installed[id].title)
+	return {"uid":JSON.stringify(g.enabled).sha256_text().left(32),"base":first.base,"title":" + ".join(names)}
+
+func resolve_game(profile):
+	var g=profile.games.get(profile.base,empty_game())
+	if not g.enabled:return choose(profile.base)
+	return compose(g.enabled.map(func(uid):return g.installed[uid]))
+
+func compatible_update(old,p):
+	if old.schema!=p.schema or old.allocation.high>p.allocation.high:return fail("Older or incompatible identity history. Keep the installed revision.")
+	for id in old.allocation.retired:
+		if old.allocation.retired[id]!=p.allocation.retired.get(id):return fail("Retired identity cannot be restored by an update.")
+	var revised=profiles(p)
+	var assets={}
+	for row in p.rows:assets[row.id]=revised[row.profile].asset
+	for row in old.rows:
+		if assets.get(row.id,p.allocation.retired.get(row.id))!=profiles(old)[row.profile].asset:return fail("An update cannot replace a placement with another type.")
+	return true
+
+func activate(id,enabled,pack={}):
 	var last=active()
 	if not last or last.generation>=1000000000:return fail("Cannot change the active selection. Previous copies retained.")
-	var n=int(last.generation)+1
-	return publish(folder+"/active"+str(n%2),{"generation":n,"pack":pack})
+	if id not in catalog.games:return fail("Select a game.")
+	var g=last.games.get(id,empty_game())
+	if pack:
+		if not check(pack) or pack.base!=id:return false
+		if pack.uid in g.installed:
+			var old=g.installed[pack.uid]
+			if not check(old) or not compatible_update(old,pack):return false
+		g.installed[pack.uid]=pack
+	g.enabled=enabled.duplicate()
+	if not valid_game(g,id):return fail("Choose up to eight installed packages for this game.")
+	last.games[id]=g
+	last.base=id
+	# Check requirements and cycles even for a new disabled installation.
+	if pack:
+		var all=g.installed
+		var visited={}
+		for key in all:
+			for dep in all[key].get("dependencies",[]):
+				if dep not in all:return fail(all[key].title+" needs missing package "+dep.left(8))
+		for step in all.size():
+			for key in all:
+				if all[key].get("dependencies",[]).all(func(dep):return dep in visited):visited[key]=true
+		if visited.size()!=all.size():return fail("Circular dependencies among "+", ".join(all.keys().filter(func(k):return k not in visited).map(func(k):return all[k].title)))
+	if not resolve_game(last):return false
+	if g.enabled:g.enabled=order.duplicate()
+	last.erase("pack")
+	last.generation+=1
+	return publish(folder+"/active"+str(int(last.generation)%2),last)
+
+func enable(path):
+	var current=active()
+	if not current:return false
+	if not path:return activate(current.base,[])
+	var data=load_file(path)
+	if not check(data):return false
+	var g=current.games.get(data.base,empty_game())
+	var ids=g.enabled.duplicate()
+	if data.uid not in ids:ids.append(data.uid)
+	return activate(data.base,ids,data)
+
+func preview(data):
+	if not check(data):return false
+	var current=active()
+	if not current:return false
+	var g=current.games.get(data.base,empty_game())
+	var pool=g.installed.duplicate()
+	pool[data.uid]=data
+	var ids=[data.uid]
+	for i in 8:
+		for uid in ids.duplicate():
+			for dep in pool[uid].get("dependencies",[]):
+				if dep not in pool:return fail("Missing dependency "+dep.left(8))
+				if dep not in ids:ids.append(dep)
+	return compose(ids.map(func(uid):return pool[uid]))

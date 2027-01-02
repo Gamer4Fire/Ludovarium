@@ -12,6 +12,7 @@ var peak=0
 var attached_us=0
 var spent_us=0
 var unloaded_us=0
+var study=0
 var center=Vector2i(-1,-1)
 var parent:Node3D
 var index
@@ -32,6 +33,9 @@ func request(position):
 	wanted.clear()
 	for c in index.around(position,1):
 		if bounds.has_point(c): wanted.append(c)
+	if study:
+		wanted.sort()
+		if study<0:wanted.reverse()
 	for c in ready_cells.keys():
 		if not wanted.has(c):
 			ready_cells.erase(c)
@@ -73,7 +77,9 @@ func pump(position):
 			break
 	if live.size()<9 and Time.get_ticks_usec()-start<2500:
 		for c in wanted:
-			if not ready_cells.has(c): continue
+			if not ready_cells.has(c):
+				if study and not live.has(c):break
+				continue
 			var then=Time.get_ticks_usec()
 			var node=ready_cells[c].instantiate()
 			ready_cells.erase(c)
