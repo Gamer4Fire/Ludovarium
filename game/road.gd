@@ -242,6 +242,11 @@ func tests():
 	get_tree().quit(failures)
 
 func _ready():
+	if "kit" in OS.get_cmdline_user_args():
+		for unused in [player,cam,label,hint]:unused.free()
+		set_process(false)
+		get_tree().change_scene_to_file.call_deferred("res://town/workshop.tscn")
+		return
 	if OS.has_feature("alderwick"):
 		# The export redirects before these legacy nodes enter the tree.
 		for unused in [player,cam,label,hint]: unused.free()

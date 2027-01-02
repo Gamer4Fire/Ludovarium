@@ -4,11 +4,12 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 
 | Location relative to C:/Games/Ludovarium | Purpose |
 | --- | --- |
-| Play.cmd | Direct launcher for the current review world |
+| Play.cmd | Direct launcher for the active game |
+| Kit.cmd | Standalone Workshop with packaged examples |
 | Current/Ludovarium.exe | Only extracted current Windows game, with its PCK, extension and notices |
-| Releases/Ludovarium-11E.zip | Current private distribution archive |
+| Releases/Ludovarium-12A.zip | Current private distribution archive |
 | Archive | CRC-checked older ZIPs, hashes and preserved loose evidence |
-| results/m11e | Review evidence, including inventory, measurements and receipt hashes |
+| results/m12a | Review evidence, including inventory, measurements and receipt hashes |
 | cpu-build | Frozen optional software rendering experiment, explicitly retained |
 
 ## Gate for every checkpoint
@@ -21,7 +22,11 @@ Every milestone, including maintenance and tooling releases, closes with the fol
 6. Report logical workspace size before and after cleanup using the same boundary, plus what was archived or retained. Confirm no active candidate remains. Rerun the installed smoke check, check the staged diff and commit a single review checkpoint. Include both the direct launcher or EXE path and the ZIP in every release handoff.
 7. Keep scripts versioned. For the next milestone change the candidate evidence namespace, package version, launcher target and retirement allowlist. Reuse the stable Current path. A previous milestone's cleanup is a one-time migration and must not be run blindly against a later version.
 
-## Milestone 11E procedure
+## 12A procedure
+
+Add LUDO_M12A=1 to the inherited 11E flags and point LUDO_RECEIPTS at results/m12a using an absolute path. Follow REVIEW12A.md. Only tools/release12a.py rotate may install this candidate once from the verified 11E installation. It checks both Kit and game launchers plus both example packages. Use measure alone for later size checks. Future rotations must include the additional files in the previous manifest.
+
+## Historical Milestone 11E procedure
 
 Set LUDO_M11E=1 alongside the 11D environment flags. Point LUDO_RECEIPTS at the absolute results/m11e directory. Use check11d.cmd (now includes deliberate reading), compile.cmd and the sequence in [REVIEW11E.md](REVIEW11E.md). Only tools/release11e.py rotate may promote this candidate, once, from the pinned 11D installation. It validates required receipts, the previous install and both archives. Use measure only for subsequent size reports.
 

@@ -115,4 +115,4 @@ if /I "%~1"=="deadband" (
   start "" "%CD%\Ludovarium.exe" -- story=deadband
   exit /b
 )
-start "" "%CD%\Ludovarium.exe" -- location=nightbook
+start "" "%CD%\Ludovarium.exe"

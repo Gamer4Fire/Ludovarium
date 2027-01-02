@@ -1,0 +1,14 @@
+LUDOVARIUM 12A  /  Private Windows review
+
+Extract the entire archive. Open Kit.cmd to create your first mod.
+Choose a game and click New Mod. Click a picture and then a square.
+Try Playtest. F6 closes the draft. Package saves a version.
+Install & enable switches games after confirmation. Disable mod
+restores the original game. Try the inn and Try sci-fi open examples.
+
+Play.cmd and Ludovarium.exe start the active game.
+WASD moves, Shift runs, the mouse turns and V switches view.
+X reads or closes a nearby page. Q talks, 1–5 answers, E interacts.
+J opens the journal. I opens inventory. Tab shows residents.
+In ordinary play, 1–3 selects a slot. F5 saves and F9 restores.
+Base and mod saves are separate. Keep older packages for older saves.

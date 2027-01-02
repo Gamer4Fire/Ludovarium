@@ -28,3 +28,16 @@ Declare event phases, stable tie keys, clock units and bounds in the subsystem s
 3. Build the extension with the pinned toolchain. Run owned native cores under high warnings as errors, static analysis and sanitizers where supported. The 07B example is `tools\check07b.cmd` with MSVC /W4 /WX /analyze and a separate AddressSanitizer build. Keep assertions enabled in tests. Add comparable gates for new native targets. Do not claim sanitization of the host from a standalone test.
 4. Exercise malformed, fractional, oversized, incompatible and stale inputs, failed operations, restart, original archived saves, conservation, frame-rate independence, replay and observer invariance. Independently recompute outcomes from raw exported evidence. Verify actual UI controls and exported input alongside direct service tests.
 5. Follow [RELEASE.md](RELEASE.md) for size, archive, smoke checks and cleanup. Preserve historical reports, frozen profiles and source provenance. Publish a single reviewed checkpoint with limitations, raw evidence and runnable paths.
+
+## Permanent Kit usability gate · general to specific
+
+Design for a gamer starting with an installed build. The usual sequence is **place → select profile → customize → playtest**. Every ordinary element must work when placed with its defaults. Selecting a profile and customizing it are optional. Generate immutable identities and fill unrelated low-level records automatically. Show the result in context with understandable names, units and a short next step. Keep common actions visible in the current workspace. Put specialized controls behind a labelled, discoverable entry point.
+
+A profile is a game-defined set of defaults. Distinguish inherited and explicit values. Before switching, copying, resetting or editing a shared definition, show the scope of the change. Never discard customized values implicitly or update unrelated instances. Simple controls, advanced editors, bulk tools and AI must use the same validators, resolution, identity and publication paths. This applies to every Kit feature including future World Builder and Mod Manager work.
+
+Acceptance for each new ordinary element:
+
+1. Start from the shipped launcher with no programming environment. Find it via search, place it and playtest without typing IDs, editing files or filling unrelated fields.
+2. Switch to two applicable defaults where available. Override one value, switch again, inspect what was retained and undo/redo. Check another instance and its references for unintended changes. Copy the profile, reopen the package and reproduce the effective values.
+3. Compare simple and advanced results, including invalid inputs. Show an actionable recovery step. Prove failed validation or installation preserves prior content, selection and saves. Check isolation of drafts from normal play.
+4. Record the steps, time, assistance, confusion and workarounds. Separate automated functional evidence from a first-time human's experience. Aim for a gamer to make, test, install and disable a simple mod in 30 minutes using contextual guidance alone. Report untested human criteria explicitly.

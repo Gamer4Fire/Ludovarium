@@ -1,3 +1,19 @@
+# Your first mod
+
+Double-click **Kit.cmd** in the extracted game folder. Choose a game, name your mod and click **New Mod**. You can also open **Try the inn** or **Try sci-fi**.
+
+1. Click **Resident**, then a clear square near Start. Your neighbour already has a model, a routine and needs. Playtest now or choose Tailor or Porter. Grey markers show existing residents. The map shows ground-level footprints.
+2. Change a name or starting hunger and choose **Apply**. Switching profiles keeps overrides. **Restore profile defaults** resets this placement. **Advanced** lets you change the routine or save the current values under a new profile name for this mod. Copying leaves other placements alone.
+3. Place a Book or Terminal. Type its page and apply. Leave the advanced selectors alone for lore. An optional transfer moves an existing quest's read event to the new object. Its former stand retains the text as lore. Unlock After restricts access. Check the quest directions if moving credit away from the original site.
+4. Click **Playtest**. Approach a page and press X. Press X again to close it. F6 leaves the test. The temporary game cannot access your saves.
+5. Click **Package** to save a version. **Install & enable** packages it and asks before switching the active game. **Launch game** uses that selection. **Disable mod** restores the original game. **Show packages** opens local versions. **Open package** lets you edit a saved version.
+
+Use the mouse wheel to zoom, drag with the right button to pan and click a placed square to edit it. Each square measures one metre. Choose Move and click a new square to relocate. Undo and Redo retain the same identity. A blocked square leaves your last valid design intact.
+
+## Authoring standard for every workspace
+
+Start general and make specifics optional. Place -> select profile -> customize -> playtest. Provide ready-to-use defaults, visible common controls and contextual help. Keep advanced options accessible in the same workspace. Mark overrides and explain which placements would change before applying edits. Retain identities, overrides, other instances and saves. Verify default play, search, switching, customization, undo, failed edits, package reopen and isolated tests through the shared validated controls. Record actual novice timing separately from automation. These rules also apply to the planned World Builder and Mod Manager. See ENGINEERING.md for the permanent acceptance gate.
+
 ## 11E · A readable object in a location
 
 1. Open the location and its adventure. Add a Visit node between two quest stages. Give it a unique title, choose a site for its quest context and connect both ports. Set the usual condition and effect if needed.

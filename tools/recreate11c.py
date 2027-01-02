@@ -21,5 +21,9 @@ with tempfile.TemporaryDirectory() as scratch:
     check((game/"locations/lifepod.json").read_bytes()==(root/"game/locations/lifepod.json").read_bytes(),"terminal publication")
     check((game/location).read_bytes()==(root/"game"/location).read_bytes(),"published bytes")
     check((receipts/"first-publication.json").read_bytes()==(out/"first-publication.json").read_bytes(),"first publication drift")
+    # Existing installations skip new-location creation. Keep the actual draft
+    # evidence from the independent clean Kit run before removing its scratch tree.
+    for receipt in receipts.glob("lifepod-draft*"):
+        shutil.copyfile(receipt,out/receipt.name)
     (out/"creation11c.txt").write_text(text+"\nIDENTICAL KIT PUBLICATION\n",encoding="utf8")
     print("IDENTICAL KIT PUBLICATION")

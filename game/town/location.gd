@@ -118,7 +118,9 @@ func compile_document(doc,story):
 		var readable=r is Dictionary and r.get("asset") in ["Ledger","Terminal"]
 		if readable:keys.append_array(["text","event"])
 		if imported:
-			if assets.entries[r.asset].kind=="Resident" and r.has("routine"): keys.append("routine")
+			if assets.entries[r.asset].kind=="Resident":
+				if r.has("routine"):keys.append("routine")
+				if r.has("hunger"):keys.append("hunger")
 			keys.append("tint")
 			if OS.has_feature("editor") and not r.asset in checked_sources:
 				var source=assets.entries[r.asset]
@@ -229,15 +231,15 @@ func compile_document(doc,story):
 			sim.inventory.declared_items.append(row[1])
 	for r in doc.rows:
 		if r.asset not in ["Ledger","Terminal"]:continue
-		if not r.text is String or not r.text.strip_edges() or r.text.length()>2048 or not r.event is String or not r.event or r.event in sim.readings or r.event==r.link:return "Supply 1–2048 characters and a distinct Visit event / "+r.id
+		if not r.text is String or not r.text.strip_edges() or r.text.length()>2048 or not r.event is String or (r.event and (r.event in sim.readings or r.event==r.link)):return "Supply 1–2048 characters and use a separate Visit for each linked book / "+r.id
 		if r.scale!=[100,100,100] or r.at[1]%300:return "Place readable at floor height with original scale / "+r.id
-		sim.readings[r.event]=r
+		sim.readings[r.event if r.event else "@"+r.id]=r
 	var graph=Story.new()
 	problem=graph.prepare(sim,story)
 	if problem: return problem
 	for event in sim.readings:
 		var book=sim.readings[event]
-		if event not in graph.ids or graph.rows()[graph.ids.find(event)].kind!=5:return "Missing Visit / "+event
+		if book.event and (event not in graph.ids or graph.rows()[graph.ids.find(event)].kind!=5):return "Missing Visit / "+event
 		if book.link and (book.link not in graph.ids or graph.rows()[graph.ids.find(book.link)].kind not in [4,5]):return "Invalid access event / "+book.id
 	for key in interactive:
 		var link=interactive[key].link
@@ -306,7 +308,7 @@ func compile_document(doc,story):
 		sim.exposure=preload("res://life/exposure.gd").new()
 		problem=sim.exposure.setup(sim,doc.volumes,graph)
 		if problem: return problem
-	if sim.society or sim.inventory.growth:
+	if sim.society or sim.inventory.growth or sim.readings:
 		problem=preload("res://life/dependencies.gd").new().validate(graph,sim)
 		if problem: return problem
 	resolved.config.save+="_"+doc.id
@@ -414,6 +416,9 @@ func add_import(r,size,x,y,z,nav):
 			var profile=r.get("routine",models[0])
 			if not profile is String or not profile in models: return "Unknown resident routine "+r.id
 			inst.mind=templates[profile].mind.duplicate(true)
+			if r.has("hunger"):
+				if not r.hunger is int or r.hunger<0 or r.hunger>100:return "Choose starting hunger from 0 to 100 / "+r.id
+				inst.mind.hunger=r.hunger
 			inst.mind.cash=0
 			inst.mind.food=0
 			inst.mind.trust={}

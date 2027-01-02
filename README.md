@@ -1,3 +1,9 @@
+# Ludovarium / Milestone 12A
+
+Launch [Kit.cmd](Kit.cmd) for the first-time modder workspace or [Play.cmd](Play.cmd) for the active game. The complete private Windows installation is in Current. Extract the full Releases/Ludovarium-12A.zip to use it elsewhere. [First mod](AUTHORING.md) and [Review and evidence](REVIEW12A.md)
+
+## Historical notes
+
 # Ludovarium / Milestone 11E
 
 [Play.cmd](Play.cmd) and the direct Windows executable open The Last Two Beds. Use X to read nearby objects. Try `Play.cmd lifepod` for Signal in the Coolant, `Play.cmd copse` for An Orchard Dispute and `Play.cmd yard` for The Freight Line. Private release in Current and Releases/Ludovarium-11E.zip. [Controls](PLAY11E.txt) · [Construction Kit](AUTHORING.md) · [Technical review](REVIEW11E.md).

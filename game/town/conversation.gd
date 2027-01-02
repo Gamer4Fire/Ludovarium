@@ -14,7 +14,8 @@ func examine():
 		host.say(issue)
 		return
 	var status="Already read"
-	if not story.done(item.event):
+	if not item.event:status=""
+	elif not story.done(item.event):
 		status=story.attempt(item.event,where,true,item.id)
 		if status=="Ready":status="Journal updated"
 	reading=true

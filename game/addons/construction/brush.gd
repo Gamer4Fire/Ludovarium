@@ -6,7 +6,7 @@ extends MeshInstance3D
 @export var tint:Color=Color.WHITE
 @export_storage var interactive=false
 @export_storage var prerequisite:String
-@export_storage var contents=""
+@export_storage var contents="A page from a traveller’s journal."
 @export_storage var event=""
 var visits:PackedStringArray
 var choices:PackedStringArray

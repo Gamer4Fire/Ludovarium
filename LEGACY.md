@@ -8,3 +8,5 @@ This register is separate from the unranked playtest observations.
 * The general Kit multi-file writer stages and checks each file, then publishes individually. Add whole-project crash rollback before treating a multi-file content edit as a durable database transaction.
 * Extend the isolated static-analysis and sanitizer gates to old native services behind Godot headers. Host integration currently uses the pinned release toolchain and functional checks.
 * Spatial replay precision (11E). Track the occasional submillimetre variance in the pre-existing Ashen Vault stair traversal. Compare fixed input, physics contacts and streaming order before changing controller or exposure quantization. Preserve the exact digest gate and 10 cm strip tests.
+
+* 12A update to the open Ashen Vault issue. The same small position divergence appeared on the first exported 60 FPS run while 30 and 120 matched the draft. See results/m12a/first-spatial. The exact gate remains unchanged. Two independent earlier 120 FPS passes do not establish a cause or fix.

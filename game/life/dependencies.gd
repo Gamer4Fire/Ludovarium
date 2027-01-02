@@ -6,9 +6,12 @@ var social=[]
 var growth
 var errors={}
 var work=0
+var locks={}
 
 func validate(graph,sim):
 	nodes=graph.rows()
+	for item in sim.readings.values():
+		if item.event and item.link:locks[item.event]=item
 	if sim.society: social=sim.society.source.rows
 	growth=sim.inventory.growth
 	var code=graph.core.audit(blocked)
@@ -36,6 +39,9 @@ func blocked(done):
 			if r[1] in ranks: enemies[r[2]]=r[1]
 			if r[2] in ranks: enemies[r[1]]=r[2]
 	var reasons={}
+	for event in locks:
+		var item=locks[event]
+		if item.link not in grants:reasons[event]=item.label+" ("+item.id+") unlocks after "+item.link
 	var pending={}
 	for r in social:
 		if r[0]==8 and ranks.get(r[2],0)<r[3]:

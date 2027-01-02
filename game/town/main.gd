@@ -63,6 +63,23 @@ func show_grid():
 	else: guide.visible=not guide.visible
 
 var scenario=""
+var local_pack={}
+var testing_mod=false
+var overlay=null
+
+func workshop_selection():
+	overlay=preload("res://town/local_mod.gd").new()
+	testing_mod="mod-draft" in args
+	if testing_mod:
+		local_pack=overlay.load_file(overlay.folder+"/preview")
+		if not overlay.check(local_pack):return false
+	else:
+		var current=overlay.active()
+		if not current:return false
+		local_pack=current.pack
+		if local_pack and not overlay.check(local_pack):return false
+	args.append("location="+local_pack.get("base","nightbook"))
+	return true
 var loading=true
 var playable=false
 var veil=ColorRect.new()
@@ -267,8 +284,14 @@ func _ready():
 		if DisplayServer.get_name()!="headless": RenderingServer.frame_post_draw.connect(mark_draw)
 	if not get_tree().has_meta('world_started'):
 		get_tree().set_meta('world_started',true)
-		if args.is_empty() and OS.has_feature("alderwick"):
-			args.append("location=nightbook")
+		if (args.is_empty() and OS.has_feature("alderwick")) or "mod-play" in args or "mod-draft" in args:
+			if not workshop_selection():
+				set_process(false)
+				set_physics_process(false)
+				printerr("Workshop: ",overlay.error)
+				if not DisplayServer.get_name()=="headless":OS.alert(overlay.error+" Open the Kit to disable the mod.","Workshop")
+				get_tree().quit(1)
+				return
 		for arg in args:
 			if arg.begins_with("story="): scenario=arg.trim_prefix("story=")
 			if arg.begins_with("world="): world_id=arg.trim_prefix("world=")
@@ -283,6 +306,7 @@ func _ready():
 				get_tree().quit(1)
 				return
 			var bundle=Location.Story.read(Location.path(slug)) if slug.is_valid_identifier() else null
+			if local_pack and slug==local_pack.base:bundle=overlay.bundle
 			if not Location.Story.shape(bundle,["design","story"]) or not bundle.design is Dictionary or bundle.design.get("id")!=slug:
 				printerr("PACK ERROR invalid location")
 				get_tree().quit(1)
@@ -310,7 +334,7 @@ func _ready():
 		world_id=adventure.world
 	var overrides={}
 	if OS.has_feature("editor") and "ninth-check" in args:
-		overrides["vale"]=Records.read_json((((((("res://../results/m11e/ninth.json" if OS.get_environment("LUDO_M11E")=="1" else "res://../results/m11d/ninth.json" if OS.get_environment("LUDO_M11D")=="1" else "res://../results/m11c/ninth.json" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/ninth.json" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/ninth.json" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/ninth.json" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/ninth.json" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/ninth.json" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/ninth.json" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/ninth.json" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
+		overrides["vale"]=Records.read_json((((((("res://../results/m12a/ninth.json" if OS.get_environment("LUDO_M12A")=="1" else "res://../results/m11e/ninth.json" if OS.get_environment("LUDO_M11E")=="1" else "res://../results/m11d/ninth.json" if OS.get_environment("LUDO_M11D")=="1" else "res://../results/m11c/ninth.json" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/ninth.json" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/ninth.json" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/ninth.json" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/ninth.json" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/ninth.json" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/ninth.json" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/ninth.json" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/ninth.json" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/ninth.json" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/ninth.json" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/ninth.json" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/ninth.json" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/ninth.json" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/ninth.json" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/ninth.json") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/ninth.json") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/ninth.json") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/ninth.json") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/ninth.json") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/ninth.json"))
 	var error=""
 	if design!=null:
 		location=Location.new()
@@ -475,8 +499,9 @@ func _ready():
 	elif auto_test: tests.call_deferred()
 
 func save_slot():
-	if preview: return null
+	if preview or testing_mod: return null
 	var prefix=world.config.save
+	if local_pack:prefix+="-mod-"+local_pack.uid
 	if probe: prefix=road_slot if "road-probe" in args else "m04-probe-"+str(OS.get_process_id())
 	if story: prefix+="-story-"+scenario
 	var file=Store.new(ProjectSettings.globalize_path("user://"+prefix),slot,world.signature)
@@ -498,6 +523,11 @@ func _input(event):
 func _unhandled_key_input(event):
 	if not event.pressed or event.echo or stress or auto_test or not playable: return
 	if (loading or not controls.active) and event.keycode!=KEY_ESCAPE and not auto_test: return
+	if testing_mod:
+		if event.keycode==KEY_F6:get_tree().quit();return
+		if event.keycode in [KEY_F5,KEY_F8,KEY_F9,KEY_F10]:
+			say("Draft only. Your saves are safe.")
+			return
 	if conversation and conversation.reading:
 		if event.keycode in [KEY_ESCAPE,KEY_X]:conversation.close_panel()
 		elif event.keycode in [KEY_UP,KEY_DOWN]:conversation.handle(event.keycode)
@@ -668,6 +698,10 @@ func _process(delta):
 		if probe and not startup.has("settled"): startup.settled=Time.get_ticks_usec()
 		loading=false
 		veil.visible=false
+		if overlay:
+			if local_pack and overlay.folder!="user://Workshop" and "kit-interaction-test" in args:
+				load("res://town/workshop_proof.gd").read_page(self)
+			print("WORKSHOP LIVE ",local_pack.get("title","Original")," draft=",testing_mod," actors=",living.sim.ids.size()," pages=",living.sim.readings.size()," slot=",save_slot().path if not testing_mod else "isolated")
 	if stress:
 		# Run one identical kinematic query on every route sample.
 		player.test_move(player.global_transform,Vector3.DOWN*.4)
@@ -696,6 +730,7 @@ func _process(delta):
 		living.sim.melee.names=living.names
 		living.sim.melee.title=living.names.get(living.sim.melee.foe,living.sim.melee.title)
 		hud.text+="\n"+living.sim.melee.hud(living.sim)
+	if local_pack:hud.text+="\n"+("DRAFT    F6 Return to Kit    " if testing_mod else "MOD    ")+local_pack.title
 	if preview: hud.text+="\nDRAFT   "+("Paused" if preview.frozen else "Live")+"   /   Tick "+str(living.sim.state.tick)+"    P   pause    .   step    F4   reset    F6   exit"
 	if story and story.sim.readings and not conversation.panel.visible:
 		var near=story.nearest(player.position)
@@ -816,7 +851,7 @@ func advance_world(delta):
 		living.sim.advance(int(elapsed),not actors.is_empty())
 		if OS.has_feature("editor") and "ninth-check" in args and living.sim.state.tick==300:
 			var hash_value=living.sim.digest()
-			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m11e/editor.txt" if OS.get_environment("LUDO_M11E")=="1" else "res://../results/m11d/editor.txt" if OS.get_environment("LUDO_M11D")=="1" else "res://../results/m11c/editor.txt" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/editor.txt" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/editor.txt" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/editor.txt" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/editor.txt" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/editor.txt" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/editor.txt" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/editor.txt" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
+			var ok=hash_value==FileAccess.get_file_as_string((((((("res://../results/m12a/editor.txt" if OS.get_environment("LUDO_M12A")=="1" else "res://../results/m11e/editor.txt" if OS.get_environment("LUDO_M11E")=="1" else "res://../results/m11d/editor.txt" if OS.get_environment("LUDO_M11D")=="1" else "res://../results/m11c/editor.txt" if OS.get_environment("LUDO_M11C")=="1" else "res://../results/m11b/editor.txt" if OS.get_environment("LUDO_M11B")=="1" else "res://../results/m11a/editor.txt" if OS.get_environment("LUDO_M11A")=="1" else "res://../results/m10c/editor.txt" if OS.get_environment("LUDO_M10C")=="1" else "res://../results/m10b/editor.txt" if OS.get_environment("LUDO_M10B")=="1" else "res://../results/m10a/editor.txt" if OS.get_environment("LUDO_M10A")=="1" else "res://../results/m09b/editor.txt" if OS.get_environment("LUDO_M09B")=="1" else "res://../results/m09a/editor.txt" if OS.get_environment("LUDO_M09A")=="1" else "res://../results/m08e/editor.txt" if OS.get_environment("LUDO_M08E")=="1" else "res://../results/m08d/editor.txt" if OS.get_environment("LUDO_M08D")=="1" else "res://../results/m08c/editor.txt" if OS.get_environment("LUDO_M08C")=="1" else "res://../results/m08b/editor.txt" if OS.get_environment("LUDO_M08B")=="1" else "res://../results/m08a/editor.txt" if OS.get_environment("LUDO_M08A")=="1" else "res://../results/m07d/editor.txt" if OS.get_environment("LUDO_M07D")=="1" else "res://../results/m07c/editor.txt" if OS.get_environment("LUDO_M07C")=="1" else "res://../results/m07b/editor.txt") if OS.get_environment("LUDO_M07B")=="1" else "res://../results/m07a/editor.txt") if OS.get_environment("LUDO_M07A")=="1" else "res://../results/m07/editor.txt") if OS.get_environment("LUDO_M07")=="1" else "res://../results/m06/editor.txt") if OS.get_environment("LUDO_M06")=="1" else "res://../results/m05/editor.txt") if OS.get_environment("LUDO_M05")=="1" else "res://../results/m04/editor.txt")).strip_edges() and living.sim.ids.size()==9
 			print("NINTH hash=",hash_value," match=",ok)
 			get_tree().quit(0 if ok else 1)
 	elapsed-=int(elapsed)

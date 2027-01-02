@@ -1,0 +1,90 @@
+{
+  "games": {
+    "nightbook": {
+      "name": "The Last Two Beds",
+      "profiles": {
+        "Neighbour": {
+          "asset": "library:worker",
+          "label": "Rowan",
+          "routine": "harbor:rob",
+          "hunger": 11
+        },
+        "Tailor": {
+          "asset": "library:worker",
+          "label": "Morgan",
+          "routine": "harbor:fen",
+          "hunger": 10
+        },
+        "Porter": {
+          "asset": "library:worker",
+          "label": "Ellis",
+          "routine": "harbor:sol",
+          "hunger": 8
+        },
+        "Field journal": {
+          "asset": "Ledger",
+          "label": "Field journal",
+          "text": "Day one. Our first night here was quieter than expected."
+        },
+        "Letter": {
+          "asset": "Ledger",
+          "label": "A folded letter",
+          "text": "Meet me by the steps when you arrive. I have news from home."
+        },
+        "Station log": {
+          "asset": "Terminal",
+          "label": "Station log",
+          "text": "All systems are online. The night shift has signed in."
+        },
+        "Notice": {
+          "asset": "Terminal",
+          "label": "Crew notice",
+          "text": "Shuttle service resumes at dawn."
+        }
+      }
+    },
+    "lifepod": {
+      "name": "Signal in the Coolant",
+      "profiles": {
+        "Neighbour": {
+          "asset": "library:worker",
+          "label": "Rowan",
+          "routine": "harbor:rob",
+          "hunger": 11
+        },
+        "Tailor": {
+          "asset": "library:worker",
+          "label": "Morgan",
+          "routine": "harbor:fen",
+          "hunger": 10
+        },
+        "Porter": {
+          "asset": "library:worker",
+          "label": "Ellis",
+          "routine": "harbor:sol",
+          "hunger": 8
+        },
+        "Field journal": {
+          "asset": "Ledger",
+          "label": "Field journal",
+          "text": "Day one. Our first night here was quieter than expected."
+        },
+        "Letter": {
+          "asset": "Ledger",
+          "label": "A folded letter",
+          "text": "Meet me by the steps when you arrive. I have news from home."
+        },
+        "Station log": {
+          "asset": "Terminal",
+          "label": "Station log",
+          "text": "All systems are online. The night shift has signed in."
+        },
+        "Notice": {
+          "asset": "Terminal",
+          "label": "Crew notice",
+          "text": "Shuttle service resumes at dawn."
+        }
+      }
+    }
+  }
+}

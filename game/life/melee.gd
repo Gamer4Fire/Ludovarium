@@ -126,6 +126,7 @@ func valid(data):
 	var raw=data.get("duel")
 	if not raw is Dictionary or not preload("res://life/sim.gd").discrete(raw):return false
 	var d=preload("res://life/sim.gd").integers(raw.duplicate(true))
+	if d.size()-int(d.has("rest"))!=(10 if contacts else (8 if extended else 4)) or not Sheets.number(d.get("aim"),-18000,18000) or d.get("version")!=(3 if contacts else (2 if extended else 1)) or not d.get("turns") is Array or d.turns.size()!=actors.size():return false
 	if d.has("rest"):
 		if not d.rest is Dictionary or not d.rest or d.rest.size()>actors.size():return false
 		for who in d.rest:
@@ -136,7 +137,6 @@ func valid(data):
 				if roles[who][7]!=pair[0] or not roles[who][3]:return false
 			elif not ((policy and policy[3]==pair[0]) or roles.values().any(func(row):return row[3] and row[6]==pair[0])):return false
 			if not resting(pair,int(data.tick)):return false
-	if d.size()-int(d.has("rest"))!=(10 if contacts else (8 if extended else 4)) or not Sheets.number(d.get("aim"),-18000,18000) or d.get("version")!=(3 if contacts else (2 if extended else 1)) or not d.get("turns") is Array or d.turns.size()!=actors.size():return false
 	if extended:
 		if not d.get("pending") is Dictionary or d.pending.size()>actors.size():return false
 		for uid in d.pending:
